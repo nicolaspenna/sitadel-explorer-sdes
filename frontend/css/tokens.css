@@ -1,0 +1,84 @@
+/* Design tokens : thème éditorial clair haute lisibilité (inspiration Le Parking-Moto + SeLoger Construire) */
+:root {
+  --bg-page: #f3f5f8;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-muted: #eef2f6;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --border-light: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --brand-blue: #0077cc;
+  --brand-blue-hover: #005fa3;
+  --brand-blue-soft: #e0f2fe;
+
+  /* Couleurs distinctes par fichier Sitadel */
+  --ds-logements: #2563eb;
+  --ds-logements-soft: #eff6ff;
+  --ds-locaux: #0f766e;
+  --ds-locaux-soft: #f0fdfa;
+  --ds-amenager: #b45309;
+  --ds-amenager-soft: #fffbeb;
+  --ds-demolir: #be123c;
+  --ds-demolir-soft: #fff1f2;
+
+  /* Couleurs d'état */
+  --status-2: #0369a1;
+  --status-2-bg: #e0f2fe;
+  --status-5: #b45309;
+  --status-5-bg: #fef3c7;
+  --status-6: #15803d;
+  --status-6-bg: #dcfce7;
+  --status-4: #b91c1c;
+  --status-4-bg: #fee2e2;
+
+  --seloger-coral: #e11953;
+  --seloger-coral-hover: #be1245;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.16);
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}

@@ -1,0 +1,387 @@
+[
+  {
+    "name": "range_comma",
+    "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4/count?millesime=2026-11&DEP_CODE=eq:75&DATE_REELLE_AUTORISATION=gte:2026-01-01,lte:2026-03-31",
+    "status": 200,
+    "latencyMs": 824,
+    "body": {
+      "total": 413
+    }
+  },
+  {
+    "name": "range_semicolon",
+    "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4/count?millesime=2026-11&DEP_CODE=eq:75&DATE_REELLE_AUTORISATION=gte:2026-01-01;lte:2026-03-31",
+    "status": 400,
+    "latencyMs": 164,
+    "body": {
+      "code": 400,
+      "message": "Erreur de validation",
+      "errors": [
+        "\"lte:2026-03-31\" is not allowed"
+      ]
+    }
+  },
+  {
+    "name": "range_between",
+    "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4/count?millesime=2026-11&DEP_CODE=eq:75&DATE_REELLE_AUTORISATION=between:2026-01-01,2026-03-31",
+    "status": 400,
+    "latencyMs": 72,
+    "body": {
+      "code": 400,
+      "message": "Erreur de validation",
+      "errors": [
+        "Le filtre \"DATE_REELLE_AUTORISATION\" ne doit comporter que des type autorisés contains, eq, ne, gt, gte, lt, lte, in, nin"
+      ]
+    }
+  },
+  {
+    "name": "range_in_dates",
+    "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4/count?millesime=2026-11&DEP_CODE=eq:75&DATE_REELLE_AUTORISATION=in:2026-01-05,2026-01-06",
+    "status": 200,
+    "latencyMs": 989,
+    "body": {
+      "total": 2
+    }
+  },
+  {
+    "name": "date_startsWith_fail_or_ok",
+    "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4/count?millesime=2026-11&DEP_CODE=eq:75&DATE_REELLE_AUTORISATION=startsWith:2026-01",
+    "status": 400,
+    "latencyMs": 167,
+    "body": {
+      "code": 400,
+      "message": "Erreur de validation",
+      "errors": [
+        "Le filtre \"DATE_REELLE_AUTORISATION\" ne doit comporter que des type autorisés contains, eq, ne, gt, gte, lt, lte, in, nin"
+      ]
+    }
+  },
+  {
+    "name": "date_contains_2026_01",
+    "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4/count?millesime=2026-11&DEP_CODE=eq:75&DATE_REELLE_AUTORISATION=contains:2026-01",
+    "status": 200,
+    "latencyMs": 891,
+    "body": {
+      "total": 32
+    }
+  },
+  {
+    "name": "date_contains_2026_01_and_gt_fails",
+    "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4/count?millesime=2026-11&DEP_CODE=eq:75&DPC_AUT=gte:2026-01",
+    "status": 400,
+    "latencyMs": 174,
+    "body": {
+      "code": 400,
+      "message": "Erreur de validation",
+      "errors": [
+        "Le filtre \"DPC_AUT\" ne doit comporter que des type autorisés contains, eq, ne, startsWith, endsWith, in, nin"
+      ]
+    }
+  },
+  {
+    "name": "rows_data_len_summary",
+    "total": 223,
+    "dataLen": 10,
+    "first": {
+      "NUM_DAU": "07510326V0010"
+    }
+  },
+  {
+    "name": "cog_latest_75056_gt2024",
+    "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/referentiels/cog?LEVEL=eq:commune&MILLESIME=gt:2024&CODE_CURRENT=eq:75056&page=1&pageSize=10",
+    "status": 200,
+    "latencyMs": 146,
+    "body": {
+      "total": 0,
+      "data": [],
+      "firstPage": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/referentiels/cog?page=1&pageSize=10&LEVEL=eq:commune&MILLESIME=gt:2024&CODE_CURRENT=eq:75056",
+      "previousPage": "",
+      "nextPage": "",
+      "lastPage": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/referentiels/cog?page=1&pageSize=10&LEVEL=eq:commune&MILLESIME=gt:2024&CODE_CURRENT=eq:75056",
+      "page": 1,
+      "pageSize": "10"
+    }
+  },
+  {
+    "name": "cog_accent_evry_noaccent",
+    "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/referentiels/cog?LEVEL=eq:commune&MILLESIME=eq:2024&LOWER_NAME=contains:evry&page=1&pageSize=10",
+    "status": 200,
+    "latencyMs": 426,
+    "body": {
+      "total": 9,
+      "data": [
+        {
+          "ID": "com:01103@2024",
+          "MILLESIME": 2024,
+          "TYPE": "com",
+          "LEVEL": "commune",
+          "CODE_MILLESIME": "01103",
+          "CODE_CURRENT": "01103",
+          "OFFICIAL_NAME": "Chevry",
+          "UPPER_NAME": "CHEVRY",
+          "LOWER_NAME": "chevry",
+          "LONGITUDE": 6.047288377543867,
+          "LATITUDE": 46.283054683182854
+        },
+        {
+          "ID": "com:18251@2024",
+          "MILLESIME": 2024,
+          "TYPE": "com",
+          "LEVEL": "commune",
+          "CODE_MILLESIME": "18251",
+          "CODE_CURRENT": "18251",
+          "OFFICIAL_NAME": "Sévry",
+          "UPPER_NAME": "SÉVRY",
+          "LOWER_NAME": "sévry",
+          "LONGITUDE": 2.8235772512530493,
+          "LATITUDE": 47.13835405786278
+        },
+        {
+          "ID": "com:39252@2024",
+          "MILLESIME": 2024,
+          "TYPE": "com",
+          "LEVEL": "commune",
+          "CODE_MILLESIME": "39252",
+          "CODE_CURRENT": "39252",
+          "OFFICIAL_NAME": "Gevry",
+          "UPPER_NAME": "GEVRY",
+          "LOWER_NAME": "gevry",
+          "LONGITUDE": 5.4455575734165125,
+          "LATITUDE": 47.03532727652222
+        },
+        {
+          "ID": "com:45094@2024",
+          "MILLESIME": 2024,
+          "TYPE": "com",
+          "LEVEL": "commune",
+          "CODE_MILLESIME": "45094",
+          "CODE_CURRENT": "45094",
+          "OFFICIAL_NAME": "Chevry-sous-le-Bignon",
+          "UPPER_NAME": "CHEVRY-SOUS-LE-BIGNON",
+          "LOWER_NAME": "chevry-sous-le-bignon",
+          "LONGITUDE": 2.8940850031400895,
+          "LATITUDE": 48.14504179591102
+        },
+        {
+          "ID": "com:77114@2024",
+          "MILLESIME": 2024,
+          "TYPE": "com",
+          "LEVEL": "commune",
+          "CODE_MILLESIME": "77114",
+          "CODE_CURRENT": "77114",
+          "OFFICIAL_NAME": "Chevry-Cossigny",
+          "UPPER_NAME": "CHEVRY-COSSIGNY",
+          "LOWER_NAME": "chevry-cossigny",
+          "LONGITUDE": 2.676539825709675,
+          "LATITUDE": 48.72329606916826
+        },
+        {
+          "ID": "com:77115@2024",
+          "MILLESIME": 2024,
+          "TYPE": "com",
+          "LEVEL": "commune",
+          "CODE_MILLESIME": "77115",
+          "CODE_CURRENT": "77115",
+          "OFFICIAL_NAME": "Chevry-en-Sereine",
+          "UPPER_NAME": "CHEVRY-EN-SEREINE",
+          "LOWER_NAME": "chevry-en-sereine",
+          "LONGITUDE": 2.960366004684806,
+          "LATITUDE": 48.24832793996888
+        },
+        {
+          "ID": "com:77175@2024",
+          "MILLESIME": 2024,
+          "TYPE": "com",
+          "LEVEL": "commune",
+          "CODE_MILLESIME": "77175",
+          "CODE_CURRENT": "77175",
+          "OFFICIAL_NAME": "Évry-Grégy-sur-Yerre",
+          "UPPER_NAME": "ÉVRY-GRÉGY-SUR-YERRE",
+          "LOWER_NAME": "évry-grégy-sur-yerre",
+          "LONGITUDE": 2.6395405749192955,
+          "LATITUDE": 48.65367189574212
+        },
+        {
+          "ID": "com:89162@2024",
+          "MILLESIME": 2024,
+          "TYPE": "com",
+          "LEVEL": "commune",
+          "CODE_MILLESIME": "89162",
+          "CODE_CURRENT": "89162",
+          "OFFICIAL_NAME": "Évry",
+          "UPPER_NAME": "ÉVRY",
+          "LOWER_NAME": "évry",
+          "LONGITUDE": 3.2598448284272403,
+          "LATITUDE": 48.268552288938004
+        },
+        {
+          "ID": "com:91228@2024",
+          "MILLESIME": 2024,
+          "TYPE": "com",
+          "LEVEL": "commune",
+          "CODE_MILLESIME": "91228",
+          "CODE_CURRENT": "91228",
+          "OFFICIAL_NAME": "Évry-Courcouronnes",
+          "UPPER_NAME": "ÉVRY-COURCOURONNES",
+          "LOWER_NAME": "évry-courcouronnes",
+          "LONGITUDE": 2.43011444755696,
+          "LATITUDE": 48.62689754957738
+        }
+      ],
+      "firstPage": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/referentiels/cog?page=1&pageSize=10&LEVEL=eq:commune&MILLESIME=eq:2024&LOWER_NAME=contains:evry",
+      "previousPage": "",
+      "nextPage": "",
+      "lastPage": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/referentiels/cog?page=1&pageSize=10&LEVEL=eq:commune&MILLESIME=eq:2024&LOWER_NAME=contains:evry",
+      "page": 1,
+      "pageSize": "10"
+    }
+  },
+  {
+    "name": "cog_accent_evry_accented",
+    "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/referentiels/cog?LEVEL=eq:commune&MILLESIME=eq:2024&LOWER_NAME=contains:%C3%A9vry&page=1&pageSize=10",
+    "status": 200,
+    "latencyMs": 644,
+    "body": {
+      "total": 4,
+      "data": [
+        {
+          "ID": "com:18251@2024",
+          "MILLESIME": 2024,
+          "TYPE": "com",
+          "LEVEL": "commune",
+          "CODE_MILLESIME": "18251",
+          "CODE_CURRENT": "18251",
+          "OFFICIAL_NAME": "Sévry",
+          "UPPER_NAME": "SÉVRY",
+          "LOWER_NAME": "sévry",
+          "LONGITUDE": 2.8235772512530493,
+          "LATITUDE": 47.13835405786278
+        },
+        {
+          "ID": "com:77175@2024",
+          "MILLESIME": 2024,
+          "TYPE": "com",
+          "LEVEL": "commune",
+          "CODE_MILLESIME": "77175",
+          "CODE_CURRENT": "77175",
+          "OFFICIAL_NAME": "Évry-Grégy-sur-Yerre",
+          "UPPER_NAME": "ÉVRY-GRÉGY-SUR-YERRE",
+          "LOWER_NAME": "évry-grégy-sur-yerre",
+          "LONGITUDE": 2.6395405749192955,
+          "LATITUDE": 48.65367189574212
+        },
+        {
+          "ID": "com:89162@2024",
+          "MILLESIME": 2024,
+          "TYPE": "com",
+          "LEVEL": "commune",
+          "CODE_MILLESIME": "89162",
+          "CODE_CURRENT": "89162",
+          "OFFICIAL_NAME": "Évry",
+          "UPPER_NAME": "ÉVRY",
+          "LOWER_NAME": "évry",
+          "LONGITUDE": 3.2598448284272403,
+          "LATITUDE": 48.268552288938004
+        },
+        {
+          "ID": "com:91228@2024",
+          "MILLESIME": 2024,
+          "TYPE": "com",
+          "LEVEL": "commune",
+          "CODE_MILLESIME": "91228",
+          "CODE_CURRENT": "91228",
+          "OFFICIAL_NAME": "Évry-Courcouronnes",
+          "UPPER_NAME": "ÉVRY-COURCOURONNES",
+          "LOWER_NAME": "évry-courcouronnes",
+          "LONGITUDE": 2.43011444755696,
+          "LATITUDE": 48.62689754957738
+        }
+      ],
+      "firstPage": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/referentiels/cog?page=1&pageSize=10&LEVEL=eq:commune&MILLESIME=eq:2024&LOWER_NAME=contains:évry",
+      "previousPage": "",
+      "nextPage": "",
+      "lastPage": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/referentiels/cog?page=1&pageSize=10&LEVEL=eq:commune&MILLESIME=eq:2024&LOWER_NAME=contains:évry",
+      "page": 1,
+      "pageSize": "10"
+    }
+  },
+  {
+    "name": "locaux_codpost_startsWith_75001",
+    "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4/count?millesime=2026-11&ADR_CODPOST_TER=startsWith:75001",
+    "status": 200,
+    "latencyMs": 1359,
+    "body": {
+      "total": 393
+    }
+  },
+  {
+    "name": "locaux_siren_exists_sample",
+    "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4/page?millesime=2026-11&DEP_CODE=eq:75&CJ_DEM=gt:0&page=1&pageSize=10&columns=NUM_DAU,APE_DEM,CJ_DEM,DENOM_DEM",
+    "status": 200,
+    "latencyMs": 669,
+    "body": {
+      "page": [
+        {
+          "NUM_DAU": "07510112P0051",
+          "APE_DEM": "49.31Z",
+          "CJ_DEM": 4120,
+          "DENOM_DEM": "REGIE AUTONOME DES TRANSPORTS PARISIENS"
+        },
+        {
+          "NUM_DAU": "07510113V1015",
+          "APE_DEM": "52.21Z",
+          "CJ_DEM": 5710,
+          "DENOM_DEM": "SPIE AUTOCITE"
+        },
+        {
+          "NUM_DAU": "07510113V1016",
+          "APE_DEM": "56.10A",
+          "CJ_DEM": 5599,
+          "DENOM_DEM": "SAINT HONORE"
+        },
+        {
+          "NUM_DAU": "07510113V1023",
+          "APE_DEM": "68.20A",
+          "CJ_DEM": 5599,
+          "DENOM_DEM": "IMMOBILIERE 3F"
+        },
+        {
+          "NUM_DAU": "07510113V1028",
+          "APE_DEM": "64.20Z",
+          "CJ_DEM": 5710,
+          "DENOM_DEM": "UFIPAR"
+        },
+        {
+          "NUM_DAU": "07510114V0011",
+          "APE_DEM": "68.20B",
+          "CJ_DEM": 6599,
+          "DENOM_DEM": "SCI 38 RUE DU MONT THABOR"
+        },
+        {
+          "NUM_DAU": "07510114V0013",
+          "APE_DEM": "55.10Z",
+          "CJ_DEM": 5710,
+          "DENOM_DEM": "SARL S.E.H HOTEL DE LA VALLEE"
+        },
+        {
+          "NUM_DAU": "07510114V0025",
+          "APE_DEM": "56.10A",
+          "CJ_DEM": 5499,
+          "DENOM_DEM": "MARCEL 3"
+        },
+        {
+          "NUM_DAU": "07510114V0033",
+          "APE_DEM": "68.20B",
+          "CJ_DEM": 5599,
+          "DENOM_DEM": "SOCIETE FONCIERE LYONNAISE"
+        },
+        {
+          "NUM_DAU": "07510115P0006",
+          "APE_DEM": "49.31Z",
+          "CJ_DEM": 4120,
+          "DENOM_DEM": "REGIE AUTONOME DES TRANSPORTS PARISIENS"
+        }
+      ]
+    }
+  }
+]

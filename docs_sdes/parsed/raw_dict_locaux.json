@@ -1,0 +1,1713 @@
+{
+  "filename": "dictionnaire-variables-locaux-permis-construire-20261027-modification.xls",
+  "sheet_names": [
+    "Variables_Locaux"
+  ],
+  "sheets": [
+    {
+      "sheet_name": "Variables_Locaux",
+      "nrows": 142,
+      "ncols": 7,
+      "non_empty_rows": 142,
+      "rows": [
+        {
+          "row": 1,
+          "values": [
+            "Nom de la variable",
+            "Description de la variable",
+            "Nouveau mai 2022?",
+            "Modalités",
+            "Format",
+            "Observations",
+            "Origine"
+          ]
+        },
+        {
+          "row": 2,
+          "values": [
+            "REG_CODE",
+            "Code de la région du lieu des travaux",
+            null,
+            "Nomenclature du Code Officiel Géographique (COG Insee)",
+            "Alphanumérique, 2 caractères",
+            null,
+            "Numéro d'enregistrement de la DAU"
+          ]
+        },
+        {
+          "row": 3,
+          "values": [
+            "DEP_CODE",
+            "Code du département du lieu des travaux",
+            null,
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Numéro d'enregistrement de la DAU"
+          ]
+        },
+        {
+          "row": 4,
+          "values": [
+            "COMM",
+            "Code de la commune du lieu des travaux",
+            null,
+            "Nomenclature du Code Officiel Géographique (COG Insee)",
+            "Alphanumérique, 5 caractères",
+            "Le code vient directement du numéro d'enregistrement de la DAU, donc dépend du code de la commune au moment où la DAU a été déposée ; il n'est pas recodifié dans un millésime particulier du COG",
+            "Numéro d'enregistrement de la DAU"
+          ]
+        },
+        {
+          "row": 5,
+          "values": [
+            "TYPE_DAU",
+            "Type de DAU -- demande d'autorisation d'urbanisme (PC ou DP généralement, rarement PA)",
+            null,
+            "PC (Permis de construire)\nDP (Déclaration Préalable)",
+            "Alphanumérique, 2 caractères",
+            null,
+            "Numéro d'enregistrement de la DAU"
+          ]
+        },
+        {
+          "row": 6,
+          "values": [
+            "NUM_DAU",
+            "Numéro d'enregistrement de la DAU",
+            null,
+            null,
+            "Alphanumérique, 13 caractères",
+            "Numéro sur 13 caractères : les 6 premiers caractères correspondent au code commune, les 2 suivants à l'année de dépôt de la DAU, les 5 derniers à un numéro d'ordre",
+            "Numéro d'enregistrement de la DAU"
+          ]
+        },
+        {
+          "row": 7,
+          "values": [
+            "ETAT_DAU",
+            "Etat d'avancement du projet",
+            null,
+            "2 = Autorisé\n4 = annulé\n5 = Commencé\n6 = terminé",
+            "numérique, 1 chiffre",
+            "Toutes les DAU du fichier ont été autorisées ; les modalités 4 à 6 concernent des DAU pour lesquelles est connu l'état postérieur d'avancement du projet .",
+            "Décision / suivi des travaux"
+          ]
+        },
+        {
+          "row": 8,
+          "values": [
+            "DATE_REELLE_AUTORISATION",
+            "Date réelle d'autorisation (PC) ou de non-opposition (DP) initiale",
+            null,
+            null,
+            "Date, format AAAA-MM-JJ",
+            "Date de décision relative à la demande initiale, sans prise en compte d'éventuels modificatifs.",
+            "Décision"
+          ]
+        },
+        {
+          "row": 9,
+          "values": [
+            "DATE_REELLE_DOC",
+            "Date réelle d'ouverture de chantier",
+            null,
+            null,
+            "Date, format AAAA-MM-JJ",
+            null,
+            "Déclaration officielle (DOC) ou information obtenue par enquête"
+          ]
+        },
+        {
+          "row": 10,
+          "values": [
+            "DATE_REELLE_DAACT",
+            "Date réelle d'achèvement des travaux",
+            null,
+            null,
+            "Date, format AAAA-MM-JJ",
+            null,
+            "Déclaration officielle (DAACT) ou information obtenue par enquête"
+          ]
+        },
+        {
+          "row": 11,
+          "values": [
+            "AN_DEPOT",
+            "Année de dépôt de la DAU",
+            "Introduit en mai 2022",
+            null,
+            "numérique, 4 chiffres",
+            "4 caractères issus des 2 numéros d'enregistrement de la DAU",
+            "Numéro d'enregistrement de la DAU"
+          ]
+        },
+        {
+          "row": 12,
+          "values": [
+            "DR_DEPOT",
+            "Date réelle de dépôt de la DAU",
+            "Introduit en avril 2026",
+            null,
+            "Date, format AAAA-MM-JJ"
+          ]
+        },
+        {
+          "row": 13,
+          "values": [
+            "DPC_AUT",
+            "Date (mois) de prise en compte (DPC) de l'autorisation initiale",
+            null,
+            null,
+            "Date, format AAAAMM",
+            "Une autorisation délivrée le 6 décembre 2020 enregistrée dans Sitadel en mars 2021 (du fait d'un retard de collecte) a pour date de prise en compte \"202102\" et pour date réelle \"2020-12-06\" ; elle est diffusée fin mars 2021.",
+            "Gestion de la collecte"
+          ]
+        },
+        {
+          "row": 14,
+          "values": [
+            "DPC_DOC",
+            "Date (mois) de prise en compte (DPC) de l'ouverture du chantier",
+            null,
+            null,
+            "Date, format AAAAMM",
+            "Une ouverture de chantier ayant eu lieu le 6 décembre 2020 enregistrée dans Sitadel en mars 2021 (du fait d'un retard de collecte) a pour date de prise en compte \"202102\" et pour date réelle \"2020-12-06\" ; elle est diffusée fin mars 2021.",
+            "Gestion de la collecte"
+          ]
+        },
+        {
+          "row": 15,
+          "values": [
+            "DPC_DERN",
+            "Date (mois) (DPC) de prise en compte du dernier événement reçu",
+            null,
+            null,
+            "Date, format AAAAMM",
+            "Date de prise en compte du dernier événement reçu dans le cycle de vie de l'autorisation d'urbanisme (autorisation ou mise en chantier ou achèvement des travaux).",
+            "Gestion de la collecte"
+          ]
+        },
+        {
+          "row": 16,
+          "values": [
+            "APE_DEM",
+            "Code d'activité principale de l'établissement d'un demandeur avéré en tant que personne morale",
+            null,
+            "Nomenclature NAF Rév2",
+            "Alphanumérique, 6 caractères",
+            "Indisponible pour les personnes physiques, les personnes morales assimilées à des personnes physiques, et les demandeurs non retrouvés dans Sirène",
+            "Sirène"
+          ]
+        },
+        {
+          "row": 17,
+          "values": [
+            "CJ_DEM",
+            "Catégorie juridique d'un demandeur avéré en tant que personne morale",
+            null,
+            "Nomenclature du répertoire Sirène",
+            "numérique, 4 chiffres",
+            "Indisponible pour les personnes physiques, les personnes morales assimilées à des personnes physiques, et les demandeurs non retrouvés dans Sirène",
+            "Sirène"
+          ]
+        },
+        {
+          "row": 18,
+          "values": [
+            "DENOM_DEM",
+            "Dénomination d'un demandeur avéré en tant que personne morale",
+            null,
+            null,
+            "Alphanumérique, 120 caractères",
+            "Indisponible pour les personnes physiques, les personnes morales assimilées à des personnes physiques, et les demandeurs non retrouvés dans Sirène",
+            "Sirène"
+          ]
+        },
+        {
+          "row": 19,
+          "values": [
+            "SIREN_DEM",
+            "Numéro SIREN d'un demandeur avéré en tant que personne morale",
+            null,
+            null,
+            "Alphanumérique, 9 caractères",
+            "Indisponible pour les personnes physiques, les personnes morales assimilées à des personnes physiques, et les demandeurs non retrouvés dans Sirène",
+            "Formulaire ou recherche à partir de la dénomination"
+          ]
+        },
+        {
+          "row": 20,
+          "values": [
+            "SIRET_DEM",
+            "Numéro SIRET d'un demandeur avéré en tant que personne morale",
+            null,
+            null,
+            "Alphanumérique, 14 caractères",
+            "Indisponible pour les personnes physiques, les personnes morales assimilées à des personnes physiques, et les demandeurs non retrouvés dans Sirène",
+            "Formulaire ou recherche à partir de la dénomination"
+          ]
+        },
+        {
+          "row": 21,
+          "values": [
+            "CODPOST_DEM",
+            "Code postal du demandeur",
+            null,
+            null,
+            "Alphanumérique, 5 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 22,
+          "values": [
+            "LOCALITE_DEM",
+            "Localité du demandeur",
+            null,
+            null,
+            "Alphanumérique, 32 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 23,
+          "values": [
+            "REC_ARCHI",
+            "Indicateur de recours à un architecte",
+            null,
+            "1 si oui, 0 si non",
+            "Booléen, 1 caractère",
+            "Insuffisamment renseigné",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 24,
+          "values": [
+            "ADR_NUM_TER",
+            "Numéro de voie du terrain",
+            null,
+            null,
+            "Alphanumérique, 5 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 25,
+          "values": [
+            "ADR_LIBVOIE_TER",
+            "Libellé de la voie du terrain",
+            null,
+            null,
+            "Alphanumérique, 26 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 26,
+          "values": [
+            "ADR_LIEUDIT_TER",
+            "Lieu-dit du terrain",
+            null,
+            null,
+            "Alphanumérique, 38 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 27,
+          "values": [
+            "ADR_LOCALITE_TER",
+            "Localité du terrain",
+            null,
+            null,
+            "Alphanumérique, 32 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 28,
+          "values": [
+            "ADR_CODPOST_TER",
+            "Code postal du terrain",
+            null,
+            null,
+            "Alphanumérique, 5 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 29,
+          "values": [
+            "SEC_CADASTRE1",
+            "Section cadastrale 1",
+            null,
+            null,
+            "Alphanumérique, 2 caractères",
+            "Les préfixes sont en général absents de Sitadel",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 30,
+          "values": [
+            "NUM_CADASTRE1",
+            "Numéro parcelle cadastrale 1",
+            null,
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 31,
+          "values": [
+            "SEC_CADASTRE2",
+            "Section cadastrale 2",
+            null,
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 32,
+          "values": [
+            "NUM_CADASTRE2",
+            "Numéro parcelle cadastrale 2",
+            null,
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 33,
+          "values": [
+            "SEC_CADASTRE3",
+            "Section cadastrale 3",
+            null,
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 34,
+          "values": [
+            "NUM_CADASTRE3",
+            "Numéro parcelle cadastrale 3",
+            null,
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 35,
+          "values": [
+            "SEC_CADASTRE4",
+            "Section cadastrale 4",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 36,
+          "values": [
+            "NUM_CADASTRE4",
+            "Numéro parcelle cadastrale 4",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 37,
+          "values": [
+            "SEC_CADASTRE5",
+            "Section cadastrale 5",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 38,
+          "values": [
+            "NUM_CADASTRE5",
+            "Numéro parcelle cadastrale 5",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 39,
+          "values": [
+            "SEC_CADASTRE6",
+            "Section cadastrale 6",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 40,
+          "values": [
+            "NUM_CADASTRE6",
+            "Numéro parcelle cadastrale 6",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 41,
+          "values": [
+            "SEC_CADASTRE7",
+            "Section cadastrale 7",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 42,
+          "values": [
+            "NUM_CADASTRE7",
+            "Numéro parcelle cadastrale 7",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 43,
+          "values": [
+            "SEC_CADASTRE8",
+            "Section cadastrale 8",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 44,
+          "values": [
+            "NUM_CADASTRE8",
+            "Numéro parcelle cadastrale 8",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 45,
+          "values": [
+            "SEC_CADASTRE9",
+            "Section cadastrale 9",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 46,
+          "values": [
+            "NUM_CADASTRE9",
+            "Numéro parcelle cadastrale 9",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 47,
+          "values": [
+            "SEC_CADASTRE10",
+            "Section cadastrale 10",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 48,
+          "values": [
+            "NUM_CADASTRE10",
+            "Numéro parcelle cadastrale 10",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 49,
+          "values": [
+            "SEC_CADASTRE11",
+            "Section cadastrale 11",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 50,
+          "values": [
+            "NUM_CADASTRE11",
+            "Numéro parcelle cadastrale 11",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 51,
+          "values": [
+            "SEC_CADASTRE12",
+            "Section cadastrale 12",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 52,
+          "values": [
+            "NUM_CADASTRE12",
+            "Numéro parcelle cadastrale 12",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 53,
+          "values": [
+            "SEC_CADASTRE13",
+            "Section cadastrale 13",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 54,
+          "values": [
+            "NUM_CADASTRE13",
+            "Numéro parcelle cadastrale 13",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 55,
+          "values": [
+            "SEC_CADASTRE14",
+            "Section cadastrale 14",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 56,
+          "values": [
+            "NUM_CADASTRE14",
+            "Numéro parcelle cadastrale 14",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 57,
+          "values": [
+            "SEC_CADASTRE15",
+            "Section cadastrale 15",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 58,
+          "values": [
+            "NUM_CADASTRE15",
+            "Numéro parcelle cadastrale 15",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 59,
+          "values": [
+            "SEC_CADASTRE16",
+            "Section cadastrale 16",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 60,
+          "values": [
+            "NUM_CADASTRE16",
+            "Numéro parcelle cadastrale 16",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 61,
+          "values": [
+            "SEC_CADASTRE17",
+            "Section cadastrale 17",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 62,
+          "values": [
+            "NUM_CADASTRE17",
+            "Numéro parcelle cadastrale 17",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 63,
+          "values": [
+            "SEC_CADASTRE18",
+            "Section cadastrale 18",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 64,
+          "values": [
+            "NUM_CADASTRE18",
+            "Numéro parcelle cadastrale 18",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 65,
+          "values": [
+            "SEC_CADASTRE19",
+            "Section cadastrale 19",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 66,
+          "values": [
+            "NUM_CADASTRE19",
+            "Numéro parcelle cadastrale 19",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 67,
+          "values": [
+            "SEC_CADASTRE20",
+            "Section cadastrale 20",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 68,
+          "values": [
+            "NUM_CADASTRE20",
+            "Numéro parcelle cadastrale 20",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 69,
+          "values": [
+            "SEC_CADASTRE21",
+            "Section cadastrale 21",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 70,
+          "values": [
+            "NUM_CADASTRE21",
+            "Numéro parcelle cadastrale 21",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 71,
+          "values": [
+            "SEC_CADASTRE22",
+            "Section cadastrale 22",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 72,
+          "values": [
+            "NUM_CADASTRE22",
+            "Numéro parcelle cadastrale 22",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 73,
+          "values": [
+            "SEC_CADASTRE23",
+            "Section cadastrale 23",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 74,
+          "values": [
+            "NUM_CADASTRE23",
+            "Numéro parcelle cadastrale 23",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 75,
+          "values": [
+            "SEC_CADASTRE23",
+            "Section cadastrale 23",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 76,
+          "values": [
+            "NUM_CADASTRE23",
+            "Numéro parcelle cadastrale 23",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 77,
+          "values": [
+            "SEC_CADASTRE24",
+            "Section cadastrale 24",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 78,
+          "values": [
+            "NUM_CADASTRE24",
+            "Numéro parcelle cadastrale 24",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 79,
+          "values": [
+            "SEC_CADASTRE25",
+            "Section cadastrale 25",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 80,
+          "values": [
+            "NUM_CADASTRE25",
+            "Numéro parcelle cadastrale 25",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 81,
+          "values": [
+            "AGRIVOLTAIQUE",
+            "Projet portant sur une installation photovoltaïque",
+            "Introduit en octobre 2026",
+            "1 si oui, 0 si non, vide si non renseigné",
+            "Booléen, 1 caractère",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 82,
+          "values": [
+            "EMPRISE_SOL_AVANT",
+            "Emprise au sol avant travaux (en m2)",
+            "Introduit en octobre 2026",
+            null,
+            "Numérique, max. 8 chiffres",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 83,
+          "values": [
+            "EMPRISE_SOL_CREEE",
+            "Emprise au sol créée (en m2)",
+            "Introduit en octobre 2026",
+            null,
+            "Numérique, max. 8 chiffres",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 84,
+          "values": [
+            "EMPRISE_SOL_SUPPRIMEE",
+            "Emprise au sol supprimée (en m2)",
+            "Introduit en octobre 2026",
+            null,
+            "Numérique, max. 8 chiffres",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 85,
+          "values": [
+            "SUPERFICIE_TERRAIN",
+            "Superficie du terrain (en  m2)",
+            null,
+            null,
+            "Numérique, max. 8 chiffres",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 86,
+          "values": [
+            "ZONE_OP",
+            "Code \"zone opératoire\"",
+            null,
+            "1 = Lotissement\n2 = ZAC\n3 = AFU\n4 = Hors zones ou ne sais pas",
+            "numérique, 1 chiffre",
+            "Très insuffisamment renseigné",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 87,
+          "values": [
+            "NATURE_PROJET_DECLAREE",
+            "Nature du projet déclarée par le demandeur",
+            null,
+            "1 = nouvelle construction\n2 = travaux sur construction existante",
+            "numérique, 1 chiffre",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 88,
+          "values": [
+            "NATURE_PROJET_COMPLETEE",
+            "Nature de projet détaillée",
+            "Introduit en mai 2022",
+            "1 = nouvelle construction\n2 = transformation sans extension ni diminution de surface (inclut les changements de destination, réhabilitations, scissions/regroupements de logements ...)\n3 = transformation avec extension de surface\n4 = transformation avec diminution de surface\n5 = extension de surface sans transformation\n6 = diminution de surface sans transformation",
+            "Numérique, 1 chiffre",
+            "A partir du tableau des surfaces de plancher et de la nature de projet déclarée : une petite partie des \"nouvelles constructions\" déclarées sont recodifiées en travaux sur existant",
+            "Codification par le SDES"
+          ]
+        },
+        {
+          "row": 89,
+          "values": [
+            "DESTINATION_PRINCIPALE",
+            "Destination ou sous destination principale",
+            "Introduit en mai 2022",
+            "1 = habitation\n2 = hôtels\n3 = bureaux\n4 = commerce\n6 = industrie \n7 = agriculture\n8 = entrepôt \n9 = service public ou d'intérêt collectif",
+            "Numérique, 1 chiffre",
+            "Selon la première destination des surfaces créées (y compris pas changement de destination)",
+            "Codification par le SDES"
+          ]
+        },
+        {
+          "row": 90,
+          "values": [
+            "TYPE_TRANSFO_PRINCIPAL",
+            "Type principal de transformation",
+            "Introduit en mai 2022",
+            "1 = transformation de locaux en logements (changement de destination)\n2 = transformation de logements (réhabilitation, scission, regroupement ...)\n3 = transformation de logements en locaux non résidentiels (changement de destination)\n4 = transformation de locaux non résidentiels (changement de destination, réhabilitation, scission, regroupement ...)",
+            "Alphanumérique, 1 caractère",
+            "Selon que la surface transformée et la surface issue de la transformation sont majoritairement des surfaces de logements ou de locaux",
+            "Codification par le SDES"
+          ]
+        },
+        {
+          "row": 91,
+          "values": [
+            "TYPE_PRINCIP_LOCAUX_TRANSFORMES",
+            "Type principal des locaux d'origine transformés",
+            "Introduit en mai 2022",
+            "1 = habitation\n2 = hôtels\n3 = bureaux\n4 = commerce\n6 = industrie \n7 = agriculture\n8 = entrepôt \n9 = service public ou d'intérêt collectif",
+            "Alphanumérique, 1 caractère",
+            "Selon la première destination d'origine des surfaces transformées",
+            "Codification par le SDES"
+          ]
+        },
+        {
+          "row": 92,
+          "values": [
+            "I_EXTENSION",
+            "Indicateur d'extension",
+            null,
+            "1 si oui, 0 si non",
+            "Booléen, 1 caractère",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 93,
+          "values": [
+            "I_SURELEVATION",
+            "Indicateur de surélévation",
+            null,
+            "1 si oui, 0 si non",
+            "Booléen, 1 caractère",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 94,
+          "values": [
+            "I_NIVSUPP",
+            "Indicateur de création de niveau(x) supplémentaire(s)",
+            null,
+            "1 si oui, 0 si non",
+            "Booléen, 1 caractère",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 95,
+          "values": [
+            "NB_NIV_MAX",
+            "Nombre de niveaux du bâtiment le plus élevé",
+            null,
+            null,
+            "Numérique, max. 2 chiffres",
+            "Nombre de niveaux au-dessus du sol depuis le nouveau formulaire de 2020, très insuffisamment renseigné",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 96,
+          "values": [
+            "NB_CHAMBRES",
+            "Nombre de chambres (hôtels et autres hébergements, notamment sociaux)",
+            null,
+            null,
+            "Numérique, max. 3 chiffres",
+            "Cette variable compte aussi bien le nombre de chambre d'un local (un hôtel) que le nombre de chambres d'un hébergement d'habitation (un foyer)",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 97,
+          "values": [
+            "SURF_AGR_AVANT",
+            "Surface de plancher de la destination ' Exploitation agricole et forestière ' existante avant travaux",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Destination ' Exploitation agricole et forestière ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 98,
+          "values": [
+            "SURF_AGR_CREEE",
+            "Surface de plancher de la destination ' Exploitation agricole et forestière ' nouvelle construite",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Destination ' Exploitation agricole et forestière ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 99,
+          "values": [
+            "SURF_AGR_ISSUE_TRANSFO",
+            "Surface de plancher de la destination ' Exploitation agricole et forestière ' issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Destination ' Exploitation agricole et forestière ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 100,
+          "values": [
+            "SURF_AGR_DEMOLIE",
+            "Surface de plancher de la destination ' Exploitation agricole et forestière ' démolie",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Destination ' Exploitation agricole et forestière ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 101,
+          "values": [
+            "SURF_AGR_TRANSFORMEE",
+            "Surface de plancher de la destination ' Exploitation agricole et forestière ' transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Destination ' Exploitation agricole et forestière '  article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 102,
+          "values": [
+            "SURF_HAB_AVANT",
+            "Surface de plancher de la destination ' Habitation ' existante avant travaux",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 103,
+          "values": [
+            "SURF_HAB_CREEE",
+            "Surface de plancher de la destination ' Habitation ' nouvelle construite",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Lorsque le projet crée des chambres (sans coin cuisine indépendant) et non des logements, on utilise plutôt la sous-destination \"Hébergement\" de la destination \"Habitation\"",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 104,
+          "values": [
+            "SURF_HAB_ISSUE_TRANSFO",
+            "Surface de plancher de la destination ' Habitation ' issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Surface issue d'un changement de destination ou d'un mouvement interne (cas où les surfaces supprimée et créée sont identiques sur une même ligne, qui correspondent le plus souvent à des réhabilitations, scissions, regroupements …)",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 105,
+          "values": [
+            "SURF_HAB_DEMOLIE",
+            "Surface de plancher de la destination ' Habitation ' supprimée (démolie)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 106,
+          "values": [
+            "SURF_HAB_TRANSFORMEE",
+            "Surface de plancher de la destination ' Habitation ' transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Surface changée de destination ou faisant l'objet d'un mouvement interne (cas où les surfaces supprimée et créée sont identiques sur une même ligne, qui correspondent le plus souvent à des réhabilitations, scissions, regroupements …",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 107,
+          "values": [
+            "SURF_COM_AVANT",
+            "Surface de plancher de la destination ' Commerce et activités de service ' existante avant travaux",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Destination ' Commerce et activités de service ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 108,
+          "values": [
+            "SURF_COM_CREEE",
+            "Surface de plancher de la destination '  Commerce et activités de service ' nouvelle construite",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Destination ' Commerce et activités de service ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 109,
+          "values": [
+            "SURF_COM_ISSUE_TRANSFO",
+            "Surface de plancher de la destination 'Commerce et activités de service ' issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Destination ' Commerce et activités de service ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 110,
+          "values": [
+            "SURF_COM_DEMOLIE",
+            "Surface de plancher de la destination ' Commerce et activités de service ' démolie",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Destination ' Commerce et activités de service ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 111,
+          "values": [
+            "SURF_COM_TRANSFORMEE",
+            "Surface de plancher de la destination ' Commerce et activités de service ' transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Destination ' Commerce et activités de service ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 112,
+          "values": [
+            "SURF_PUB_AVANT",
+            "Surface de plancher de la destination ' Equipements d'intérêt collectif et services publics ' existante avant travaux",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Destination ' Equipements d'intérêt collectif et services publics '  article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 113,
+          "values": [
+            "SURF_PUB_CREEE",
+            "Surface de plancher de la destination ' Equipements d'intérêt collectif et services publics ' nouvelle construite",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Destination ' Equipements d'intérêt collectif et services publics ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 114,
+          "values": [
+            "SURF_PUB_ISSUE_TRANSFO",
+            "Surface de plancher de la destination ' Equipements d'intérêt collectif et services publics ' issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Destination ' Equipements d'intérêt collectif et services publics ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 115,
+          "values": [
+            "SURF_PUB_DEMOLIE",
+            "Surface de plancher de la destination ' Equipements d'intérêt collectif et services publics ' démolie",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Destination ' Equipements d'intérêt collectif et services publics ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 116,
+          "values": [
+            "SURF_PUB_TRANSFORMEE",
+            "Surface de plancher de la destination ' Equipements d'intérêt collectif et services publics ' transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Destination ' Equipements d'intérêt collectif et services publics ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 117,
+          "values": [
+            "SURF_LOC_AVANT",
+            "Surface de plancher de locaux non résidentiels (i.e. autres que d'habitation) existante avant travaux",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Total des surfaces des destinations autres que d'habitation",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 118,
+          "values": [
+            "SURF_LOC_CREEE",
+            "Surface de plancher de locaux non résidentiels (i.e. autres que d'habitation) nouvelle construite",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Total des surfaces des destinations autres que d'habitation",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 119,
+          "values": [
+            "SURF_LOC_ISSUE_TRANSFO",
+            "Surface de plancher de locaux non résidentiels (i.e. autres que d'habitation) issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Total des surfaces des destinations autres que d'habitation",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 120,
+          "values": [
+            "SURF_LOC_DEMOLIE",
+            "Surface de plancher de locaux non résidentiels (i.e. autres que d'habitation) démolie",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Total des surfaces des destinations autres que d'habitation",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 121,
+          "values": [
+            "SURF_LOC_TRANSFORMEE",
+            "Surface de plancher de locaux non résidentiels (i.e. autres que d'habitation) transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Total des surfaces des destinations autres que d'habitation",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 122,
+          "values": [
+            "TYPE_SERVICE_PUBLIC",
+            "Type de service public ou d'intérêt collectif",
+            null,
+            "1 = Transport\n2 = Enseignement et recherche\n3 = Santé\n4 = Action sociale\n5 = Ouvrage spécial\n6 = Culture et loisir\n7 = Non rempli\n8 = Plusieurs types renseignés",
+            "Numérique, 1 chiffre",
+            "Information du cadre \"Informations complémentaires\"",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 123,
+          "values": [
+            "SURF_HEB_AVANT",
+            "Surface de plancher de la sous-destination ' Hôtels ' existante avant travaux",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Hôtels ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 124,
+          "values": [
+            "SURF_HEB_CREEE",
+            "Surface de plancher de la sous-destination ' Hôtels ' nouvelle construite",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Hôtels ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 125,
+          "values": [
+            "SURF_HEB_ISSUE_TRANSFO",
+            "Surface de plancher de la sous-destination ' Hôtels ' issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Hôtels ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 126,
+          "values": [
+            "SURF_HEB_DEMOLIE",
+            "Surface de plancher de la sous-destination ' Hôtels ' démolie",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Hôtels ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 127,
+          "values": [
+            "SURF_HEB_TRANSFORMEE",
+            "Surface de plancher de la sous-destination ' Hôtels ' transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Hôtels '  article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 128,
+          "values": [
+            "SURF_BUR_AVANT",
+            "Surface de plancher de la sous-destination ' Bureau ' existante avant travaux",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Bureau ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016"
+          ]
+        },
+        {
+          "row": 129,
+          "values": [
+            "SURF_BUR_CREEE",
+            "Surface de plancher de la sous-destination ' Bureau ' nouvelle construite",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Bureau ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016"
+          ]
+        },
+        {
+          "row": 130,
+          "values": [
+            "SURF_BUR_ISSUE_TRANSFO",
+            "Surface de plancher de la sous-destination ' Bureau ' issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Bureau ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016"
+          ]
+        },
+        {
+          "row": 131,
+          "values": [
+            "SURF_BUR_DEMOLIE",
+            "Surface de plancher de la sous-destination ' Bureau ' démolie",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Bureau ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016"
+          ]
+        },
+        {
+          "row": 132,
+          "values": [
+            "SURF_BUR_TRANSFORMEE",
+            "Surface de plancher de la sous-destination ' Bureau ' transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Bureau ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016"
+          ]
+        },
+        {
+          "row": 133,
+          "values": [
+            "SURF_IND_AVANT",
+            "Surface de plancher de la sous-destination ' Industrie ' existante avant travaux",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Industrie ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 134,
+          "values": [
+            "SURF_IND_CREEE",
+            "Surface de plancher de la sous-destination ' Industrie ' nouvelle construite",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Industrie ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 135,
+          "values": [
+            "SURF_IND_ISSUE_TRANSFO",
+            "Surface de plancher de la sous-destination ' Industrie ' issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Industrie ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 136,
+          "values": [
+            "SURF_IND_DEMOLIE",
+            "Surface de plancher de la sous-destination ' Industrie ' démolie",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Industrie ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 137,
+          "values": [
+            "SURF_IND_TRANSFORMEE",
+            "Surface de plancher de la sous-destination ' Industrie ' transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Industrie ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 138,
+          "values": [
+            "SURF_ENT_AVANT",
+            "Surface de plancher de la sous-destination ' Entrepôt ' existante avant travaux",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination  ' Entrepôt ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 139,
+          "values": [
+            "SURF_ENT_CREEE",
+            "Surface de plancher de la sous-destination ' Entrepôt ' nouvelle construite",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Entrepôt ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 140,
+          "values": [
+            "SURF_ENT_ISSUE_TRANSFO",
+            "Surface de plancher de la sous-destination ' Entrepôt ' issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Entrepôt ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 141,
+          "values": [
+            "SURF_ENT_DEMOLIE",
+            "Surface de plancher de la sous-destination ' Entrepôt ' démolie",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Entrepôt ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 142,
+          "values": [
+            "SURF_ENT_TRANSFORMEE",
+            "Surface de plancher de la sous-destination ' Entrepôt ' transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+            null,
+            null,
+            "Numérique, max. 7 chiffres",
+            "Sous destination ' Entrepôt ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+            "Formulaire"
+          ]
+        }
+      ]
+    }
+  ]
+}

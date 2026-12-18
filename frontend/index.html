@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sitadel Explorer — Autorisations d'urbanisme (SDES)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21h18'/%3E%3Cpath d='M5 21V7l8-4v18'/%3E%3Cpath d='M19 21V11l-6-4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/filters.css" />
+  <link rel="stylesheet" href="/css/results.css" />
+  <link rel="stylesheet" href="/css/detail.css" />
+  <link rel="stylesheet" href="/css/detail-governance.css" />
+</head>
+<body>
+  <!-- En-tête collant : Sélecteur des 4 fichiers + Recherche rapide -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-title">Sitadel Explorer</span>
+            <span class="brand-sub">API SDES · Millésime <strong id="millesime-badge">2026-11</strong></span>
+          </div>
+        </div>
+
+        <nav class="app-nav" aria-label="Navigation principale">
+          <a class="app-nav-link active" href="/" id="nav-link-explorer">Explorateur</a>
+          <a class="app-nav-link" href="/suivi-actualisation" id="nav-link-updates">Suivi actualisation</a>
+          <a class="app-nav-link" href="/carte" id="nav-link-carte">Carte</a>
+        </nav>
+
+        <nav class="dataset-tabs" id="dataset-tabs" aria-label="Type de fichier d'autorisation">
+          <button type="button" class="ds-tab active" data-dataset="logements">
+            <span class="ds-dot ds-dot--logements"></span>
+            <span>Logements</span>
+            <span class="ds-badge" data-ds-count="logements">—</span>
+          </button>
+          <button type="button" class="ds-tab" data-dataset="locaux">
+            <span class="ds-dot ds-dot--locaux"></span>
+            <span>Locaux</span>
+            <span class="ds-badge" data-ds-count="locaux">—</span>
+          </button>
+          <button type="button" class="ds-tab" data-dataset="amenager">
+            <span class="ds-dot ds-dot--amenager"></span>
+            <span>Aménagement</span>
+            <span class="ds-badge" data-ds-count="amenager">—</span>
+          </button>
+          <button type="button" class="ds-tab" data-dataset="demolir">
+            <span class="ds-dot ds-dot--demolir"></span>
+            <span>Démolition</span>
+            <span class="ds-badge" data-ds-count="demolir">—</span>
+          </button>
+          <button type="button" class="ds-tab" data-dataset="all">
+            <span class="ds-dot ds-dot--all"></span>
+            <span>Tous</span>
+            <span class="ds-badge" data-ds-count="all">—</span>
+          </button>
+        </nav>
+
+        <button type="button" class="btn-mobile-filters" id="btn-mobile-filters">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          Filtres
+        </button>
+      </div>
+
+      <!-- Barre de recherche rapide : Localisation + Texte libre + Tri -->
+      <div class="quickbar">
+        <div class="quickbar-loc" id="location-autocomplete">
+          <span class="input-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <input
+            type="text"
+            id="location-input"
+            placeholder="Commune, code postal, département (ex: 75), région..."
+            autocomplete="off"
+            aria-label="Localisation"
+          />
+          <button type="button" class="btn-clear-input hidden" id="location-clear" title="Effacer">&times;</button>
+          <div class="autocomplete-dropdown hidden" id="location-dropdown" role="listbox"></div>
+        </div>
+
+        <div class="quickbar-search">
+          <select id="q-mode" class="q-mode-select" aria-label="Type de recherche">
+            <option value="auto">Auto</option>
+            <option value="applicant">Demandeur</option>
+            <option value="permit_id">N° Permis</option>
+            <option value="address">Voie / Rue</option>
+            <option value="siren">SIREN / SIRET</option>
+          </select>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Rechercher N° permis, société, SIREN ou voie..."
+            autocomplete="off"
+            aria-label="Recherche textuelle"
+          />
+          <button type="button" class="btn-clear-input hidden" id="search-clear" title="Effacer">&times;</button>
+        </div>
+
+        <div class="quickbar-actions">
+          <label class="sort-wrap">
+            <span class="sort-label">Trier</span>
+            <select id="sort-select" aria-label="Trier les résultats">
+              <option value="-auth_date">Autorisation récente ↓</option>
+              <option value="auth_date">Autorisation ancienne ↑</option>
+              <option value="-surface">Surface créée ↓</option>
+              <option value="surface">Surface créée ↑</option>
+              <option value="-logements">Nb logements ↓</option>
+              <option value="-terrain">Terrain ↓</option>
+              <option value="commune">Localité A-Z</option>
+              <option value="-commune">Localité Z-A</option>
+              <option value="permit_id">N° Dossier ↑</option>
+              <option value="-permit_id">N° Dossier ↓</option>
+              <option value="etat">État ↑</option>
+              <option value="-etat">État ↓</option>
+            </select>
+          </label>
+
+          <button type="button" class="btn-adv-drawer" id="btn-open-advanced">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            <span>Filtres avancés</span>
+            <span class="adv-badge hidden" id="adv-count-badge">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Corps principal : Sidebar Parking-Moto + Zone résultats -->
+  <div class="workspace">
+    <aside class="sidebar" id="filter-sidebar" aria-label="Filtres de recherche">
+      <div class="sidebar-mobile-header">
+        <strong>Filtres Sitadel</strong>
+        <button type="button" id="btn-close-mobile-filters" aria-label="Fermer les filtres">&times;</button>
+      </div>
+
+      <!-- Odomètre compteur façon Le Parking-Moto -->
+      <div class="odometer-card">
+        <div class="odometer-digits" id="odometer-digits" aria-live="polite" title="Nombre total d'autorisations correspondantes">
+          <span class="odo-digit">0</span>
+          <span class="odo-digit">0</span>
+          <span class="odo-digit">0</span>
+          <span class="odo-digit">0</span>
+          <span class="odo-digit">0</span>
+          <span class="odo-digit">0</span>
+          <span class="odo-digit">0</span>
+        </div>
+        <div class="odometer-caption" id="odometer-caption">autorisations correspondantes</div>
+
+        <button type="button" class="btn-pm btn-pm--primary" id="btn-copy-url">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Copier le lien de recherche
+        </button>
+        <button type="button" class="btn-pm btn-pm--secondary" id="btn-reset-all">
+          Réinitialiser la recherche
+        </button>
+      </div>
+
+      <!-- Histogrammes verticaux interactifs par année et par mois -->
+      <div class="facet-block" id="date-bars-block">
+        <div class="facet-header">
+          <span class="facet-title">DATE PAR ANNÉE</span>
+          <button type="button" class="facet-clear hidden" id="clear-years-btn">Toutes</button>
+        </div>
+        <div class="vbar-chart vbar-chart--years" id="years-barchart" aria-label="Histogramme annuel 2013 à 2026"></div>
+
+        <div class="facet-header facet-header--spaced">
+          <span class="facet-title" id="months-chart-title">DATE PAR MOIS (2026)</span>
+          <button type="button" class="facet-clear hidden" id="clear-months-btn">Tous</button>
+        </div>
+        <div class="vbar-chart vbar-chart--months" id="months-barchart" aria-label="Histogramme mensuel"></div>
+
+        <details class="custom-date-details" id="custom-date-details">
+          <summary>Plage de dates personnalisée</summary>
+          <div class="range-pair range-pair--dates">
+            <label>
+              <span>Du</span>
+              <input type="date" id="date-from-input" min="2013-01-01" max="2026-12-31" />
+            </label>
+            <label>
+              <span>Au</span>
+              <input type="date" id="date-to-input" min="2013-01-01" max="2026-12-31" />
+            </label>
+          </div>
+        </details>
+      </div>
+
+      <!-- Facettes dynamiques (État, Type, Nature, Destination, Zone opératoire) -->
+      <div id="dynamic-facets-container"></div>
+
+      <!-- Critères chiffrés (de ... à ...) -->
+      <div class="facet-block" id="numeric-ranges-block">
+        <div class="facet-header">
+          <span class="facet-title">VOLUMES & SURFACES</span>
+        </div>
+
+        <div class="range-group" id="range-logements-group">
+          <div class="range-label">Logements créés</div>
+          <div class="range-pair">
+            <input type="number" id="min-logements" min="0" placeholder="de" aria-label="Minimum logements" />
+            <span class="range-sep">à</span>
+            <input type="number" id="max-logements" min="0" placeholder="à" aria-label="Maximum logements" />
+          </div>
+        </div>
+
+        <div class="range-group" id="range-surface-group">
+          <div class="range-label" id="range-surface-label">Surface créée (m²)</div>
+          <div class="range-pair">
+            <input type="number" id="min-surface" min="0" placeholder="de" aria-label="Surface minimum" />
+            <span class="range-sep">à</span>
+            <input type="number" id="max-surface" min="0" placeholder="à" aria-label="Surface maximum" />
+          </div>
+        </div>
+
+        <div class="range-group" id="range-terrain-group">
+          <div class="range-label">Superficie terrain (m²)</div>
+          <div class="range-pair">
+            <input type="number" id="min-terrain" min="0" placeholder="de" aria-label="Terrain minimum" />
+            <span class="range-sep">à</span>
+            <input type="number" id="max-terrain" min="0" placeholder="à" aria-label="Terrain maximum" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Indicateurs booléens rapides -->
+      <div class="facet-block">
+        <div class="facet-header">
+          <span class="facet-title">INDICATEURS</span>
+        </div>
+        <div class="tri-pills" id="rec-archi-group">
+          <span class="tri-label">Recours architecte</span>
+          <div class="pill-toggle">
+            <button type="button" data-rec-archi="" class="active">Tous</button>
+            <button type="button" data-rec-archi="true">Oui</button>
+            <button type="button" data-rec-archi="false">Non</button>
+          </div>
+        </div>
+        <div class="tri-pills" id="agrivoltaique-group">
+          <span class="tri-label">Installation photovoltaïque</span>
+          <div class="pill-toggle">
+            <button type="button" data-agri="" class="active">Tous</button>
+            <button type="button" data-agri="1">Oui</button>
+            <button type="button" data-agri="0">Non</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Zone résultats -->
+    <main class="results-main">
+      <!-- Pills filtres actifs -->
+      <section class="active-pills-bar hidden" id="active-pills-bar" aria-label="Filtres actifs"></section>
+
+      <!-- Bandeau d'avertissement API éventuel -->
+      <div class="warnings-banner hidden" id="warnings-banner" role="status"></div>
+
+      <!-- Barre d'outils résultats : Compteur, Grouper par, Bascule Vignettes/Lignes -->
+      <div class="results-toolbar">
+        <div class="results-summary" id="results-summary">
+          Chargement des autorisations...
+        </div>
+
+        <div class="toolbar-controls">
+          <label class="group-wrap">
+            <span>Grouper par</span>
+            <select id="group-by-select" aria-label="Grouper les résultats par catégorie">
+              <option value="none">Aucun regroupement</option>
+              <option value="dataset">Type de fichier</option>
+              <option value="etat">État d'avancement</option>
+              <option value="departement">Département</option>
+              <option value="commune">Localité / Commune</option>
+              <option value="year">Année d'autorisation</option>
+              <option value="nature">Nature / Destination</option>
+            </select>
+          </label>
+
+          <label class="pagesize-wrap">
+            <span>Afficher</span>
+            <select id="page-size-select" aria-label="Nombre de lignes par page">
+              <option value="10">10</option>
+              <option value="20" selected>20</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </label>
+
+          <button
+            type="button"
+            class="btn-sidebar-toggle"
+            id="btn-toggle-sidebar-collapse"
+            title="Masquer ou afficher le panneau de filtres pour élargir le tableau"
+          >&#9703; Masquer filtres</button>
+
+          <div class="view-switcher" role="group" aria-label="Mode d'affichage">
+            <button type="button" class="view-btn active" data-view="cards" title="Vue Vignettes">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span>Vignettes</span>
+            </button>
+            <button type="button" class="view-btn" data-view="rows" title="Vue Lignes">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span>Lignes</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conteneur résultats (vignettes, tableau ou groupes) -->
+      <div id="results-container" class="results-container"></div>
+
+      <!-- Pagination -->
+      <nav class="pagination-bar" id="pagination-bar" aria-label="Pagination des résultats"></nav>
+    </main>
+  </div>
+
+  <!-- Tiroir latéral Filtres Avancés (10 catégories officielles) -->
+  <div class="drawer-backdrop hidden" id="adv-backdrop"></div>
+  <aside class="adv-drawer hidden" id="adv-drawer" aria-label="Filtres avancés par catégories">
+    <div class="adv-drawer-header">
+      <div>
+        <h2>Filtres avancés par catégories</h2>
+        <p id="adv-drawer-subtitle">Variables officielles disponibles pour la sélection actuelle</p>
+      </div>
+      <button type="button" class="btn-icon-close" id="btn-close-adv" aria-label="Fermer">&times;</button>
+    </div>
+    <div class="adv-drawer-search">
+      <input type="text" id="adv-col-filter" placeholder="Filtrer une variable (ex: SURF_BUR, NB_LGT_3P, SIREN...)" />
+    </div>
+    <div class="adv-drawer-body" id="adv-drawer-body"></div>
+    <div class="adv-drawer-footer">
+      <button type="button" class="btn-pm btn-pm--secondary" id="btn-clear-adv">Effacer filtres avancés</button>
+      <button type="button" class="btn-pm btn-pm--primary" id="btn-apply-adv">Appliquer</button>
+    </div>
+  </aside>
+
+  <!-- Modale Fiche Projet Exhaustive (inspiration SeLoger Construire + Synthèse Agent) -->
+  <div class="modal-backdrop hidden" id="detail-backdrop"></div>
+  <section class="detail-modal hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="detail-modal-nav">
+      <div class="detail-nav-left">
+        <button type="button" class="btn-nav-step" id="btn-prev-project" title="Projet précédent (←)">&larr; Précédent</button>
+        <span class="detail-nav-pos" id="detail-nav-pos">—</span>
+        <button type="button" class="btn-nav-step" id="btn-next-project" title="Projet suivant (→)">Suivant &rarr;</button>
+      </div>
+      <div class="detail-nav-right">
+        <button type="button" class="btn-agent-copy" id="btn-copy-agent-md" title="Copier la fiche synthèse prête pour Obsidian / Agent IA">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copier Fiche Synthèse (Markdown)</span>
+        </button>
+        <button type="button" class="btn-icon-close" id="btn-close-detail" aria-label="Fermer la fiche (Échap)">&times;</button>
+      </div>
+    </div>
+    <div class="detail-modal-body" id="detail-modal-body"></div>
+  </section>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

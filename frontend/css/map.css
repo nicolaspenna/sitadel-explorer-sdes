@@ -1,0 +1,1161 @@
+/* Styles de l'onglet Carte interactive (/carte) — Inspiration explore.data.gouv.fr × Sitadel */
+
+:root {
+  --topbar-h: 60px;
+}
+
+body.map-page {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+}
+
+body.map-page .topbar {
+  flex-shrink: 0;
+}
+
+body.map-page .topbar-inner {
+  max-width: 100%;
+  padding: 10px 18px;
+  gap: 0;
+}
+
+/* Split-screen 390px / 1fr sans scroll global inutile sur desktop */
+.map-workspace {
+  display: flex;
+  flex: 1 1 auto;
+  height: calc(100vh - var(--topbar-h));
+  min-height: 0;
+  overflow: hidden;
+}
+
+.map-left-col {
+  width: 390px;
+  flex: 0 0 390px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  z-index: 10;
+}
+
+.map-left-header {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--border-light);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  flex-shrink: 0;
+}
+
+.map-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.map-bc-btn {
+  border: none;
+  background: transparent;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--brand-blue);
+}
+
+.map-bc-btn:hover {
+  background: var(--brand-blue-soft);
+  text-decoration: underline;
+}
+
+.map-bc-current {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.map-bc-sep {
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.map-sidebar-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.map-sidebar-subtitle {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.map-sidebar-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+/* Bandeau couverture locale / Hydratation DiDo */
+.map-coverage-banner {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid #bae6fd;
+  background: #f0f9ff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-coverage-banner.is-empty {
+  border-color: #fde68a;
+  background: #fffbeb;
+}
+
+.map-coverage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.map-coverage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0369a1;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.map-coverage-banner.is-empty .map-coverage-badge {
+  color: #92400e;
+  background: #fef3c7;
+  border-color: #fde68a;
+}
+
+.map-coverage-meta {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.map-coverage-precision {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.map-prec-chip {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+
+.map-btn-sm {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+/* KPIs principaux + infobulle ? pure CSS */
+.map-kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.map-kpi-card {
+  position: relative;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.map-kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.map-kpi-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+
+.map-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.map-kpi-sub {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+/* Infobulle ? CSS propre */
+.map-help-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.map-help-btn {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
+
+.map-help-btn:hover,
+.map-help-btn:focus-visible {
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+  outline: none;
+}
+
+.map-help-tip {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 220px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-2px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.map-help-wrap:hover .map-help-tip,
+.map-help-btn:focus-visible + .map-help-tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Mini-tableau des 4 fichiers Sitadel */
+.map-panel-card {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-panel-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.map-ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.map-ds-table td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: middle;
+}
+
+.map-ds-table tr:last-child td {
+  border-bottom: none;
+}
+
+.map-ds-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.map-ds-bar-cell {
+  width: 36%;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.map-ds-bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-muted);
+  overflow: hidden;
+}
+
+.map-ds-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.22s ease;
+}
+
+.map-ds-count {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* Conteneurs Chart.js */
+.map-chart-box {
+  position: relative;
+  width: 100%;
+  height: 168px;
+}
+
+.map-chart-box--bar {
+  height: 142px;
+}
+
+.map-chart-empty {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* Vue Inspection Point / Parcelle cliquée */
+.map-inspect-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-inspect-notice {
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  font-size: 11.5px;
+  line-height: 1.4;
+  border: 1px solid #bae6fd;
+  background: #f0f9ff;
+  color: #0369a1;
+}
+
+.map-inspect-notice--cadastre {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+  font-weight: 600;
+}
+
+.map-inspect-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.map-permit-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--card-accent, var(--brand-blue));
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.map-permit-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.map-permit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.map-permit-prec-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.geo-prec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.geo-prec-badge--parcel {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.geo-prec-badge--address {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.geo-prec-badge--commune {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.map-parcel-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+}
+
+.map-permit-loc {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.map-permit-addr {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.map-permit-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+}
+
+.map-permit-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.btn-map-detail {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brand-blue);
+  background: #f0f9ff;
+  color: var(--brand-blue);
+  font-weight: 700;
+  font-size: 12px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.btn-map-detail:hover {
+  background: var(--brand-blue);
+  color: #ffffff;
+}
+
+/* Zone carte droite */
+.map-canvas-col {
+  flex: 1 1 auto;
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+#sitadel-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Repositionne les contrôles MapLibre haut-gauche proprement */
+#sitadel-map .maplibregl-ctrl-top-left {
+  top: 12px;
+  left: 12px;
+}
+
+/* Tooltip de survol non-intrusif */
+.map-tooltip {
+  position: absolute;
+  z-index: 30;
+  pointer-events: none;
+  max-width: 280px;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.94);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1.38;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.map-tooltip-title,
+.map-tt-title {
+  font-weight: 700;
+  font-size: 12.5px;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+}
+
+.map-tooltip-meta,
+.map-tt-sub {
+  font-size: 11px;
+  color: #e2e8f0;
+}
+
+.map-tt-meta {
+  font-size: 10.5px;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+.map-tt-hint {
+  font-size: 10.5px;
+  color: #93c5fd;
+  margin-top: 3px;
+  font-weight: 600;
+}
+
+/* Overlay haut-droit façon explore.data.gouv.fr (#searchMap + #filtersContainer) */
+.map-overlay-top-right {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 20;
+  width: 340px;
+  max-width: calc(100% - 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-search-wrap {
+  position: relative;
+}
+
+.map-search-box {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.map-search-box:focus-within {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(0, 119, 204, 0.16), var(--shadow-md);
+}
+
+.map-search-icon {
+  display: inline-flex;
+  padding: 0 8px 0 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.map-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 13px;
+  color: var(--text-primary);
+  padding: 6px 4px 6px 0;
+}
+
+.map-search-clear {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 6px;
+}
+
+.map-search-clear:hover {
+  color: var(--text-primary);
+}
+
+.map-search-btn {
+  height: 100%;
+  border: none;
+  border-left: 1px solid var(--border-light);
+  background: var(--brand-blue);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+
+.map-search-btn:hover {
+  background: var(--brand-blue-hover);
+}
+
+.map-search-suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  max-height: 290px;
+  overflow-y: auto;
+  z-index: 25;
+}
+
+.map-geo-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  background: #ffffff;
+  text-align: left;
+}
+
+.map-geo-item:last-child {
+  border-bottom: none;
+}
+
+.map-geo-item:hover {
+  background: var(--brand-blue-soft);
+}
+
+.map-geo-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.map-geo-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Panneau filtres repliable */
+.map-filters-box {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.map-filters-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.map-filters-toggle:hover {
+  background: var(--bg-subtle);
+}
+
+.map-filters-toggle-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.map-active-filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--brand-blue);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.map-filters-chevron {
+  transition: transform 0.16s ease;
+}
+
+.map-filters-toggle[aria-expanded="true"] .map-filters-chevron {
+  transform: rotate(180deg);
+}
+
+.map-filters-body {
+  border-top: 1px solid var(--border-light);
+  padding: 11px 12px 12px;
+  max-height: calc(100vh - var(--topbar-h) - 180px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.map-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.map-filter-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.map-q-row {
+  display: flex;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  overflow: hidden;
+  height: 34px;
+}
+
+.map-q-row select {
+  border: none;
+  border-right: 1px solid var(--border-light);
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 0 6px;
+  outline: none;
+}
+
+.map-q-row input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0 8px;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.map-year-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.map-year-pill {
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.map-year-pill:hover {
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+}
+
+.map-year-pill.active {
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
+  color: #ffffff;
+}
+
+.map-date-pair,
+.map-num-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.map-date-pair label,
+.map-num-pair label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.map-date-pair input,
+.map-num-pair input,
+.map-select-full {
+  height: 32px;
+  padding: 0 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  font-size: 12px;
+  color: var(--text-primary);
+  width: 100%;
+}
+
+.map-etat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 8px;
+}
+
+.map-etat-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.map-etat-check input {
+  accent-color: var(--brand-blue);
+}
+
+.map-filters-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border-light);
+}
+
+/* Overlay bas-gauche : Légende dynamique + Choroplèthe + Cadastre (au-dessus de l'échelle) */
+.map-legend-card {
+  position: absolute;
+  bottom: 44px;
+  left: 12px;
+  z-index: 15;
+  width: 236px;
+  padding: 10px 11px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-canvas-col .maplibregl-ctrl-bottom-left {
+  bottom: 6px;
+  left: 12px;
+}
+
+.map-canvas-col .maplibregl-ctrl-bottom-right {
+  bottom: 8px;
+  right: 74px;
+  max-width: calc(100% - 338px);
+}
+
+.map-color-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-muted);
+}
+
+.map-color-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 4px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.map-color-btn.active {
+  background: #ffffff;
+  color: var(--brand-blue);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-legend-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 8px;
+}
+
+.map-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-primary);
+  min-width: 0;
+}
+
+.map-legend-item span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+}
+
+.map-legend-toggles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-light);
+}
+
+.map-toggle-chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.map-toggle-chk input {
+  accent-color: var(--brand-blue);
+}
+
+.map-choro-ramp {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 5px;
+  border-top: 1px solid var(--border-light);
+}
+
+.map-choro-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.map-choro-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981 0%, #f59e0b 35%, #2563eb 70%, #e11953 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.map-choro-bounds {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+/* Overlay bas-droit : Vignette 50x50 px Plan <-> Satellite IGN */
+.map-basemap-toggle {
+  position: absolute;
+  bottom: 24px;
+  right: 14px;
+  z-index: 15;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0f172a;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28);
+  display: block;
+}
+
+.map-basemap-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--brand-blue);
+}
+
+.basemap-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.basemap-thumb svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.basemap-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2px 3px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+/* Responsive mobile / tablette <= 960px */
+@media (max-width: 960px) {
+  body.map-page {
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .map-workspace {
+    flex-direction: column-reverse;
+    height: auto;
+    overflow: visible;
+  }
+
+  .map-canvas-col {
+    width: 100%;
+    height: 60vh;
+    min-height: 380px;
+    flex: none;
+  }
+
+  .map-left-col {
+    width: 100%;
+    flex: none;
+    border-right: none;
+    border-top: 1px solid var(--border-light);
+    overflow: visible;
+  }
+
+  .map-sidebar-body {
+    overflow-y: visible;
+  }
+
+  .map-overlay-top-right {
+    top: 10px;
+    right: 10px;
+    left: 54px;
+    width: auto;
+    max-width: none;
+  }
+
+  .map-legend-card {
+    bottom: 10px;
+    left: 10px;
+    width: 210px;
+    padding: 8px 9px;
+  }
+
+  .map-basemap-toggle {
+    bottom: 14px;
+    right: 10px;
+  }
+
+  .map-canvas-col .maplibregl-ctrl-bottom-right {
+    right: 68px;
+    max-width: calc(100% - 302px);
+  }
+}

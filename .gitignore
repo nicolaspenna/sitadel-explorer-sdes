@@ -1,0 +1,27 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.ruff_cache/
+.mypy_cache/
+
+# Caches et bases SQLite locales (régénérables via backend/scripts/)
+backend/.cache/
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+backend/data/*.sqlite*
+
+# Secrets et variables d'environnement
+.env
+.env.*
+!.env.example
+
+# Système & éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

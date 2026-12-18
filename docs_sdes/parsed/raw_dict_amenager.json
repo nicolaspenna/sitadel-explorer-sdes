@@ -1,0 +1,1010 @@
+{
+  "filename": "dictionnaire-variables-permis-amenager-20261027-modification.xls",
+  "sheet_names": [
+    "Variables_Permis_Aménager"
+  ],
+  "sheets": [
+    {
+      "sheet_name": "Variables_Permis_Aménager",
+      "nrows": 83,
+      "ncols": 7,
+      "non_empty_rows": 83,
+      "rows": [
+        {
+          "row": 1,
+          "values": [
+            "Nom de la variable",
+            "Description de la variable",
+            "Nouveau mai 2022?",
+            "Modalités",
+            "Format",
+            "Observations",
+            "Origine"
+          ]
+        },
+        {
+          "row": 2,
+          "values": [
+            "REG_CODE",
+            "Code de la région du lieu des travaux",
+            null,
+            "Nomenclature du Code Officiel Géographique (COG Insee)",
+            "Alphanumérique, 2 caractères",
+            null,
+            "Numéro d'enregistrement du PA"
+          ]
+        },
+        {
+          "row": 3,
+          "values": [
+            "DEP_CODE",
+            "Code du département du lieu des travaux",
+            null,
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Numéro d'enregistrement du PA"
+          ]
+        },
+        {
+          "row": 4,
+          "values": [
+            "COMM",
+            "Code de la commune du lieu des travaux",
+            null,
+            "Nomenclature du Code Officiel Géographique (COG Insee)",
+            "Alphanumérique, 5 caractères",
+            "Le code vient directement du numéro d'enregistrement de la DAU, donc dépend du code de la commune au moment où la DAU a été déposée ; il n'est pas recodifié dans un millésime particulier du COG",
+            "Numéro d'enregistrement du PA"
+          ]
+        },
+        {
+          "row": 5,
+          "values": [
+            "NUM_PA",
+            "Numéro d'enregistrement du permis d'aménager (PA)",
+            null,
+            null,
+            "Alphanumérique, 13 caractères",
+            "Numéro sur 13 caractères : les 6 premiers caractères correspondent au code commune, les 2 suivants à l'année de dépôt de la DAU, les 5 derniers à un numéro d'ordre",
+            "Numéro d'enregistrement du PA"
+          ]
+        },
+        {
+          "row": 6,
+          "values": [
+            "ETAT_PA",
+            "Etat d'avancement du projet",
+            null,
+            "2 = Autorisé\n4 = annulé\n5 = Commencé\n6 = terminé",
+            "Numérique, 1 chiffre",
+            "Toutes les DAU du fichier ont été autorisées ; les modalités 4 à 6 concernent des DAU pour lesquelles est connu l'état postérieur d'avancement du projet .",
+            "Décision / suivi des travaux"
+          ]
+        },
+        {
+          "row": 7,
+          "values": [
+            "DATE_REELLE_AUTORISATION",
+            "Date réelle d'autorisation initiale",
+            null,
+            null,
+            "Date, format AAAA-MM-JJ",
+            "Date de décision relative à la demande initiale, sans prise en compte d'éventuels modificatifs.",
+            "Décision"
+          ]
+        },
+        {
+          "row": 8,
+          "values": [
+            "DATE_REELLE_DOC",
+            "Date réelle d'ouverture de chantier",
+            null,
+            null,
+            "Date, format AAAA-MM-JJ",
+            null,
+            "Déclaration officielle (DOC)"
+          ]
+        },
+        {
+          "row": 9,
+          "values": [
+            "DATE_REELLE_DAACT",
+            "Date réelle d'achèvement des travaux",
+            null,
+            null,
+            "Date, format AAAA-MM-JJ",
+            null,
+            "Déclaration officielle (DAACT)"
+          ]
+        },
+        {
+          "row": 10,
+          "values": [
+            "AN_DEPOT",
+            "Année de dépôt de la DAU",
+            "Introduit en mai 2022",
+            null,
+            "Numérique, 4 chiffres",
+            "2 caractères issus du numéro d'enregistrement de la DAU",
+            "Numéro d'enregistrement de la DAU"
+          ]
+        },
+        {
+          "row": 11,
+          "values": [
+            "DR_DEPOT",
+            "Date réelle de dépôt de la DAU",
+            "introduit en avril 2026",
+            null,
+            "Date, format AAAA-MM-JJ"
+          ]
+        },
+        {
+          "row": 12,
+          "values": [
+            "DPC_AUT",
+            "Date (mois) de prise en compte (DPC) de l'autorisation initiale",
+            null,
+            null,
+            "Date, format AAAAMM",
+            "Une autorisation délivrée le 6 décembre 2020 enregistrée dans Sitadel en mars 2021 (du fait d'un retard de collecte) a pour date de prise en compte \"202102\" et pour date réelle \"2020-12-06\" ; elle est diffusée fin mars 2021.",
+            "Gestion de la collecte"
+          ]
+        },
+        {
+          "row": 13,
+          "values": [
+            "DPC_DOC",
+            "Date (mois) de prise en compte (DPC) de l'ouverture du chantier",
+            null,
+            null,
+            "Date, format AAAAMM",
+            "Une ouverture de chantier ayant eu lieu le 6 décembre 2020 enregistrée dans Sitadel en mars 2021 (du fait d'un retard de collecte) a pour date de prise en compte \"202102\" et pour date réelle \"2020-12-06\" ; elle est diffusée fin mars 2021.",
+            "Gestion de la collecte"
+          ]
+        },
+        {
+          "row": 14,
+          "values": [
+            "DPC_DERN",
+            "Date (mois) (DPC) de prise en compte du dernier événement reçu",
+            null,
+            null,
+            "Date, format AAAAMM",
+            "Date de prise en compte du dernier événement reçu dans le cycle de vie de l'autorisation d'urbanisme (autorisation ou mise en chantier ou achèvement des travaux).",
+            "Gestion de la collecte"
+          ]
+        },
+        {
+          "row": 15,
+          "values": [
+            "APE_DEM",
+            "Code d'activité principale de l'établissement d'un demandeur avéré en tant que personne morale",
+            null,
+            "Nomenclature NAF Rév2",
+            "Alphanumérique, 6 caractères",
+            "Indisponible pour les personnes physiques, les personnes morales assimilées à des personnes physiques, et les demandeurs non retrouvés dans Sirène",
+            "Sirène"
+          ]
+        },
+        {
+          "row": 16,
+          "values": [
+            "CJ_DEM",
+            "Catégorie juridique d'un demandeur avéré en tant que personne morale",
+            null,
+            "Nomenclature du répertoire Sirène",
+            "Numérique, 4 chiffres",
+            "Indisponible pour les personnes physiques, les personnes morales assimilées à des personnes physiques, et les demandeurs non retrouvés dans Sirène",
+            "Sirène"
+          ]
+        },
+        {
+          "row": 17,
+          "values": [
+            "DENOM_DEM",
+            "Dénomination d'un demandeur avéré en tant que personne morale",
+            null,
+            null,
+            "Alphanumérique, 120 caractères",
+            "Indisponible pour les personnes physiques, les personnes morales assimilées à des personnes physiques, et les demandeurs non retrouvés dans Sirène",
+            "Sirène"
+          ]
+        },
+        {
+          "row": 18,
+          "values": [
+            "SIREN_DEM",
+            "Numéro SIREN d'un demandeur avéré en tant que personne morale",
+            null,
+            null,
+            "Alphanumérique, 9 caractères",
+            "Indisponible pour les personnes physiques, les personnes morales assimilées à des personnes physiques, et les demandeurs non retrouvés dans Sirène",
+            "Formulaire ou recherche à partir de la dénomination"
+          ]
+        },
+        {
+          "row": 19,
+          "values": [
+            "SIRET_DEM",
+            "Numéro SIRET d'un demandeur avéré en tant que personne morale",
+            null,
+            null,
+            "Alphanumérique, 14 caractères",
+            "Indisponible pour les personnes physiques, les personnes morales assimilées à des personnes physiques, et les demandeurs non retrouvés dans Sirène",
+            "Formulaire ou recherche à partir de la dénomination"
+          ]
+        },
+        {
+          "row": 20,
+          "values": [
+            "CODPOST_DEM",
+            "Code postal du demandeur",
+            null,
+            null,
+            "Alphanumérique, 5 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 21,
+          "values": [
+            "LOCALITE_DEM",
+            "Localité du demandeur",
+            null,
+            null,
+            "Alphanumérique, 32 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 22,
+          "values": [
+            "REC_ARCHI",
+            "Indicateur de recours à un architecte",
+            null,
+            "1 si oui, 0 si non",
+            "Booléen, 1 caractère",
+            "Insuffisamment renseigné",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 23,
+          "values": [
+            "ADR_NUM_TER",
+            "Numéro de voie du terrain",
+            null,
+            null,
+            "Alphanumérique, 5 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 24,
+          "values": [
+            "ADR_LIBVOIE_TER",
+            "Libellé de la voie du terrain",
+            null,
+            null,
+            "Alphanumérique, 26 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 25,
+          "values": [
+            "ADR_LIEUDIT_TER",
+            "Lieu-dit du terrain",
+            null,
+            null,
+            "Alphanumérique, 38 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 26,
+          "values": [
+            "ADR_LOCALITE_TER",
+            "Localité du terrain",
+            null,
+            null,
+            "Alphanumérique, 32 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 27,
+          "values": [
+            "ADR_CODPOST_TER",
+            "Code postal du terrain",
+            null,
+            null,
+            "Alphanumérique, 5 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 28,
+          "values": [
+            "SEC_CADASTRE1",
+            "Section cadastrale 1",
+            null,
+            null,
+            "Alphanumérique, 2 caractères",
+            "Les préfixes sont en général absents de Sitadel",
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 29,
+          "values": [
+            "NUM_CADASTRE1",
+            "Numéro parcelle cadastrale 1",
+            null,
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 30,
+          "values": [
+            "SEC_CADASTRE2",
+            "Section cadastrale 2",
+            null,
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 31,
+          "values": [
+            "NUM_CADASTRE2",
+            "Numéro parcelle cadastrale 2",
+            null,
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 32,
+          "values": [
+            "SEC_CADASTRE3",
+            "Section cadastrale 3",
+            null,
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 33,
+          "values": [
+            "NUM_CADASTRE3",
+            "Numéro parcelle cadastrale 3",
+            null,
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 34,
+          "values": [
+            "SEC_CADASTRE4",
+            "Section cadastrale 4",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 35,
+          "values": [
+            "NUM_CADASTRE4",
+            "Numéro parcelle cadastrale 4",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 36,
+          "values": [
+            "SEC_CADASTRE5",
+            "Section cadastrale 5",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 37,
+          "values": [
+            "NUM_CADASTRE5",
+            "Numéro parcelle cadastrale 5",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 38,
+          "values": [
+            "SEC_CADASTRE6",
+            "Section cadastrale 6",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 39,
+          "values": [
+            "NUM_CADASTRE6",
+            "Numéro parcelle cadastrale 6",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 40,
+          "values": [
+            "SEC_CADASTRE7",
+            "Section cadastrale 7",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 41,
+          "values": [
+            "NUM_CADASTRE7",
+            "Numéro parcelle cadastrale 7",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 42,
+          "values": [
+            "SEC_CADASTRE8",
+            "Section cadastrale 8",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 43,
+          "values": [
+            "NUM_CADASTRE8",
+            "Numéro parcelle cadastrale 8",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 44,
+          "values": [
+            "SEC_CADASTRE9",
+            "Section cadastrale 9",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 45,
+          "values": [
+            "NUM_CADASTRE9",
+            "Numéro parcelle cadastrale 9",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 46,
+          "values": [
+            "SEC_CADASTRE10",
+            "Section cadastrale 10",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 47,
+          "values": [
+            "NUM_CADASTRE10",
+            "Numéro parcelle cadastrale 10",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 48,
+          "values": [
+            "SEC_CADASTRE11",
+            "Section cadastrale 11",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 49,
+          "values": [
+            "NUM_CADASTRE11",
+            "Numéro parcelle cadastrale 11",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 50,
+          "values": [
+            "SEC_CADASTRE12",
+            "Section cadastrale 12",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 51,
+          "values": [
+            "NUM_CADASTRE12",
+            "Numéro parcelle cadastrale 12",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 52,
+          "values": [
+            "SEC_CADASTRE13",
+            "Section cadastrale 13",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 53,
+          "values": [
+            "NUM_CADASTRE13",
+            "Numéro parcelle cadastrale 13",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 54,
+          "values": [
+            "SEC_CADASTRE14",
+            "Section cadastrale 14",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 55,
+          "values": [
+            "NUM_CADASTRE14",
+            "Numéro parcelle cadastrale 14",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 56,
+          "values": [
+            "SEC_CADASTRE15",
+            "Section cadastrale 15",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 57,
+          "values": [
+            "NUM_CADASTRE15",
+            "Numéro parcelle cadastrale 15",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 58,
+          "values": [
+            "SEC_CADASTRE16",
+            "Section cadastrale 16",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 59,
+          "values": [
+            "NUM_CADASTRE16",
+            "Numéro parcelle cadastrale 16",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 60,
+          "values": [
+            "SEC_CADASTRE17",
+            "Section cadastrale 17",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 61,
+          "values": [
+            "NUM_CADASTRE17",
+            "Numéro parcelle cadastrale 17",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 62,
+          "values": [
+            "SEC_CADASTRE18",
+            "Section cadastrale 18",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 63,
+          "values": [
+            "NUM_CADASTRE18",
+            "Numéro parcelle cadastrale 18",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 64,
+          "values": [
+            "SEC_CADASTRE19",
+            "Section cadastrale 19",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 65,
+          "values": [
+            "NUM_CADASTRE19",
+            "Numéro parcelle cadastrale 19",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 66,
+          "values": [
+            "SEC_CADASTRE20",
+            "Section cadastrale 20",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 67,
+          "values": [
+            "NUM_CADASTRE20",
+            "Numéro parcelle cadastrale 20",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 68,
+          "values": [
+            "SEC_CADASTRE21",
+            "Section cadastrale 21",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 69,
+          "values": [
+            "NUM_CADASTRE21",
+            "Numéro parcelle cadastrale 21",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 70,
+          "values": [
+            "SEC_CADASTRE22",
+            "Section cadastrale 22",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 71,
+          "values": [
+            "NUM_CADASTRE22",
+            "Numéro parcelle cadastrale 22",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 72,
+          "values": [
+            "SEC_CADASTRE23",
+            "Section cadastrale 23",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 73,
+          "values": [
+            "NUM_CADASTRE23",
+            "Numéro parcelle cadastrale 23",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 74,
+          "values": [
+            "SEC_CADASTRE24",
+            "Section cadastrale 24",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 75,
+          "values": [
+            "NUM_CADASTRE24",
+            "Numéro parcelle cadastrale 24",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 76,
+          "values": [
+            "SEC_CADASTRE25",
+            "Section cadastrale 25",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 2 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 77,
+          "values": [
+            "NUM_CADASTRE25",
+            "Numéro parcelle cadastrale 25",
+            "Introduit en octobre 2026",
+            null,
+            "Alphanumérique, 4 caractères",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 78,
+          "values": [
+            "AGRIVOLTAIQUE",
+            "Projet portant sur une installation photovoltaïque",
+            "Introduit en octobre 2026",
+            "1 si oui, 0 si non, vide si non renseigné",
+            "Booléen, 1 caractère",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 79,
+          "values": [
+            "EMPRISE_SOL_AVANT",
+            "Emprise au sol avant travaux (en m2)",
+            "Introduit en octobre 2026",
+            null,
+            "Numérique, max. 8 chiffres",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 80,
+          "values": [
+            "EMPRISE_SOL_CREEE",
+            "Emprise au sol créée (en m2)",
+            "Introduit en octobre 2026",
+            null,
+            "Numérique, max. 8 chiffres",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 81,
+          "values": [
+            "EMPRISE_SOL_SUPPRIMEE",
+            "Emprise au sol supprimée (en m2)",
+            "Introduit en octobre 2026",
+            null,
+            "Numérique, max. 8 chiffres",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 82,
+          "values": [
+            "SUPERFICIE_TERRAIN",
+            "Superficie du terrain (en m2)",
+            null,
+            null,
+            "Numérique, max. 8 chiffres",
+            null,
+            "Formulaire"
+          ]
+        },
+        {
+          "row": 83,
+          "values": [
+            "ZONE_OP",
+            "Code \"zone opératoire\"",
+            null,
+            "1 = Lotissement\n2 = ZAC\n3 = AFU\n4 = Hors zones ou ne sais pas",
+            "Numérique, 1 chiffre",
+            "Très insuffisamment renseigné",
+            "Formulaire"
+          ]
+        }
+      ]
+    }
+  ]
+}

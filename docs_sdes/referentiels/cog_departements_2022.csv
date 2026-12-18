@@ -1,0 +1,111 @@
+"Identifiant de la zone";"Millésime de la zone";"Type de la zone";"Niveau géographique de la zone";"Code de la zone dans le millésime";"Code actuel de la zone";"Nom officiel de la zone";"Nom de la zone en majuscule";"Nom la zone en miniscule";"Localisation de la zone - Longitude";"Localisation de la zone - Latitude"
+"ID";"MILLESIME";"TYPE";"LEVEL";"CODE_MILLESIME";"CODE_CURRENT";"OFFICIAL_NAME";"UPPER_NAME";"LOWER_NAME";"LONGITUDE";"LATITUDE"
+"dpt:01@2022";2022;"dpt";"departement";"01";"01";"Ain";"AIN";"ain";5.348847826936488;46.09982834927345
+"dpt:02@2022";2022;"dpt";"departement";"02";"02";"Aisne";"AISNE";"aisne";3.559264771728508;49.56151843459878
+"dpt:03@2022";2022;"dpt";"departement";"03";"03";"Allier";"ALLIER";"allier";3.1873107588553915;46.39365956968429
+"dpt:04@2022";2022;"dpt";"departement";"04";"04";"Alpes-de-Haute-Provence";"ALPES DE HAUTE PROVENCE";"alpes-de-haute-provence";6.244801909752143;44.10630081011708
+"dpt:05@2022";2022;"dpt";"departement";"05";"05";"Hautes-Alpes";"HAUTES ALPES";"hautes-alpes";6.2649734711125955;44.6639238060736
+"dpt:06@2022";2022;"dpt";"departement";"06";"06";"Alpes-Maritimes";"ALPES MARITIMES";"alpes-maritimes";7.116228574518459;43.93811480964842
+"dpt:07@2022";2022;"dpt";"departement";"07";"07";"Ardèche";"ARDECHE";"ardèche";4.425545130238951;44.75280370269837
+"dpt:08@2022";2022;"dpt";"departement";"08";"08";"Ardennes";"ARDENNES";"ardennes";4.639980717851808;49.616198362361196
+"dpt:09@2022";2022;"dpt";"departement";"09";"09";"Ariège";"ARIEGE";"ariège";1.503877415010055;42.92072788125892
+"dpt:10@2022";2022;"dpt";"departement";"10";"10";"Aube";"AUBE";"aube";4.161583504217574;48.304599500625
+"dpt:11@2022";2022;"dpt";"departement";"11";"11";"Aude";"AUDE";"aude";2.4133621627054174;43.10350983877211
+"dpt:12@2022";2022;"dpt";"departement";"12";"12";"Aveyron";"AVEYRON";"aveyron";2.6786479502290033;44.28125750254048
+"dpt:13@2022";2022;"dpt";"departement";"13";"13";"Bouches-du-Rhône";"BOUCHES DU RHONE";"bouches-du-rhône";5.085037669617315;43.545726478983894
+"dpt:14@2022";2022;"dpt";"departement";"14";"14";"Calvados";"CALVADOS";"calvados";-0.3616684605194161;49.099743601833715
+"dpt:15@2022";2022;"dpt";"departement";"15";"15";"Cantal";"CANTAL";"cantal";2.669115174499047;45.051263816727634
+"dpt:16@2022";2022;"dpt";"departement";"16";"16";"Charente";"CHARENTE";"charente";0.20302935767456087;45.71866250083582
+"dpt:17@2022";2022;"dpt";"departement";"17";"17";"Charente-Maritime";"CHARENTE MARITIME";"charente-maritime";-0.6762405302732426;45.78106585395953
+"dpt:18@2022";2022;"dpt";"departement";"18";"18";"Cher";"CHER";"cher";2.4911143179557174;47.06578879395157
+"dpt:19@2022";2022;"dpt";"departement";"19";"19";"Corrèze";"CORREZE";"corrèze";1.8778257068171842;45.357368233866495
+"dpt:21@2022";2022;"dpt";"departement";"21";"21";"Côte-d'Or";"COTE D OR";"côte-d'or";4.771868015524118;47.4255133726045
+"dpt:22@2022";2022;"dpt";"departement";"22";"22";"Côtes-d'Armor";"COTES D ARMOR";"côtes-d'armor";-2.864553780099686;48.44039648654851
+"dpt:23@2022";2022;"dpt";"departement";"23";"23";"Creuse";"CREUSE";"creuse";2.0184210452936058;46.0906207812683
+"dpt:24@2022";2022;"dpt";"departement";"24";"24";"Dordogne";"DORDOGNE";"dordogne";0.7411699635512085;45.105054265447876
+"dpt:25@2022";2022;"dpt";"departement";"25";"25";"Doubs";"DOUBS";"doubs";6.362825050524773;47.166165097486044
+"dpt:26@2022";2022;"dpt";"departement";"26";"26";"Drôme";"DROME";"drôme";5.167193165663354;44.68538462682279
+"dpt:27@2022";2022;"dpt";"departement";"27";"27";"Eure";"EURE";"eure";0.9960826834418893;49.113848023932235
+"dpt:28@2022";2022;"dpt";"departement";"28";"28";"Eure-et-Loir";"EURE ET LOIR";"eure-et-loir";1.3702063204263368;48.38801556316618
+"dpt:29@2022";2022;"dpt";"departement";"29";"29";"Finistère";"FINISTERE";"finistère";-4.059881918198741;48.26181195473073
+"dpt:2A@2022";2022;"dpt";"departement";"2A";"2A";"Corse-du-Sud";"CORSE DU SUD";"corse-du-sud";8.989032841191971;41.863460106671134
+"dpt:2B@2022";2022;"dpt";"departement";"2B";"2B";"Haute-Corse";"HAUTE CORSE";"haute-corse";9.20697618366962;42.39489482906391
+"dpt:30@2022";2022;"dpt";"departement";"30";"30";"Gard";"GARD";"gard";4.179947921184597;43.993735408379635
+"dpt:31@2022";2022;"dpt";"departement";"31";"31";"Haute-Garonne";"HAUTE GARONNE";"haute-garonne";1.174260617546838;43.35865337826204
+"dpt:32@2022";2022;"dpt";"departement";"32";"32";"Gers";"GERS";"gers";0.45255011554310004;43.69269151662316
+"dpt:33@2022";2022;"dpt";"departement";"33";"33";"Gironde";"GIRONDE";"gironde";-0.5759253766533055;44.82465813311469
+"dpt:34@2022";2022;"dpt";"departement";"34";"34";"Hérault";"HERAULT";"hérault";3.368522861604202;43.579625727331006
+"dpt:35@2022";2022;"dpt";"departement";"35";"35";"Ille-et-Vilaine";"ILLE ET VILAINE";"ille-et-vilaine";-1.6378099302530085;48.154761968461685
+"dpt:36@2022";2022;"dpt";"departement";"36";"36";"Indre";"INDRE";"indre";1.5760567625640118;46.77818398482923
+"dpt:37@2022";2022;"dpt";"departement";"37";"37";"Indre-et-Loire";"INDRE ET LOIRE";"indre-et-loire";0.6913170506873693;47.25854499283645
+"dpt:38@2022";2022;"dpt";"departement";"38";"38";"Isère";"ISERE";"isère";5.57397762065692;45.2639063191339
+"dpt:39@2022";2022;"dpt";"departement";"39";"39";"Jura";"JURA";"jura";5.697536495313463;46.72945922095874
+"dpt:40@2022";2022;"dpt";"departement";"40";"40";"Landes";"LANDES";"landes";-0.783949663334957;43.96574463341308
+"dpt:41@2022";2022;"dpt";"departement";"41";"41";"Loir-et-Cher";"LOIR ET CHER";"loir-et-cher";1.4283602614265416;47.61705131027228
+"dpt:42@2022";2022;"dpt";"departement";"42";"42";"Loire";"LOIRE";"loire";4.164812785817066;45.727999867576
+"dpt:43@2022";2022;"dpt";"departement";"43";"43";"Haute-Loire";"HAUTE LOIRE";"haute-loire";3.806219746524443;45.12809148385935
+"dpt:44@2022";2022;"dpt";"departement";"44";"44";"Loire-Atlantique";"LOIRE ATLANTIQUE";"loire-atlantique";-1.6792509022591058;47.36296895020372
+"dpt:45@2022";2022;"dpt";"departement";"45";"45";"Loiret";"LOIRET";"loiret";2.3448716357416766;47.91194101794657
+"dpt:46@2022";2022;"dpt";"departement";"46";"46";"Lot";"LOT";"lot";1.6054573555809455;44.624553001776526
+"dpt:47@2022";2022;"dpt";"departement";"47";"47";"Lot-et-Garonne";"LOT ET GARONNE";"lot-et-garonne";0.4605988895384046;44.367824751327824
+"dpt:48@2022";2022;"dpt";"departement";"48";"48";"Lozère";"LOZERE";"lozère";3.499665223931266;44.51766350677421
+"dpt:49@2022";2022;"dpt";"departement";"49";"49";"Maine-et-Loire";"MAINE ET LOIRE";"maine-et-loire";-0.5591544966455937;47.389980035962225
+"dpt:50@2022";2022;"dpt";"departement";"50";"50";"Manche";"MANCHE";"manche";-1.328945577473875;49.080880278888145
+"dpt:51@2022";2022;"dpt";"departement";"51";"51";"Marne";"MARNE";"marne";4.238530945258657;48.949875133532124
+"dpt:52@2022";2022;"dpt";"departement";"52";"52";"Haute-Marne";"HAUTE MARNE";"haute-marne";5.225546851172103;48.11056286138699
+"dpt:53@2022";2022;"dpt";"departement";"53";"53";"Mayenne";"MAYENNE";"mayenne";-0.6573637810093557;48.14685836349169
+"dpt:54@2022";2022;"dpt";"departement";"54";"54";"Meurthe-et-Moselle";"MEURTHE ET MOSELLE";"meurthe-et-moselle";6.1619841028078675;48.78859628172779
+"dpt:55@2022";2022;"dpt";"departement";"55";"55";"Meuse";"MEUSE";"meuse";5.38141738287024;48.99152520035068
+"dpt:56@2022";2022;"dpt";"departement";"56";"56";"Morbihan";"MORBIHAN";"morbihan";-2.811311222059532;47.84680854810909
+"dpt:57@2022";2022;"dpt";"departement";"57";"57";"Moselle";"MOSELLE";"moselle";6.6615599592178745;49.037639381398165
+"dpt:58@2022";2022;"dpt";"departement";"58";"58";"Nièvre";"NIEVRE";"nièvre";3.5041150463074793;47.11538281050696
+"dpt:59@2022";2022;"dpt";"departement";"59";"59";"Nord";"NORD";"nord";3.213979017607398;50.448710800723674
+"dpt:60@2022";2022;"dpt";"departement";"60";"60";"Oise";"OISE";"oise";2.425093670236286;49.410064448264464
+"dpt:61@2022";2022;"dpt";"departement";"61";"61";"Orne";"ORNE";"orne";0.12762208168412917;48.62308251684061
+"dpt:62@2022";2022;"dpt";"departement";"62";"62";"Pas-de-Calais";"PAS DE CALAIS";"pas-de-calais";2.2861117714112478;50.49380360332545
+"dpt:63@2022";2022;"dpt";"departement";"63";"63";"Puy-de-Dôme";"PUY DE DOME";"puy-de-dôme";3.140424678445607;45.72591400964332
+"dpt:64@2022";2022;"dpt";"departement";"64";"64";"Pyrénées-Atlantiques";"PYRENEES ATLANTIQUES";"pyrénées-atlantiques";-0.7607610781374611;43.25620096333185
+"dpt:65@2022";2022;"dpt";"departement";"65";"65";"Hautes-Pyrénées";"HAUTES PYRENEES";"hautes-pyrénées";0.16420077727844154;43.05346509394585
+"dpt:66@2022";2022;"dpt";"departement";"66";"66";"Pyrénées-Orientales";"PYRENEES ORIENTALES";"pyrénées-orientales";2.522152388647195;42.599712820359684
+"dpt:67@2022";2022;"dpt";"departement";"67";"67";"Bas-Rhin";"BAS RHIN";"bas-rhin";7.552415255033619;48.67142318430868
+"dpt:68@2022";2022;"dpt";"departement";"68";"68";"Haut-Rhin";"HAUT RHIN";"haut-rhin";7.2739547840612335;47.85912297802282
+"dpt:69@2022";2022;"dpt";"departement";"69";"69";"Rhône";"RHONE";"rhône";4.64072381623478;45.87131213622687
+"dpt:70@2022";2022;"dpt";"departement";"70";"70";"Haute-Saône";"HAUTE SAONE";"haute-saône";6.0875712660281875;47.641482799308626
+"dpt:71@2022";2022;"dpt";"departement";"71";"71";"Saône-et-Loire";"SAONE ET LOIRE";"saône-et-loire";4.54264095635349;46.64482860559959
+"dpt:72@2022";2022;"dpt";"departement";"72";"72";"Sarthe";"SARTHE";"sarthe";0.22284220467825708;47.99508411167128
+"dpt:73@2022";2022;"dpt";"departement";"73";"73";"Savoie";"SAVOIE";"savoie";6.442871763557782;45.477436915267454
+"dpt:74@2022";2022;"dpt";"departement";"74";"74";"Haute-Savoie";"HAUTE SAVOIE";"haute-savoie";6.428725683398384;46.03455651203277
+"dpt:75@2022";2022;"dpt";"departement";"75";"75";"Paris";"PARIS";"paris";2.343457607956377;48.85656889528764
+"dpt:76@2022";2022;"dpt";"departement";"76";"76";"Seine-Maritime";"SEINE MARITIME";"seine-maritime";1.0277177999100853;49.654906511157385
+"dpt:77@2022";2022;"dpt";"departement";"77";"77";"Seine-et-Marne";"SEINE ET MARNE";"seine-et-marne";2.93399572759349;48.627542552398076
+"dpt:78@2022";2022;"dpt";"departement";"78";"78";"Yvelines";"YVELINES";"yvelines";1.841122928556809;48.81530432760908
+"dpt:79@2022";2022;"dpt";"departement";"79";"79";"Deux-Sèvres";"DEUX SEVRES";"deux-sèvres";-0.3181106955812572;46.55695762327147
+"dpt:80@2022";2022;"dpt";"departement";"80";"80";"Somme";"SOMME";"somme";2.276148207009002;49.957920964524135
+"dpt:81@2022";2022;"dpt";"departement";"81";"81";"Tarn";"TARN";"tarn";2.165778770031702;43.78539712010146
+"dpt:82@2022";2022;"dpt";"departement";"82";"82";"Tarn-et-Garonne";"TARN ET GARONNE";"tarn-et-garonne";1.2820486856690863;44.08572911870879
+"dpt:83@2022";2022;"dpt";"departement";"83";"83";"Var";"VAR";"var";6.244606512680837;43.44245046701879
+"dpt:84@2022";2022;"dpt";"departement";"84";"84";"Vaucluse";"VAUCLUSE";"vaucluse";5.177161387280646;44.007223911389424
+"dpt:85@2022";2022;"dpt";"departement";"85";"85";"Vendée";"VENDEE";"vendée";-1.2978123831861887;46.67503899084454
+"dpt:86@2022";2022;"dpt";"departement";"86";"86";"Vienne";"VIENNE";"vienne";0.4591355355641552;46.565247336847506
+"dpt:87@2022";2022;"dpt";"departement";"87";"87";"Haute-Vienne";"HAUTE VIENNE";"haute-vienne";1.2352863030117607;45.892520657066655
+"dpt:88@2022";2022;"dpt";"departement";"88";"88";"Vosges";"VOSGES";"vosges";6.380827161809551;48.1962714665309
+"dpt:89@2022";2022;"dpt";"departement";"89";"89";"Yonne";"YONNE";"yonne";3.5636178025528498;47.840296934874026
+"dpt:90@2022";2022;"dpt";"departement";"90";"90";"Territoire de Belfort";"TERRITOIRE DE BELFORT";"territoire de belfort";6.928576626408644;47.63154215229823
+"dpt:91@2022";2022;"dpt";"departement";"91";"91";"Essonne";"ESSONNE";"essonne";2.243015165626014;48.52294910116687
+"dpt:92@2022";2022;"dpt";"departement";"92";"92";"Hauts-de-Seine";"HAUTS DE SEINE";"hauts-de-seine";2.244623065258401;48.84807931445131
+"dpt:93@2022";2022;"dpt";"departement";"93";"93";"Seine-Saint-Denis";"SEINE SAINT DENIS";"seine-saint-denis";2.4779068209686903;48.91773488574496
+"dpt:94@2022";2022;"dpt";"departement";"94";"94";"Val-de-Marne";"VAL DE MARNE";"val-de-marne";2.4692453612592065;48.777381660960906
+"dpt:95@2022";2022;"dpt";"departement";"95";"95";"Val-d'Oise";"VAL D OISE";"val-d'oise";2.1305180882901595;49.0827971312585
+"dpt:971@2022";2022;"dpt";"departement";"971";"971";"Guadeloupe";"GUADELOUPE";"guadeloupe";-61.5410970451446;16.19786504660756
+"dpt:972@2022";2022;"dpt";"departement";"972";"972";"Martinique";"MARTINIQUE";"martinique";-61.020455916426094;14.655356600101616
+"dpt:973@2022";2022;"dpt";"departement";"973";"973";"Guyane";"GUYANE";"guyane";-53.23996727273141;3.915292048227449
+"dpt:974@2022";2022;"dpt";"departement";"974";"974";"La Réunion";"LA REUNION";"la réunion";55.53253605998792;-21.13308523472915
+"dpt:975@2022";2022;"com";"departement";"975";"975";"Saint-Pierre-et-Miquelon";"SAINT-PIERRE-ET-MIQUELON";"saint-pierre-et-miquelon";-56.30759506837106;46.929883013424885
+"dpt:976@2022";2022;"dpt";"departement";"976";"976";"Mayotte";"MAYOTTE";"mayotte";45.14684352844593;-12.82007575549368
+"dpt:977@2022";2022;"com";"departement";"977";"977";"Saint-Barthélemy";"SAINT-BARTHÉLEMY";"saint-barthélemy";-62.83227003571483;17.905210720898044
+"dpt:978@2022";2022;"com";"departement";"978";"978";"Saint-Martin";"SAINT-MARTIN";"saint-martin";-63.05491142904646;18.077472954610794
+"dpt:984@2022";2022;"com";"departement";"984";"984";"Terres australes et antarctiques françaises";"TERRES AUSTRALES ET ANTARTIQUES FRANCAISES";"terres australes et antarctiques françaises";68.9957233896816;-49.071031742976814
+"dpt:986@2022";2022;"com";"departement";"986";"986";"Wallis et Futuna";"WALLIS ET FUTUNA";"wallis et futuna";-177.05993819947867;-13.73855625758164
+"dpt:987@2022";2022;"com";"departement";"987";"987";"Polynésie française";"POLYNÉSIE FRANCAISE";"polynésie française";-145.08001007821827;-15.139953936255084
+"dpt:988@2022";2022;"com";"departement";"988";"988";"Nouvelle-Calédonie";"NOUVELLE-CALÉDONIE";"nouvelle-calédonie";165.70272343832403;-21.304358015899638
+"dpt:989@2022";2022;"com";"departement";"989";"989";"Île de Clipperton";"ÎLE DE CLIPPERTON";"île de clipperton";-109.22126424250821;10.29738938368171

@@ -1,0 +1,215 @@
+{
+  "downloadedAt": "2026-12-16T18:53:18.542Z",
+  "attachments": [
+    {
+      "key": "dict_amenager",
+      "label": "Dictionnaire des variables des permis d'aménager",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/files/9b3be806-351e-4a2c-afa0-2260943be910",
+      "status": 200,
+      "contentType": "application/vnd.ms-excel",
+      "contentDisposition": "attachment; filename=\"dictionnaire-variables-permis-amenager-20261027-modification.xls\"",
+      "originalFilename": "dictionnaire-variables-permis-amenager-20261027-modification.xls",
+      "savedPath": "c:\\Users\\npenn\\Documents\\Marcy\\Admin\\calc-tradeify\\sitadel-explorer\\docs_sdes\\attachments\\dictionnaire-variables-permis-amenager-20261027-modification.xls",
+      "bytes": 54272,
+      "magic": "ole2_xls_or_doc"
+    },
+    {
+      "key": "dict_locaux",
+      "label": "Dictionnaire des variables des permis de construire des locaux",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/files/38ca96c1-c8af-42db-bba1-13cd4bc713f3",
+      "status": 200,
+      "contentType": "application/vnd.ms-excel",
+      "contentDisposition": "attachment; filename=\"dictionnaire-variables-locaux-permis-construire-20261027-modification.xls\"",
+      "originalFilename": "dictionnaire-variables-locaux-permis-construire-20261027-modification.xls",
+      "savedPath": "c:\\Users\\npenn\\Documents\\Marcy\\Admin\\calc-tradeify\\sitadel-explorer\\docs_sdes\\attachments\\dictionnaire-variables-locaux-permis-construire-20261027-modification.xls",
+      "bytes": 75264,
+      "magic": "ole2_xls_or_doc"
+    },
+    {
+      "key": "dict_logements",
+      "label": "Dictionnaire des variables des permis de construire des logements",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/files/ab799b04-0b03-4f96-949c-eb23c478a8e8",
+      "status": 200,
+      "contentType": "application/vnd.ms-excel",
+      "contentDisposition": "attachment; filename=\"dictionnaire-variables-logements-permis-construire-20261027-modification.xls\"",
+      "originalFilename": "dictionnaire-variables-logements-permis-construire-20261027-modification.xls",
+      "savedPath": "c:\\Users\\npenn\\Documents\\Marcy\\Admin\\calc-tradeify\\sitadel-explorer\\docs_sdes\\attachments\\dictionnaire-variables-logements-permis-construire-20261027-modification.xls",
+      "bytes": 72192,
+      "magic": "ole2_xls_or_doc"
+    },
+    {
+      "key": "dict_demolir",
+      "label": "Dictionnaire des variables des permis de démolir",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/files/fafd6542-ecc2-4ee3-9130-f17f7de8da09",
+      "status": 200,
+      "contentType": "application/vnd.ms-excel",
+      "contentDisposition": "attachment; filename=\"dictionnaire-variables-permis-demolir-20261027-modification.xls\"",
+      "originalFilename": "dictionnaire-variables-permis-demolir-20261027-modification.xls",
+      "savedPath": "c:\\Users\\npenn\\Documents\\Marcy\\Admin\\calc-tradeify\\sitadel-explorer\\docs_sdes\\attachments\\dictionnaire-variables-permis-demolir-20261027-modification.xls",
+      "bytes": 53248,
+      "magic": "ole2_xls_or_doc"
+    },
+    {
+      "key": "note_presentation",
+      "label": "Note de présentation de la base ouverte Sitadel",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/files/52ce326b-45b2-42ce-a2e7-4a60554ef559",
+      "status": 200,
+      "contentType": "application/pdf",
+      "contentDisposition": "attachment; filename=\"note-presentation-open-data-sitadel-1erjuin2021.pdf\"",
+      "originalFilename": "note-presentation-open-data-sitadel-1erjuin2021.pdf",
+      "savedPath": "c:\\Users\\npenn\\Documents\\Marcy\\Admin\\calc-tradeify\\sitadel-explorer\\docs_sdes\\attachments\\note-presentation-open-data-sitadel-1erjuin2021.pdf",
+      "bytes": 179545,
+      "magic": "pdf"
+    }
+  ],
+  "api_specs": [
+    {
+      "filename": "dido_global_swagger.json",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/swagger.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "savedPath": "c:\\Users\\npenn\\Documents\\Marcy\\Admin\\calc-tradeify\\sitadel-explorer\\docs_sdes\\api_specs\\dido_global_swagger.json",
+      "bytes": 460333
+    },
+    {
+      "filename": "dataset_sitadel.json",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datasets/6513f0189d7d312c80ec5b5b",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "savedPath": "c:\\Users\\npenn\\Documents\\Marcy\\Admin\\calc-tradeify\\sitadel-explorer\\docs_sdes\\api_specs\\dataset_sitadel.json",
+      "bytes": 456676
+    },
+    {
+      "filename": "metadata_logements.json",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/8b35affb-55fc-4c1f-915b-7750f974446a",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "savedPath": "c:\\Users\\npenn\\Documents\\Marcy\\Admin\\calc-tradeify\\sitadel-explorer\\docs_sdes\\api_specs\\metadata_logements.json",
+      "bytes": 66752
+    },
+    {
+      "filename": "swagger_logements_2026-11.json",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/8b35affb-55fc-4c1f-915b-7750f974446a/swagger.json?millesime=2026-11",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "savedPath": "c:\\Users\\npenn\\Documents\\Marcy\\Admin\\calc-tradeify\\sitadel-explorer\\docs_sdes\\api_specs\\swagger_logements_2026-11.json",
+      "bytes": 756148
+    },
+    {
+      "filename": "metadata_locaux.json",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "savedPath": "c:\\Users\\npenn\\Documents\\Marcy\\Admin\\calc-tradeify\\sitadel-explorer\\docs_sdes\\api_specs\\metadata_locaux.json",
+      "bytes": 67780
+    },
+    {
+      "filename": "swagger_locaux_2026-11.json",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4/swagger.json?millesime=2026-11",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "savedPath": "c:\\Users\\npenn\\Documents\\Marcy\\Admin\\calc-tradeify\\sitadel-explorer\\docs_sdes\\api_specs\\swagger_locaux_2026-11.json",
+      "bytes": 762484
+    },
+    {
+      "filename": "metadata_amenager.json",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/96883f50-538b-41f9-a059-c6eb97e6a23a",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "savedPath": "c:\\Users\\npenn\\Documents\\Marcy\\Admin\\calc-tradeify\\sitadel-explorer\\docs_sdes\\api_specs\\metadata_amenager.json",
+      "bytes": 40475
+    },
+    {
+      "filename": "swagger_amenager_2026-11.json",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/96883f50-538b-41f9-a059-c6eb97e6a23a/swagger.json?millesime=2026-11",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "savedPath": "c:\\Users\\npenn\\Documents\\Marcy\\Admin\\calc-tradeify\\sitadel-explorer\\docs_sdes\\api_specs\\swagger_amenager_2026-11.json",
+      "bytes": 492979
+    },
+    {
+      "filename": "metadata_demolir.json",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/1a9a2f0c-56fe-4e69-84a7-fbbda2121f02",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "savedPath": "c:\\Users\\npenn\\Documents\\Marcy\\Admin\\calc-tradeify\\sitadel-explorer\\docs_sdes\\api_specs\\metadata_demolir.json",
+      "bytes": 39784
+    },
+    {
+      "filename": "swagger_demolir_2026-11.json",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/1a9a2f0c-56fe-4e69-84a7-fbbda2121f02/swagger.json?millesime=2026-11",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "savedPath": "c:\\Users\\npenn\\Documents\\Marcy\\Admin\\calc-tradeify\\sitadel-explorer\\docs_sdes\\api_specs\\swagger_demolir_2026-11.json",
+      "bytes": 479601
+    }
+  ],
+  "referentiels": [
+    {
+      "filename": "cog_regions_2022.csv",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/referentiels/cog/csv?withColumnName=true&withColumnDescription=true&LEVEL=eq:region&MILLESIME=eq:2022",
+      "status": 200,
+      "contentType": "text/csv; charset=utf-8",
+      "savedPath": "c:\\Users\\npenn\\Documents\\Marcy\\Admin\\calc-tradeify\\sitadel-explorer\\docs_sdes\\referentiels\\cog_regions_2022.csv",
+      "bytes": 4176
+    },
+    {
+      "filename": "cog_departements_2022.csv",
+      "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/referentiels/cog/csv?withColumnName=true&withColumnDescription=true&LEVEL=eq:departement&MILLESIME=eq:2022",
+      "status": 200,
+      "contentType": "text/csv; charset=utf-8",
+      "savedPath": "c:\\Users\\npenn\\Documents\\Marcy\\Admin\\calc-tradeify\\sitadel-explorer\\docs_sdes\\referentiels\\cog_departements_2022.csv",
+      "bytes": 14133
+    }
+  ],
+  "discovered_referentiel_paths": [
+    "/v1/referentiels/tags",
+    "/v1/referentiels/tags/csv",
+    "/v1/referentiels/tags/xlsx",
+    "/v1/referentiels/tags/json",
+    "/v1/referentiels/tags/{id}",
+    "/v1/referentiels/stationsEsu",
+    "/v1/referentiels/stationsEsu/csv",
+    "/v1/referentiels/stationsEsu/xlsx",
+    "/v1/referentiels/stationsEsu/json",
+    "/v1/referentiels/stationsEsu/{id}",
+    "/v1/referentiels/stationsEsu/spatial/geojson",
+    "/v1/referentiels/stationsAir",
+    "/v1/referentiels/stationsAir/csv",
+    "/v1/referentiels/stationsAir/xlsx",
+    "/v1/referentiels/stationsAir/json",
+    "/v1/referentiels/stationsAir/{id}",
+    "/v1/referentiels/stationsAir/spatial/geojson",
+    "/v1/referentiels/ports",
+    "/v1/referentiels/ports/csv",
+    "/v1/referentiels/ports/xlsx",
+    "/v1/referentiels/ports/json",
+    "/v1/referentiels/ports/{id}",
+    "/v1/referentiels/polluantsEau",
+    "/v1/referentiels/polluantsEau/csv",
+    "/v1/referentiels/polluantsEau/xlsx",
+    "/v1/referentiels/polluantsEau/json",
+    "/v1/referentiels/polluantsEau/{id}",
+    "/v1/referentiels/naf",
+    "/v1/referentiels/naf/csv",
+    "/v1/referentiels/naf/xlsx",
+    "/v1/referentiels/naf/json",
+    "/v1/referentiels/naf/{id}",
+    "/v1/referentiels/geozones",
+    "/v1/referentiels/geozones/csv",
+    "/v1/referentiels/geozones/xlsx",
+    "/v1/referentiels/geozones/json",
+    "/v1/referentiels/geozones/{id}",
+    "/v1/referentiels/noGeoCog",
+    "/v1/referentiels/noGeoCog/csv",
+    "/v1/referentiels/noGeoCog/xlsx",
+    "/v1/referentiels/noGeoCog/json",
+    "/v1/referentiels/noGeoCog/{id}",
+    "/v1/referentiels/cog",
+    "/v1/referentiels/cog/csv",
+    "/v1/referentiels/cog/xlsx",
+    "/v1/referentiels/cog/json",
+    "/v1/referentiels/cog/{id}",
+    "/v1/referentiels/cog/spatial/geojson"
+  ]
+}

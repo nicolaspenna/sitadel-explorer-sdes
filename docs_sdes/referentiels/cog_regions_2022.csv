@@ -1,0 +1,29 @@
+"Identifiant de la zone";"Millésime de la zone";"Type de la zone";"Niveau géographique de la zone";"Code de la zone dans le millésime";"Code actuel de la zone";"Nom officiel de la zone";"Nom de la zone en majuscule";"Nom la zone en miniscule";"Localisation de la zone - Longitude";"Localisation de la zone - Latitude"
+"ID";"MILLESIME";"TYPE";"LEVEL";"CODE_MILLESIME";"CODE_CURRENT";"OFFICIAL_NAME";"UPPER_NAME";"LOWER_NAME";"LONGITUDE";"LATITUDE"
+"reg:01@2022";2022;"reg";"region";"01";"01";"Guadeloupe";"GUADELOUPE";"guadeloupe";-61.54059555771066;16.200671595076034
+"reg:02@2022";2022;"reg";"region";"02";"02";"Martinique";"MARTINIQUE";"martinique";-61.021846699146565;14.656125242703151
+"reg:03@2022";2022;"reg";"region";"03";"03";"Guyane";"GUYANE";"guyane";-53.24028014807003;3.9148480912589365
+"reg:04@2022";2022;"reg";"region";"04";"04";"La Réunion";"LA REUNION";"la réunion";55.53207145452602;-21.132953739346217
+"reg:06@2022";2022;"reg";"region";"06";"06";"Mayotte";"MAYOTTE";"mayotte";45.1466520319968;-12.822227828527245
+"reg:11@2022";2022;"reg";"region";"11";"11";"Île-de-France";"ILE DE FRANCE";"île-de-france";2.5040171731924037;48.709280671760844
+"reg:24@2022";2022;"reg";"region";"24";"24";"Centre-Val de Loire";"CENTRE VAL DE LOIRE";"centre-val de loire";1.6841794975566902;47.484664406897515
+"reg:27@2022";2022;"reg";"region";"27";"27";"Bourgogne-Franche-Comté";"BOURGOGNE FRANCHE COMTE";"bourgogne-franche-comté";4.807053951815386;47.23495343939565
+"reg:28@2022";2022;"reg";"region";"28";"28";"Normandie";"NORMANDIE";"normandie";0.10877493621174174;49.11996621740003
+"reg:32@2022";2022;"reg";"region";"32";"32";"Hauts-de-France";"HAUTS DE FRANCE";"hauts-de-france";2.7710003612772964;49.97001700304082
+"reg:44@2022";2022;"reg";"region";"44";"44";"Grand Est";"GRAND EST";"grand est";5.613289505525169;48.68931359740894
+"reg:52@2022";2022;"reg";"region";"52";"52";"Pays de la Loire";"PAYS DE LA LOIRE";"pays de la loire";-0.8171081963475466;47.47804309540514
+"reg:53@2022";2022;"reg";"region";"53";"53";"Bretagne";"BRETAGNE";"bretagne";-2.8420963513468913;48.17770607004937
+"reg:75@2022";2022;"reg";"region";"75";"75";"Nouvelle-Aquitaine";"NOUVELLE AQUITAINE";"nouvelle-aquitaine";0.21308989313826207;45.20610828032916
+"reg:76@2022";2022;"reg";"region";"76";"76";"Occitanie";"OCCITANIE";"occitanie";2.144346077044129;43.70246908730046
+"reg:84@2022";2022;"reg";"region";"84";"84";"Auvergne-Rhône-Alpes";"AUVERGNE RHONE ALPES";"auvergne-rhône-alpes";4.536578452892549;45.514772319651
+"reg:93@2022";2022;"reg";"region";"93";"93";"Provence-Alpes-Côte d'Azur";"PROVENCE ALPES COTE D AZUR";"provence-alpes-côte d'azur";6.06051682616846;43.9592333846696
+"reg:94@2022";2022;"reg";"region";"94";"94";"Corse";"CORSE";"corse";9.10725027700584;42.15165730390451
+"reg:975@2022";2022;"com";"region";"975";"975";"Saint-Pierre-et-Miquelon";"SAINT-PIERRE-ET-MIQUELON";"saint-pierre-et-miquelon";-56.30801244294893;46.93049066395701
+"reg:977@2022";2022;"com";"region";"977";"977";"Saint-Barthélemy";"SAINT-BARTHÉLEMY";"saint-barthélemy";-62.83204936087695;17.905800154976955
+"reg:978@2022";2022;"com";"region";"978";"978";"Saint-Martin";"SAINT-MARTIN";"saint-martin";-63.053206613908245;18.076999196504413
+"reg:984@2022";2022;"com";"region";"984";"984";"Terres australes et antarctiques françaises";"TERRES AUSTRALES ET ANTARTIQUES FRANCAISES";"terres australes et antarctiques françaises";68.99952017311529;-49.080344040670994
+"reg:986@2022";2022;"com";"region";"986";"986";"Wallis et Futuna";"WALLIS ET FUTUNA";"wallis et futuna";-177.0658296958102;-13.740446809678836
+"reg:987@2022";2022;"com";"region";"987";"987";"Polynésie française";"POLYNÉSIE FRANCAISE";"polynésie française";-145.21095831833537;-14.994564858248625
+"reg:988@2022";2022;"com";"region";"988";"988";"Nouvelle-Calédonie";"NOUVELLE-CALÉDONIE";"nouvelle-calédonie";165.70250931265406;-21.304261993279702
+"reg:989@2022";2022;"com";"region";"989";"989";"Île de Clipperton";"ÎLE DE CLIPPERTON";"île de clipperton";-109.22161482133333;10.2973900413334
+"reg:XX@2022";2022;"reg_virtual";"region";"XX";"";"Région fictive";"RÉGION FICTIVE";"région fictive";1.85447204673;46.6218488473

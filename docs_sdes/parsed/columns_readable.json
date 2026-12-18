@@ -1,0 +1,1842 @@
+[
+  {
+    "name": "REG_CODE",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Code de la région du lieu des travaux",
+    "mod": "Nomenclature du Code Officiel Géographique (COG Insee)",
+    "obs": null,
+    "orig": "Numéro d'enregistrement de la DAU"
+  },
+  {
+    "name": "REG_LIBELLE",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Code de la région du lieu des travaux - Libellé de la zone",
+    "mod": null,
+    "obs": null,
+    "orig": null
+  },
+  {
+    "name": "DEP_CODE",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Code du département du lieu des travaux",
+    "mod": null,
+    "obs": null,
+    "orig": "Numéro d'enregistrement de la DAU"
+  },
+  {
+    "name": "DEP_LIBELLE",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Code du département du lieu des travaux - Libellé de la zone",
+    "mod": null,
+    "obs": null,
+    "orig": null
+  },
+  {
+    "name": "COMM",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Code de la commune du lieu des travaux",
+    "mod": "Nomenclature du Code Officiel Géographique (COG Insee)",
+    "obs": "Le code vient directement du numéro d'enregistrement de la DAU, donc dépend du code de la commune au moment où la DAU a été déposée ; il n'est pas recodifié dans un millésime particulier du COG",
+    "orig": "Numéro d'enregistrement de la DAU"
+  },
+  {
+    "name": "TYPE_DAU",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Type de DAU -- demande d'autorisation d'urbanisme (PC ou DP généralement, rarement PA)",
+    "mod": "PC (Permis de construire)\nDP (Déclaration Préalable)",
+    "obs": null,
+    "orig": "Numéro d'enregistrement de la DAU"
+  },
+  {
+    "name": "NUM_DAU",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Numéro d'enregistrement de la DAU",
+    "mod": null,
+    "obs": "Numéro sur 13 caractères : les 6 premiers caractères correspondent au code commune, les 2 suivants à l'année de dépôt de la DAU, les 5 derniers à un numéro d'ordre",
+    "orig": "Numéro d'enregistrement de la DAU"
+  },
+  {
+    "name": "ETAT_DAU",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Etat d'avancement du projet",
+    "mod": "2 = Autorisé\n4 = Annulé\n5 = Commencé\n6 = Terminé",
+    "obs": "Toutes les DAU du fichier ont été autorisées ; les modalités 4 à 6 concernent des DAU pour lesquelles est connu l'état postérieur d'avancement du projet .",
+    "orig": "Décision / suivi des travaux"
+  },
+  {
+    "name": "DATE_REELLE_AUTORISATION",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "date",
+    "unit": "n/a",
+    "desc": "Date réelle d'autorisation (PC) ou de non-opposition (DP) initiale",
+    "mod": null,
+    "obs": "Date de décision relative à la demande initiale, sans prise en compte d'éventuels modificatifs.",
+    "orig": "Décision"
+  },
+  {
+    "name": "DATE_REELLE_DOC",
+    "fc": 3,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager"
+    ],
+    "type": "date",
+    "unit": "n/a",
+    "desc": "Date réelle d'ouverture de chantier",
+    "mod": null,
+    "obs": null,
+    "orig": "Déclaration officielle (DOC) ou information obtenue par enquête"
+  },
+  {
+    "name": "DATE_REELLE_DAACT",
+    "fc": 3,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager"
+    ],
+    "type": "date",
+    "unit": "n/a",
+    "desc": "Date réelle d'achèvement des travaux",
+    "mod": null,
+    "obs": null,
+    "orig": "Déclaration officielle (DAACT) ou information obtenue par enquête"
+  },
+  {
+    "name": "AN_DEPOT",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Année de dépôt de la DAU",
+    "mod": null,
+    "obs": "2 caractères issus du numéro d'enregistrement de la DAU",
+    "orig": "Numéro d'enregistrement de la DAU"
+  },
+  {
+    "name": "DR_DEPOT",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "date",
+    "unit": "n/a",
+    "desc": "Date réelle de dépôt de la DAU",
+    "mod": null,
+    "obs": null,
+    "orig": null
+  },
+  {
+    "name": "DPC_AUT",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Date (mois) de prise en compte (DPC) de l'autorisation initiale",
+    "mod": null,
+    "obs": "Une autorisation délivrée le 6 décembre 2020 enregistrée dans Sitadel en mars 2021 (du fait d'un retard de collecte) a pour date de prise en compte \"202102\" et pour date réelle \"2020-12-06\" ; elle est diffusée fin mars 2021.",
+    "orig": "Gestion de la collecte"
+  },
+  {
+    "name": "DPC_DOC",
+    "fc": 3,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Date (mois) de prise en compte (DPC) de l'ouverture du chantier",
+    "mod": null,
+    "obs": "Une ouverture de chantier ayant eu lieu le 6 décembre 2020 enregistrée dans Sitadel en mars 2021 (du fait d'un retard de collecte) a pour date de prise en compte \"202102\" et pour date réelle \"2020-12-06\" ; elle est diffusée fin mars 2021.",
+    "orig": "Gestion de la collecte"
+  },
+  {
+    "name": "DPC_DERN",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Date (mois) (DPC) de prise en compte du dernier événement reçu",
+    "mod": null,
+    "obs": "Date de prise en compte du dernier événement reçu dans le cycle de vie de l'autorisation d'urbanisme (autorisation ou mise en chantier ou achèvement des travaux).",
+    "orig": "Gestion de la collecte"
+  },
+  {
+    "name": "APE_DEM",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Code d'activité principale de l'établissement d'un demandeur avéré en tant que personne morale",
+    "mod": "Nomenclature NAF Rév2",
+    "obs": "Indisponible pour les personnes physiques, les personnes morales assimilées à des personnes physiques, et les demandeurs non retrouvés dans Sirène",
+    "orig": "Sirène"
+  },
+  {
+    "name": "CJ_DEM",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Catégorie juridique d'un demandeur avéré en tant que personne morale",
+    "mod": "Nomenclature du répertoire Sirène",
+    "obs": "Indisponible pour les personnes physiques, les personnes morales assimilées à des personnes physiques, et les demandeurs non retrouvés dans Sirène",
+    "orig": "Sirène"
+  },
+  {
+    "name": "DENOM_DEM",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Dénomination d'un demandeur avéré en tant que personne morale",
+    "mod": null,
+    "obs": "Indisponible pour les personnes physiques, les personnes morales assimilées à des personnes physiques, et les demandeurs non retrouvés dans Sirène",
+    "orig": "Sirène"
+  },
+  {
+    "name": "SIREN_DEM",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Numéro SIREN d'un demandeur avéré en tant que personne morale",
+    "mod": null,
+    "obs": "Indisponible pour les personnes physiques, les personnes morales assimilées à des personnes physiques, et les demandeurs non retrouvés dans Sirène",
+    "orig": "Formulaire ou recherche à partir de la dénomination"
+  },
+  {
+    "name": "SIRET_DEM",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Numéro SIRET d'un demandeur avéré en tant que personne morale",
+    "mod": null,
+    "obs": "Indisponible pour les personnes physiques, les personnes morales assimilées à des personnes physiques, et les demandeurs non retrouvés dans Sirène",
+    "orig": "Formulaire ou recherche à partir de la dénomination"
+  },
+  {
+    "name": "CODPOST_DEM",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Code postal du demandeur",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "LOCALITE_DEM",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Localité du demandeur",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "REC_ARCHI",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "boolean",
+    "unit": "n/a",
+    "desc": "Indicateur de recours à un architecte",
+    "mod": "1 si oui, 0 si non",
+    "obs": "Insuffisamment renseigné",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "ADR_NUM_TER",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Numéro de voie du terrain",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "ADR_LIBVOIE_TER",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Libellé de la voie du terrain",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "ADR_LIEUDIT_TER",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Lieu-dit du terrain",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "ADR_LOCALITE_TER",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Localité du terrain",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "ADR_CODPOST_TER",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Code postal du terrain",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SEC_CADASTRE1",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Section cadastrale 1",
+    "mod": null,
+    "obs": "Les préfixes sont en général absents de Sitadel",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NUM_CADASTRE1",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Numéro parcelle cadastrale 1",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "AGRIVOLTAIQUE",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Projet portant sur une installation photovoltaïque",
+    "mod": "1 si oui, 0 si non, vide si non renseigné",
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "EMPRISE_SOL_AVANT",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Emprise au sol avant travaux (en m2)",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "EMPRISE_SOL_CREEE",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Emprise au sol créée (en m2)",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "EMPRISE_SOL_SUPPRIMEE",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Emprise au sol supprimée (en m2)",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SUPERFICIE_TERRAIN",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Superficie du terrain (en m2)",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "ZONE_OP",
+    "fc": 4,
+    "files": [
+      "logements",
+      "locaux",
+      "amenager",
+      "demolir"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Code \"zone opératoire\"",
+    "mod": "1 = Lotissement\n2 = ZAC\n3 = AFU\n4 = Hors zones ou ne sais pas",
+    "obs": "Très insuffisamment renseigné",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NATURE_PROJET_DECLAREE",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nature du projet déclarée par le demandeur",
+    "mod": "1 = nouvelle construction\n2 = travaux sur construction existante",
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NATURE_PROJET_COMPLETEE",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nature de projet détaillée",
+    "mod": "1 = nouvelle construction\n2 = transformation sans extension ni diminution de surface (inclut les changements de destination, réhabilitations, scissions/regroupements de logements ...)\n3 = transformation avec extension de surface\n4 = transformation avec diminution de surface\n5 = extension de surface sans transformation\n6 = diminution de surface sans transformation",
+    "obs": "A partir du tableau des surfaces de plancher et de la nature de projet déclarée : une petite partie des \"nouvelles constructions\" déclarées sont recodifiées en travaux sur existant",
+    "orig": "Codification par le SDES"
+  },
+  {
+    "name": "DESTINATION_PRINCIPALE",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Destination principale",
+    "mod": "1 = logements\n2 = non résidentiel",
+    "obs": "Non résidentiel si la surface créée en non résidentiel est supérieure à la surface créée en habitation",
+    "orig": "Codification par le SDES"
+  },
+  {
+    "name": "TYPE_PRINCIP_LOGTS_CREES",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Type principal des logements créés",
+    "mod": "1 = un logement individuel\n2 = plusieurs logements individuels\n3 = collectif hors résidence\n4 = résidence",
+    "obs": "Type principal selon le nombre de logements créés : il peut donc y avoir des logements individuels dans un permis de type \"collectif hors résidences\"",
+    "orig": "Codification par le SDES"
+  },
+  {
+    "name": "TYPE_TRANSFO_PRINCIPAL",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Type principal de transformation",
+    "mod": "1 = transformation de locaux en logements (changement de destination)\n2 = transformation de logements (réhabilitation, scission, regroupement ...)\n3 = transformation de logements en locaux non résidentiels (changement de destination)\n4 = transformation de locaux non résidentiels (changement de destination, réhabilitation, scission, regroupement ...)",
+    "obs": "Selon que la surface transformée et la surface issue de la transformation sont majoritairement des surfaces de logements ou de locaux",
+    "orig": "Codification par le SDES"
+  },
+  {
+    "name": "TYPE_PRINCIP_LOCAUX_TRANSFORMES",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Type principal des locaux d'origine transformés",
+    "mod": "1 = logements \n3 =  bureaux\n4 = commerce\n6 = industrie\n7 = agriculture\n8 = entrepôt\n9 = service public ou d'intérêt collectif",
+    "obs": "Selon la première destination d'origine des surfaces transformées",
+    "orig": "Codification par le SDES"
+  },
+  {
+    "name": "I_EXTENSION",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "boolean",
+    "unit": "n/a",
+    "desc": "Indicateur d'extension",
+    "mod": "1 si oui, 0 si non",
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "I_SURELEVATION",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "boolean",
+    "unit": "n/a",
+    "desc": "Indicateur de surélévation",
+    "mod": "1 si oui, 0 si non",
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "I_NIVSUPP",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "boolean",
+    "unit": "n/a",
+    "desc": "Indicateur de création de niveau(x) supplémentaire(s)",
+    "mod": "1 si oui, 0 si non",
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NB_NIV_MAX",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nombre de niveaux du bâtiment le plus élevé",
+    "mod": null,
+    "obs": "Nombre de niveaux au-dessus du sol depuis le nouveau formulaire de 2020, très insuffisamment renseigné",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "UTILISATION",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Utilisation visée des locaux à construire",
+    "mod": "1 = Occupation personnelle\n2 = Vente\n3 = Location \n4 = vente - location\n5 = non rempli",
+    "obs": "Assez mal renseigné",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "RES_PRINCIP_OU_SECOND",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Type d'habitation principale ou secondaire",
+    "mod": "1 = résidence principale\n2 = résidence secondaire\n3 = non rempli",
+    "obs": "Seulement si occupation personnelle normalement",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "TYP_ANNEXE",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Type d'annexe",
+    "mod": "1 = Piscine\n2 = Garage\n3 = Véranda\n4 = Abri de Jardin\n5 = Autre annexe\n6 = plusieurs annexes\n7 = pas d’annexe",
+    "obs": null,
+    "orig": "Recodification des cases du formulaire suivantes"
+  },
+  {
+    "name": "I_PISCINE",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "boolean",
+    "unit": "n/a",
+    "desc": "Présence d'une piscine dans le projet",
+    "mod": "1 si oui, 0 si non",
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "I_GARAGE",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "boolean",
+    "unit": "n/a",
+    "desc": "Présence d'un garage dans le projet",
+    "mod": "1 si oui, 0 si non",
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "I_VERANDA",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "boolean",
+    "unit": "n/a",
+    "desc": "Présence d'une véranda dans le projet",
+    "mod": "1 si oui, 0 si non",
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "I_ABRI_JARDIN",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "boolean",
+    "unit": "n/a",
+    "desc": "Présence d'un abri de jardin dans le projet",
+    "mod": "1 si oui, 0 si non",
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "I_AUTRE_ANNEXE",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "boolean",
+    "unit": "n/a",
+    "desc": "Présence d'une autre annexe dans le projet",
+    "mod": "1 si oui, 0 si non",
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "RESIDENCE",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Type de résidence",
+    "mod": "1 = res pour personnes âgées\n2 = res étudiantes\n3 = res de tourisme\n4 = res hôtelière à vocation sociale\n5 = res sociale\n6 = res pour handicapés\n7 = autre résidence\n8 = projet mixte\n9 = Non rempli",
+    "obs": "Pour les projets mixtes (logements ordinaires / résidence), on fait en sorte que cette catégorie ne soit définie que si la résidence représente la majorité des logements du projet.",
+    "orig": "Recodification des cases du formulaire suivantes"
+  },
+  {
+    "name": "RES_PERS_AGEES",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "boolean",
+    "unit": "n/a",
+    "desc": "Présence d'une résidence pour personnes âgées",
+    "mod": "1 si oui, 0 si non",
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "RES_ETUDIANTS",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "boolean",
+    "unit": "n/a",
+    "desc": "Présence d'une résidence étudiante",
+    "mod": "1 si oui, 0 si non",
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "RES_TOURISME",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "boolean",
+    "unit": "n/a",
+    "desc": "Présence d'une résidence de tourisme",
+    "mod": "1 si oui, 0 si non",
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "RES_HOTEL_SOCIALE",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "boolean",
+    "unit": "n/a",
+    "desc": "Présence d'une résidence hôtelière à vocation sociale",
+    "mod": "1 si oui, 0 si non",
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "RES_SOCIALE",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "boolean",
+    "unit": "n/a",
+    "desc": "Présence d'une résidence sociale",
+    "mod": "1 si oui, 0 si non",
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "RES_HANDICAPES",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "boolean",
+    "unit": "n/a",
+    "desc": "Présence d'une résidence pour personnes handicapées",
+    "mod": "1 si oui, 0 si non",
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "RES_AUTRE",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "boolean",
+    "unit": "n/a",
+    "desc": "Présence d'un autre type de résidence",
+    "mod": "1 si oui, 0 si non",
+    "obs": null,
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NB_LGT_TOT_CREES",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nombre total de logements créés",
+    "mod": null,
+    "obs": "Une transformation d'un 3 pièces en 2 studios est généralement considérée comme créant 2 logements",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NB_LGT_IND_CREES",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nombre de logements individuels créés",
+    "mod": null,
+    "obs": "Une maison individuelle peut comporter 2 logements individuels (au maximum)",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NB_LGT_COL_CREES",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nombre de logements collectifs créés",
+    "mod": null,
+    "obs": "Les logements collectifs font partie d’un bâtiment dans lequel sont superposés plus de deux logements distincts dont l'accès nécessite d'emprunter des parties communes",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NB_LGT_INDIV_PURS",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nombre de logements individuels purs créés",
+    "mod": null,
+    "obs": "Un logement individuel pur fait l’objet d’un permis de construire relatif à un seul logement individuel",
+    "orig": "Recodification SDES"
+  },
+  {
+    "name": "NB_LGT_INDIV_GROUPES",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nombre de logements individuels groupés créés (hors résidence)",
+    "mod": null,
+    "obs": "Les logements individuels groupés font l’objet d’un permis de construire relatif à la construction de plusieurs logements individuels (par exemple en lotissement ou dans une maison individuelle de deux logements), ou d'un logement individuel associés à des logements collectifs ou des locaux non résidentiels",
+    "orig": "Recodification SDES"
+  },
+  {
+    "name": "NB_LGT_RES",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nombre de logements en résidence créés",
+    "mod": null,
+    "obs": "Les logements en résidence sont des logements (individuels ou collectifs) construits en vue d’une occupation par un public ciblé selon la nature de la résidence, avec généralement mise à disposition de services adaptés",
+    "orig": "Recodification SDES"
+  },
+  {
+    "name": "NB_LGT_COL_HORS_RES",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nombre de logements collectifs créés hors résidence",
+    "mod": null,
+    "obs": "Les logements collectifs font partie d’un bâtiment dans lequel sont superposés plus de deux logements distincts dont l'accès nécessite d'emprunter des parties communes",
+    "orig": "Recodification SDES"
+  },
+  {
+    "name": "NB_LGT_DEMOLIS",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nombre de logements démolis",
+    "mod": null,
+    "obs": "Insuffisamment renseigné",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NB_LGT_1P",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nombre de logements de 1 pièce créés",
+    "mod": null,
+    "obs": "Moyennement renseigné",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NB_LGT_2P",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nombre de logements de 2 pièces créés",
+    "mod": null,
+    "obs": "Moyennement renseigné",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NB_LGT_3P",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nombre de logements de 3 pièces créés",
+    "mod": null,
+    "obs": "Moyennement renseigné",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NB_LGT_4P",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nombre de logements de 4 pièces créés",
+    "mod": null,
+    "obs": "Moyennement renseigné",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NB_LGT_5P",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nombre de logements de 5 pièces créés",
+    "mod": null,
+    "obs": "Moyennement renseigné",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NB_LGT_6P_PLUS",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nombre de logements de 6 pièces et plus créés",
+    "mod": null,
+    "obs": "Moyennement renseigné",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NB_LGT_PRET_LOC_SOCIAL",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nb de logements locatifs sociaux",
+    "mod": null,
+    "obs": "Pas toujours connu au moment du dépôt du formulaire, et rarement corrigé ensuite ; insuffisamment renseigné",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NB_LGT_ACC_SOC_HORS_PTZ",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nb de logements aidé (hors ptz)",
+    "mod": null,
+    "obs": "Pas toujours connu au moment du dépôt du formulaire, et rarement corrigé ensuite ; insuffisamment renseigné",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NB_LGT_PTZ",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nb de logements ptz",
+    "mod": null,
+    "obs": "Pas toujours connu au moment du dépôt du formulaire, et rarement corrigé ensuite ; insuffisamment renseigné",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_HAB_AVANT",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la destination ' Habitation ' existante avant travaux",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire, contrôles de cohérence du SDES"
+  },
+  {
+    "name": "SURF_HAB_CREEE",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la destination ' Habitation ' nouvelle construite",
+    "mod": null,
+    "obs": "Lorsque le projet crée des chambres (sans coin cuisine indépendant) et non des logements, on utilise plutôt la sous-destination \"Hébergement\" de la destination \"Habitation\"",
+    "orig": "Formulaire, contrôles de cohérence du SDES"
+  },
+  {
+    "name": "SURF_HAB_ISSUE_TRANSFO",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la destination ' Habitation ' issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+    "mod": null,
+    "obs": "Surface issue d'un changement de destination ou d'un mouvement interne (cas où les surfaces supprimée et créée sont identiques sur une même ligne, qui correspondent le plus souvent à des réhabilitations, scissions, regroupements …)",
+    "orig": "Formulaire, contrôles de cohérence du SDES"
+  },
+  {
+    "name": "SURF_HAB_DEMOLIE",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la destination ' Habitation ' supprimée (démolie)",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire, contrôles de cohérence du SDES"
+  },
+  {
+    "name": "SURF_HAB_TRANSFORMEE",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la destination ' Habitation ' transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+    "mod": null,
+    "obs": "Surface changée de destination ou faisant l'objet d'un mouvement interne (cas où les surfaces supprimée et créée sont identiques sur une même ligne, qui correspondent le plus souvent à des réhabilitations, scissions, regroupements …",
+    "orig": "Formulaire, contrôles de cohérence du SDES"
+  },
+  {
+    "name": "SURF_LOC_AVANT",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de locaux non résidentiels (i.e. autres que d'habitation) existante avant travaux",
+    "mod": null,
+    "obs": "Locaux=autres destinations qu'habitation",
+    "orig": "Formulaire, contrôles de cohérence du SDES"
+  },
+  {
+    "name": "SURF_LOC_CREEE",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de locaux non résidentiels (i.e. autres que d'habitation) nouvelle construite",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire, contrôles de cohérence du SDES"
+  },
+  {
+    "name": "SURF_LOC_ISSUE_TRANSFO",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de locaux non résidentiels (i.e. autres que d'habitation) issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire, contrôles de cohérence du SDES"
+  },
+  {
+    "name": "SURF_LOC_DEMOLIE",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de locaux non résidentiels (i.e. autres que d'habitation) démolie",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire, contrôles de cohérence du SDES"
+  },
+  {
+    "name": "SURF_LOC_TRANSFORMEE",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de locaux non résidentiels (i.e. autres que d'habitation) transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire, contrôles de cohérence du SDES"
+  },
+  {
+    "name": "SURF_AUTR_TRANSFORMEE",
+    "fc": 1,
+    "files": [
+      "logements"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface d'autres activités des secteurs primaires, secondaire ou tertiaire transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+    "mod": null,
+    "obs": null,
+    "orig": null
+  },
+  {
+    "name": "SURF_COM_TRANSFORMEE",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de commerce et activités de service transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire, contrôles de cohérence du SDES"
+  },
+  {
+    "name": "SURF_AGR_TRANSFORMEE",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface d'exploitation agricole et forestière transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire, contrôles de cohérence du SDES"
+  },
+  {
+    "name": "SURF_PUB_TRANSFORMEE",
+    "fc": 2,
+    "files": [
+      "logements",
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface d'équipement d'intérêt collectif et services publics transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+    "mod": null,
+    "obs": null,
+    "orig": "Formulaire, contrôles de cohérence du SDES"
+  },
+  {
+    "name": "NB_CHAMBRES",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Nombre de chambres (hôtels et autres hébergements, notamment sociaux)",
+    "mod": null,
+    "obs": "Cette variable compte aussi bien le nombre de chambre d'un local (un hôtel) que le nombre de chambres d'un hébergement d'habitation (un foyer)",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_AGR_AVANT",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la destination ' Exploitation agricole et forestière ' existante avant travaux",
+    "mod": null,
+    "obs": "Destination ' Exploitation agricole et forestière ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_AGR_CREEE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la destination ' Exploitation agricole et forestière ' nouvelle construite",
+    "mod": null,
+    "obs": "Destination ' Exploitation agricole et forestière ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_AGR_ISSUE_TRANSFO",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la destination ' Exploitation agricole et forestière ' issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+    "mod": null,
+    "obs": "Destination ' Exploitation agricole et forestière ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_AGR_DEMOLIE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la destination ' Exploitation agricole et forestière ' démolie",
+    "mod": null,
+    "obs": "Destination ' Exploitation agricole et forestière ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_COM_AVANT",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la destination ' Commerce et activités de service ' existante avant travaux",
+    "mod": null,
+    "obs": "Destination ' Commerce et activités de service ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_COM_CREEE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la destination '  Commerce et activités de service ' nouvelle construite",
+    "mod": null,
+    "obs": "Destination ' Commerce et activités de service ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_COM_ISSUE_TRANSFO",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la destination 'Commerce et activités de service ' issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+    "mod": null,
+    "obs": "Destination ' Commerce et activités de service ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_COM_DEMOLIE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la destination ' Commerce et activités de service ' démolie",
+    "mod": null,
+    "obs": "Destination ' Commerce et activités de service ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_PUB_AVANT",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la destination ' Equipements d'intérêt collectif et services publics ' existante avant travaux",
+    "mod": null,
+    "obs": "Destination ' Equipements d'intérêt collectif et services publics '  article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_PUB_CREEE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la destination ' Equipements d'intérêt collectif et services publics ' nouvelle construite",
+    "mod": null,
+    "obs": "Destination ' Equipements d'intérêt collectif et services publics ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_PUB_ISSUE_TRANSFO",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la destination ' Equipements d'intérêt collectif et services publics ' issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+    "mod": null,
+    "obs": "Destination ' Equipements d'intérêt collectif et services publics ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_PUB_DEMOLIE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la destination ' Equipements d'intérêt collectif et services publics ' démolie",
+    "mod": null,
+    "obs": "Destination ' Equipements d'intérêt collectif et services publics ' article R. 151-27 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "TYPE_SERVICE_PUBLIC",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Type de service public ou d'intérêt collectif",
+    "mod": "1 = Transport\n2 = Enseignement et recherche\n3 = Santé\n4 = Action sociale\n5 = Ouvrage spécial\n6 = Culture et loisir\n7 = Non rempli\n8 = Plusieurs types renseignés",
+    "obs": "Information du cadre \"Informations complémentaires\"",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_HEB_AVANT",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Hôtels ' existante avant travaux",
+    "mod": null,
+    "obs": "Sous destination ' Hôtels ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_HEB_CREEE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Hôtels ' nouvelle construite",
+    "mod": null,
+    "obs": "Sous destination ' Hôtels ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_HEB_ISSUE_TRANSFO",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Hôtels ' issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+    "mod": null,
+    "obs": "Sous destination ' Hôtels ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_HEB_DEMOLIE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Hôtels ' démolie",
+    "mod": null,
+    "obs": "Sous destination ' Hôtels ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_HEB_TRANSFORMEE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Hôtels ' transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+    "mod": null,
+    "obs": "Sous destination ' Hôtels '  article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_BUR_AVANT",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Bureau ' existante avant travaux",
+    "mod": null,
+    "obs": "Sous destination ' Bureau ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": null
+  },
+  {
+    "name": "SURF_BUR_CREEE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Bureau ' nouvelle construite",
+    "mod": null,
+    "obs": "Sous destination ' Bureau ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": null
+  },
+  {
+    "name": "SURF_BUR_ISSUE_TRANSFO",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Bureau ' issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+    "mod": null,
+    "obs": "Sous destination ' Bureau ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": null
+  },
+  {
+    "name": "SURF_BUR_DEMOLIE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Bureau ' démolie",
+    "mod": null,
+    "obs": "Sous destination ' Bureau ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": null
+  },
+  {
+    "name": "SURF_BUR_TRANSFORMEE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Bureau ' transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+    "mod": null,
+    "obs": "Sous destination ' Bureau ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": null
+  },
+  {
+    "name": "SURF_IND_AVANT",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Industrie ' existante avant travaux",
+    "mod": null,
+    "obs": "Sous destination ' Industrie ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_IND_CREEE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Industrie ' nouvelle construite",
+    "mod": null,
+    "obs": "Sous destination ' Industrie ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_IND_ISSUE_TRANSFO",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Industrie ' issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+    "mod": null,
+    "obs": "Sous destination ' Industrie ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_IND_DEMOLIE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Industrie ' démolie",
+    "mod": null,
+    "obs": "Sous destination ' Industrie ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_IND_TRANSFORMEE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Industrie ' transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+    "mod": null,
+    "obs": "Sous destination ' Industrie ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_ENT_AVANT",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Entrepôt ' existante avant travaux",
+    "mod": null,
+    "obs": "Sous destination  ' Entrepôt ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_ENT_CREEE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Entrepôt ' nouvelle construite",
+    "mod": null,
+    "obs": "Sous destination ' Entrepôt ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_ENT_ISSUE_TRANSFO",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Entrepôt ' issue d'une transformation (changement de destination, réhabilitation, scission, regroupement …)",
+    "mod": null,
+    "obs": "Sous destination ' Entrepôt ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_ENT_DEMOLIE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Entrepôt ' démolie",
+    "mod": null,
+    "obs": "Sous destination ' Entrepôt ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "SURF_ENT_TRANSFORMEE",
+    "fc": 1,
+    "files": [
+      "locaux"
+    ],
+    "type": "number",
+    "unit": "s/u",
+    "desc": "Surface de plancher de la sous-destination ' Entrepôt ' transformée (changement de destination, réhabilitation, scission, regroupement ...)",
+    "mod": null,
+    "obs": "Sous destination ' Entrepôt ' article R. 151-28 du code de l'urbanisme en vigueur au 1er janvier 2016",
+    "orig": "Formulaire"
+  },
+  {
+    "name": "NUM_PA",
+    "fc": 1,
+    "files": [
+      "amenager"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Numéro d'enregistrement du permis d'aménager (PA)",
+    "mod": null,
+    "obs": "Numéro sur 13 caractères : les 6 premiers caractères correspondent au code commune, les 2 suivants à l'année de dépôt de la DAU, les 5 derniers à un numéro d'ordre",
+    "orig": "Numéro d'enregistrement du PA"
+  },
+  {
+    "name": "ETAT_PA",
+    "fc": 1,
+    "files": [
+      "amenager"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Etat d'avancement du projet",
+    "mod": "2 = Autorisé\n4 = annulé\n5 = Commencé\n6 = terminé",
+    "obs": "Toutes les DAU du fichier ont été autorisées ; les modalités 4 à 6 concernent des DAU pour lesquelles est connu l'état postérieur d'avancement du projet .",
+    "orig": "Décision / suivi des travaux"
+  },
+  {
+    "name": "NUM_PD",
+    "fc": 1,
+    "files": [
+      "demolir"
+    ],
+    "type": "string",
+    "unit": "n/a",
+    "desc": "Numéro d'enregistrement du permis de démolir (PD)",
+    "mod": null,
+    "obs": "Numéro sur 13 caractères : les 6 premiers caractères correspondent au code commune, les 2 suivants à l'année de dépôt de la DAU, les 5 derniers à un numéro d'ordre",
+    "orig": "Numéro d'enregistrement du PD"
+  },
+  {
+    "name": "ETAT_PD",
+    "fc": 1,
+    "files": [
+      "demolir"
+    ],
+    "type": "integer",
+    "unit": "s/u",
+    "desc": "Etat d'avancement du projet",
+    "mod": "2 = Autorisé\n4 = annulé\n5 = Commencé\n6 = terminé",
+    "obs": "Toutes les DAU du fichier ont été autorisées ; les modalités 4 à 6 concernent des DAU pour lesquelles est connu l'état postérieur d'avancement du projet .",
+    "orig": "Décision / suivi des travaux"
+  }
+]

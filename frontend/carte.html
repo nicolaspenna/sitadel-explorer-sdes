@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carte interactive — Sitadel Explorer (SDES)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21h18'/%3E%3Cpath d='M5 21V7l8-4v18'/%3E%3Cpath d='M19 21V11l-6-4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/results.css" />
+  <link rel="stylesheet" href="/css/detail.css" />
+  <link rel="stylesheet" href="/css/detail-governance.css" />
+  <link rel="stylesheet" href="/css/map.css" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+</head>
+<body class="map-page">
+  <!-- En-tête épuré identique aux autres pages -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-title">Sitadel Explorer</span>
+            <span class="brand-sub">Carte interactive &amp; Parcellaire · <strong id="map-scope-badge">Chargement…</strong></span>
+          </div>
+        </div>
+
+        <nav class="app-nav" aria-label="Navigation principale">
+          <a class="app-nav-link" href="/" id="nav-link-explorer">Explorateur</a>
+          <a class="app-nav-link" href="/suivi-actualisation" id="nav-link-updates">Suivi actualisation</a>
+          <a class="app-nav-link active" href="/carte" id="nav-link-carte">Carte</a>
+        </nav>
+
+        <nav class="dataset-tabs" id="map-dataset-tabs" aria-label="Type de fichier d'autorisation">
+          <button type="button" class="ds-tab active" data-dataset="all">
+            <span class="ds-dot ds-dot--all"></span>
+            <span>Tous</span>
+            <span class="ds-badge" data-mds-count="all">—</span>
+          </button>
+          <button type="button" class="ds-tab" data-dataset="logements">
+            <span class="ds-dot ds-dot--logements"></span>
+            <span>Logements</span>
+            <span class="ds-badge" data-mds-count="logements">—</span>
+          </button>
+          <button type="button" class="ds-tab" data-dataset="locaux">
+            <span class="ds-dot ds-dot--locaux"></span>
+            <span>Locaux</span>
+            <span class="ds-badge" data-mds-count="locaux">—</span>
+          </button>
+          <button type="button" class="ds-tab" data-dataset="amenager">
+            <span class="ds-dot ds-dot--amenager"></span>
+            <span>Aménagement</span>
+            <span class="ds-badge" data-mds-count="amenager">—</span>
+          </button>
+          <button type="button" class="ds-tab" data-dataset="demolir">
+            <span class="ds-dot ds-dot--demolir"></span>
+            <span>Démolition</span>
+            <span class="ds-badge" data-mds-count="demolir">—</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Split-screen explore.data.gouv.fr × Sitadel -->
+  <div id="map-workspace" class="map-workspace">
+    <!-- Panneau gauche 390px : Synthèse territoriale OU Inspection parcelle / point cliqué -->
+    <aside class="map-left-col" id="map-left-col" aria-label="Synthèse territoriale et dossiers inspectés">
+      <div class="map-left-header">
+        <nav id="map-sidebar-breadcrumb" class="map-breadcrumb" aria-label="Fil d'Ariane territorial"></nav>
+        <h1 id="map-sidebar-title" class="map-sidebar-title">France entière</h1>
+        <p id="map-sidebar-subtitle" class="map-sidebar-subtitle">Initialisation de l'index géospatial…</p>
+      </div>
+      <div id="map-sidebar-body" class="map-sidebar-body"></div>
+    </aside>
+
+    <!-- Carte MapLibre GL plein cadre -->
+    <main class="map-canvas-col" id="map-canvas-col">
+      <div id="sitadel-map" aria-label="Carte interactive des autorisations d'urbanisme"></div>
+      <div id="map-hover-tooltip" class="map-tooltip hidden" role="tooltip"></div>
+
+      <!-- Overlay haut-droit : Recherche géographique unifiée + Filtres synchronisés -->
+      <div class="map-overlay-top-right">
+        <div class="map-search-wrap" id="map-search-wrap">
+          <div class="map-search-box">
+            <span class="map-search-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input
+              type="text"
+              id="map-search-input"
+              placeholder="Commune, dép., adresse BAN, parcelle 14 car.…"
+              autocomplete="off"
+              aria-label="Rechercher un territoire, une adresse ou une parcelle cadastrale"
+            />
+            <button type="button" id="map-search-clear" class="map-search-clear hidden" title="Effacer la recherche">&times;</button>
+            <button type="button" id="map-search-btn" class="map-search-btn" title="Rechercher sur la carte">Aller</button>
+          </div>
+          <div id="map-search-suggestions" class="map-search-suggestions hidden" role="listbox"></div>
+        </div>
+
+        <section id="map-filters-box" class="map-filters-box" aria-label="Filtres cartographiques">
+          <button
+            type="button"
+            id="map-filters-toggle"
+            class="map-filters-toggle"
+            aria-expanded="false"
+            aria-controls="map-filters-body"
+          >
+            <span class="map-filters-toggle-left">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              <span>Filtres actifs</span>
+              <span id="map-active-filter-count" class="map-active-filter-count hidden">0</span>
+            </span>
+            <svg class="map-filters-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          <div id="map-filters-body" class="map-filters-body hidden">
+            <div class="map-filter-group">
+              <label class="map-filter-label" for="map-f-q">Recherche texte / SIREN</label>
+              <div class="map-q-row">
+                <select id="map-f-qmode" aria-label="Type de recherche">
+                  <option value="auto">Auto</option>
+                  <option value="applicant">Demandeur</option>
+                  <option value="permit_id">N° Permis</option>
+                  <option value="address">Voie / Rue</option>
+                  <option value="siren">SIREN / SIRET</option>
+                </select>
+                <input
+                  type="text"
+                  id="map-f-q"
+                  placeholder="Société, SIREN, N° permis, voie…"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <div class="map-filter-group">
+              <div class="map-filter-label-row">
+                <span class="map-filter-label">Années d'autorisation</span>
+              </div>
+              <div id="map-f-years" class="map-year-pills" role="group" aria-label="Années rapides">
+                <button type="button" class="map-year-pill" data-map-year="2026">2026</button>
+                <button type="button" class="map-year-pill" data-map-year="2025">2025</button>
+                <button type="button" class="map-year-pill" data-map-year="2024">2024</button>
+                <button type="button" class="map-year-pill" data-map-year="2023">2023</button>
+                <button type="button" class="map-year-pill" data-map-year="2022">2022</button>
+                <button type="button" class="map-year-pill" data-map-year="2021">2021</button>
+                <button type="button" class="map-year-pill" data-map-year="2020">2020</button>
+              </div>
+              <div class="map-date-pair">
+                <label>
+                  <span>Du</span>
+                  <input type="date" id="map-f-date-from" min="2013-01-01" max="2026-12-31" />
+                </label>
+                <label>
+                  <span>Au</span>
+                  <input type="date" id="map-f-date-to" min="2013-01-01" max="2026-12-31" />
+                </label>
+              </div>
+            </div>
+
+            <div class="map-filter-group">
+              <span class="map-filter-label">État d'avancement</span>
+              <div class="map-etat-grid">
+                <label class="map-etat-check">
+                  <input type="checkbox" data-map-etat="2" />
+                  <span>Autorisé</span>
+                </label>
+                <label class="map-etat-check">
+                  <input type="checkbox" data-map-etat="5" />
+                  <span>Commencé (DOC)</span>
+                </label>
+                <label class="map-etat-check">
+                  <input type="checkbox" data-map-etat="6" />
+                  <span>Terminé (DAACT)</span>
+                </label>
+                <label class="map-etat-check">
+                  <input type="checkbox" data-map-etat="4" />
+                  <span>Annulé</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="map-filter-group">
+              <label class="map-filter-label" for="map-f-nature">Nature du projet</label>
+              <select id="map-f-nature" class="map-select-full">
+                <option value="">Toutes natures de projet</option>
+                <option value="1">1 · Nouvelle construction</option>
+                <option value="2">2 · Transformation sans changement de surface</option>
+                <option value="3">3 · Transformation avec extension</option>
+                <option value="4">4 · Transformation avec diminution</option>
+                <option value="5">5 · Extension sans transformation</option>
+                <option value="6">6 · Diminution sans transformation</option>
+              </select>
+            </div>
+
+            <div class="map-filter-group">
+              <label class="switch-check-row">
+                <input type="checkbox" id="map-f-companies" />
+                <span>Personnes morales uniquement (SIREN)</span>
+              </label>
+            </div>
+
+            <div class="map-filter-group">
+              <span class="map-filter-label">Seuils minimums</span>
+              <div class="map-num-pair">
+                <label>
+                  <span>Logements &ge;</span>
+                  <input type="number" id="map-f-min-lgt" min="0" placeholder="ex: 5" />
+                </label>
+                <label>
+                  <span>Surface &ge; (m²)</span>
+                  <input type="number" id="map-f-min-surf" min="0" placeholder="ex: 500" />
+                </label>
+              </div>
+            </div>
+
+            <div class="map-filters-actions">
+              <button type="button" id="btn-map-hydrate" class="btn-pm btn-pm--primary">
+                Charger l'historique SDES (ce filtre)
+              </button>
+              <button type="button" id="btn-map-reset" class="btn-pm btn-pm--secondary">
+                Réinitialiser
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Overlay bas-gauche : Légende dynamique + Choroplèthe + Cadastre -->
+      <div id="map-legend-card" class="map-legend-card" aria-label="Légende cartographique">
+        <div class="map-color-switcher" role="group" aria-label="Coloration des points">
+          <button type="button" class="map-color-btn active" data-color-mode="dataset">Fichier</button>
+          <button type="button" class="map-color-btn" data-color-mode="nature">Nature</button>
+          <button type="button" class="map-color-btn" data-color-mode="etat">État</button>
+        </div>
+
+        <div id="map-legend-items" class="map-legend-items">
+          <div class="map-legend-item"><span class="map-legend-dot" style="background:#2563eb"></span><span>Logements</span></div>
+          <div class="map-legend-item"><span class="map-legend-dot" style="background:#0f766e"></span><span>Locaux</span></div>
+          <div class="map-legend-item"><span class="map-legend-dot" style="background:#b45309"></span><span>Aménagement</span></div>
+          <div class="map-legend-item"><span class="map-legend-dot" style="background:#be123c"></span><span>Démolition</span></div>
+        </div>
+
+        <div class="map-legend-toggles">
+          <label class="map-toggle-chk">
+            <input type="checkbox" id="chk-map-choro" checked />
+            <span>Choroplèthe</span>
+          </label>
+          <label class="map-toggle-chk">
+            <input type="checkbox" id="chk-map-cadastre" checked />
+            <span>Cadastre</span>
+          </label>
+        </div>
+
+        <div id="map-choro-ramp" class="map-choro-ramp">
+          <div class="map-choro-title">Densité de permis</div>
+          <div class="map-choro-bar"></div>
+          <div class="map-choro-bounds">
+            <span class="leg-min">0</span>
+            <span class="leg-pivot">—</span>
+            <span class="leg-max">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overlay bas-droit : Vignette Plan <-> Satellite IGN (50x50 px) -->
+      <button
+        type="button"
+        id="btn-basemap-toggle"
+        class="map-basemap-toggle"
+        title="Basculer entre le fond Plan et Satellite IGN"
+        aria-label="Basculer fond de carte Plan ou Satellite IGN"
+      >
+        <span class="basemap-thumb basemap-thumb--satellite" aria-hidden="true">
+          <svg viewBox="0 0 50 50" width="50" height="50">
+            <rect width="50" height="50" fill="#1e3a2f" />
+            <path d="M0 14 Q 18 8, 50 20 L 50 50 L 0 50 Z" fill="#2c4f3e" />
+            <path d="M0 32 L 50 18 L 50 24 L 0 38 Z" fill="#8b9d8f" opacity="0.7" />
+            <rect x="11" y="13" width="9" height="7" rx="1" fill="#d1d5db" opacity="0.85" />
+            <rect x="29" y="27" width="11" height="8" rx="1" fill="#e5e7eb" opacity="0.8" />
+          </svg>
+        </span>
+        <span class="basemap-label">Satellite</span>
+      </button>
+    </main>
+  </div>
+
+  <!-- Tiroir latéral Filtres Avancés (compatibilité partagée avec index.html) -->
+  <div class="drawer-backdrop hidden" id="adv-backdrop"></div>
+  <aside class="adv-drawer hidden" id="adv-drawer" aria-label="Filtres avancés par catégories">
+    <div class="adv-drawer-header">
+      <div>
+        <h2>Filtres avancés par catégories</h2>
+        <p id="adv-drawer-subtitle">Variables officielles disponibles pour la sélection actuelle</p>
+      </div>
+      <button type="button" class="btn-icon-close" id="btn-close-adv" aria-label="Fermer">&times;</button>
+    </div>
+    <div class="adv-drawer-search">
+      <input type="text" id="adv-col-filter" placeholder="Filtrer une variable (ex: SURF_BUR, NB_LGT_3P, SIREN...)" />
+    </div>
+    <div class="adv-drawer-body" id="adv-drawer-body"></div>
+    <div class="adv-drawer-footer">
+      <button type="button" class="btn-pm btn-pm--secondary" id="btn-clear-adv">Effacer filtres avancés</button>
+      <button type="button" class="btn-pm btn-pm--primary" id="btn-apply-adv">Appliquer</button>
+    </div>
+  </aside>
+
+  <!-- Modale Fiche Projet Exhaustive réutilisée -->
+  <div class="modal-backdrop hidden" id="detail-backdrop"></div>
+  <section class="detail-modal hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="detail-modal-nav">
+      <div class="detail-nav-left">
+        <button type="button" class="btn-nav-step" id="btn-prev-project" title="Projet précédent (←)">&larr; Précédent</button>
+        <span class="detail-nav-pos" id="detail-nav-pos">—</span>
+        <button type="button" class="btn-nav-step" id="btn-next-project" title="Projet suivant (→)">Suivant &rarr;</button>
+      </div>
+      <div class="detail-nav-right">
+        <button type="button" class="btn-agent-copy" id="btn-copy-agent-md" title="Copier la fiche synthèse prête pour Obsidian / Agent IA">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copier Fiche Synthèse (Markdown)</span>
+        </button>
+        <button type="button" class="btn-icon-close" id="btn-close-detail" aria-label="Fermer la fiche (Échap)">&times;</button>
+      </div>
+    </div>
+    <div class="detail-modal-body" id="detail-modal-body"></div>
+  </section>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script type="module" src="/js/mapApp.js"></script>
+</body>
+</html>

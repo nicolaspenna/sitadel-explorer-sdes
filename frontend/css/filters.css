@@ -1,0 +1,698 @@
+/* Barre latérale inspirée de Le Parking-Moto : Odomètre, boutons bleus, histogrammes verticaux, facettes */
+.sidebar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.sidebar-mobile-header {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+}
+
+.sidebar-mobile-header button {
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* Odomètre mécanique noir façon Parking-Moto */
+.odometer-card {
+  padding: 16px 16px 14px;
+  border-bottom: 1px solid var(--border-light);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.odometer-digits {
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+}
+
+.odometer-digits.loading {
+  opacity: 0.55;
+}
+
+.odo-digit {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 36px;
+  background: linear-gradient(180deg, #1f2937 0%, #111827 50%, #030712 100%);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 19px;
+  border-radius: 4px;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 2px 4px rgba(15, 23, 42, 0.18);
+}
+
+.odo-digit::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.odometer-caption {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.btn-pm {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: 5px;
+  border: none;
+  font-weight: 600;
+  font-size: 13px;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-pm--primary {
+  background: var(--brand-blue);
+  color: #ffffff;
+}
+
+.btn-pm--primary:hover {
+  background: var(--brand-blue-hover);
+}
+
+.btn-pm--secondary {
+  background: #e9ecef;
+  color: #334155;
+}
+
+.btn-pm--secondary:hover {
+  background: #dce1e7;
+}
+
+/* Blocs de facettes */
+.facet-block {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.facet-block:last-child {
+  border-bottom: none;
+}
+
+.facet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.facet-header--spaced {
+  margin-top: 14px;
+}
+
+.facet-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+}
+
+.facet-clear {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 4px;
+}
+
+.facet-clear:hover {
+  color: var(--brand-blue);
+  text-decoration: underline;
+}
+
+/* Histogrammes verticaux (Année 2013-2026 & Mois Jan-Déc) */
+.vbar-chart {
+  display: grid;
+  align-items: end;
+  gap: 3px;
+  height: 86px;
+  padding: 6px 4px 0;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+.vbar-chart--years {
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+}
+
+.vbar-chart--months {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.vbar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  border: none;
+  background: transparent;
+  padding: 0 0 3px;
+  gap: 3px;
+  position: relative;
+}
+
+.vbar-track {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.vbar-fill {
+  width: 82%;
+  min-height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #93c5fd;
+  transition: height 0.25s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+.vbar-col:hover .vbar-fill {
+  background: var(--brand-blue);
+}
+
+.vbar-col.has-selection .vbar-fill {
+  opacity: 0.35;
+}
+
+.vbar-col.active .vbar-fill {
+  background: var(--brand-blue);
+  opacity: 1;
+  box-shadow: 0 0 0 1px var(--brand-blue-hover);
+}
+
+.vbar-col.zero .vbar-fill {
+  background: #e2e8f0;
+  min-height: 2px;
+}
+
+.vbar-lbl {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.vbar-col.active .vbar-lbl {
+  color: var(--brand-blue);
+  font-weight: 700;
+}
+
+.vbar-col.skeleton {
+  pointer-events: none;
+}
+
+.vbar-col.skeleton .vbar-fill {
+  background: #e2e8f0;
+  animation: vbar-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes vbar-pulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.custom-date-details {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.custom-date-details summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-weight: 600;
+  user-select: none;
+}
+
+.range-pair--dates {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.range-pair--dates label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.range-pair--dates input {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 11.5px;
+  background: #ffffff;
+}
+
+/* Liste à cocher Parking-Moto + VOIR PLUS */
+.facet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.facet-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.facet-option:hover {
+  color: var(--text-primary);
+}
+
+.facet-option input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--brand-blue);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.facet-option-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.facet-option-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.btn-voir-plus {
+  margin-top: 8px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 0;
+}
+
+.btn-voir-plus:hover {
+  color: var(--brand-blue);
+}
+
+/* Entrées numériques de ... à ... */
+.range-group {
+  margin-bottom: 10px;
+}
+
+.range-group:last-child {
+  margin-bottom: 0;
+}
+
+.range-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.range-pair {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.range-pair input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: #ffffff;
+  font-size: 12.5px;
+}
+
+.range-sep {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Pills booléennes */
+.tri-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.tri-pills:last-child {
+  margin-bottom: 0;
+}
+
+.tri-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.pill-toggle {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.pill-toggle button {
+  border: none;
+  border-right: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  padding: 5px 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pill-toggle button:last-child {
+  border-right: none;
+}
+
+.pill-toggle button.active {
+  background: var(--brand-blue);
+  color: #ffffff;
+}
+
+/* Tiroir Filtres Avancés (10 catégories) */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 90;
+}
+
+.adv-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(560px, 96vw);
+  background: #ffffff;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.adv-drawer-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.adv-drawer-header h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.adv-drawer-header p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.btn-icon-close {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 20px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.btn-icon-close:hover {
+  background: var(--bg-muted);
+}
+
+.adv-drawer-search {
+  flex-shrink: 0;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+}
+
+.adv-drawer-search input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+}
+
+.adv-drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.adv-cat {
+  flex: 0 0 auto;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: visible;
+}
+
+.adv-cat summary {
+  padding: 10px 14px;
+  background: var(--bg-subtle);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  user-select: none;
+  border-radius: var(--radius-md);
+}
+
+.adv-cat summary::-webkit-details-marker {
+  display: none;
+}
+
+.adv-cat[open] > summary {
+  border-bottom: 1px solid var(--border-light);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.adv-cat-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.adv-cat-chevron {
+  display: inline-block;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  transition: transform 0.16s ease;
+  margin-top: 2px;
+}
+
+.adv-cat[open] > summary .adv-cat-chevron {
+  transform: rotate(90deg);
+  color: var(--brand-blue);
+}
+
+.adv-cat summary .facet-option-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.adv-cat-fields {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.adv-field-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  min-width: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border-light);
+}
+
+.adv-field-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.adv-field-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 8px;
+  font-size: 12px;
+  min-width: 0;
+}
+
+.adv-field-head strong {
+  flex: 1 1 220px;
+  min-width: 0;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  color: var(--text-primary);
+}
+
+.adv-field-name {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  padding: 1px 6px;
+  border-radius: 4px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.adv-field-controls {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.adv-field-controls select,
+.adv-field-controls input {
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  font-size: 12.5px;
+  background: #ffffff;
+  color: var(--text-primary);
+}
+
+.adv-field-controls select[data-adv-role="bool"],
+.adv-field-controls select[data-adv-role="eq-select"] {
+  flex: 1 1 100%;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+
+.adv-field-controls select[data-adv-role="op"] {
+  flex: 0 0 auto;
+  width: 110px;
+}
+
+.adv-field-controls input {
+  flex: 1;
+  min-width: 0;
+}
+
+.adv-drawer-footer {
+  flex-shrink: 0;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border-light);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(330px, 92vw);
+    z-index: 95;
+    border-radius: 0;
+    overflow-y: auto;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+  }
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  .sidebar-mobile-header {
+    display: flex;
+  }
+}

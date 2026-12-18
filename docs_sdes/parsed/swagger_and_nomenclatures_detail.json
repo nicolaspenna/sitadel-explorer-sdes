@@ -1,0 +1,5616 @@
+{
+  "dataset_meta": {
+    "id": "6513f0189d7d312c80ec5b5b",
+    "title": "Liste des permis de construire et autres autorisations d’urbanisme",
+    "temporal_coverage": {
+      "start": "2013-01-01",
+      "end": "2026-10-31"
+    },
+    "frequency": "monthly",
+    "license": "fr-lo",
+    "last_modified": "2026-11-27T09:48:04.841Z",
+    "datafiles_in_dataset": [
+      {
+        "rid": "f8f0700f-806c-40a7-83b1-f21cf507e7c4",
+        "title": "Liste des autorisations d'urbanisme créant des locaux non résidentiels",
+        "millesimes": [
+          {
+            "millesime": "2026-11",
+            "rows": 802474,
+            "date_diffusion": "2026-11-27T07:45:00.000Z",
+            "columns_count": 141
+          },
+          {
+            "millesime": "2026-10",
+            "rows": 805973,
+            "date_diffusion": "2026-10-28T07:45:00.000Z",
+            "columns_count": 141
+          }
+        ]
+      },
+      {
+        "rid": "8b35affb-55fc-4c1f-915b-7750f974446a",
+        "title": "Liste des autorisations d'urbanisme créant des logements",
+        "millesimes": [
+          {
+            "millesime": "2026-11",
+            "rows": 1950492,
+            "date_diffusion": "2026-11-27T07:45:00.000Z",
+            "columns_count": 142
+          },
+          {
+            "millesime": "2026-10",
+            "rows": 1941999,
+            "date_diffusion": "2026-10-28T07:45:00.000Z",
+            "columns_count": 142
+          }
+        ]
+      },
+      {
+        "rid": "96883f50-538b-41f9-a059-c6eb97e6a23a",
+        "title": "Liste des permis d'aménager",
+        "millesimes": [
+          {
+            "millesime": "2026-11",
+            "rows": 110215,
+            "date_diffusion": "2026-11-27T07:45:00.000Z",
+            "columns_count": 84
+          },
+          {
+            "millesime": "2026-10",
+            "rows": 109624,
+            "date_diffusion": "2026-10-28T07:45:00.000Z",
+            "columns_count": 84
+          }
+        ]
+      },
+      {
+        "rid": "1a9a2f0c-56fe-4e69-84a7-fbbda2121f02",
+        "title": "Liste des permis de démolir",
+        "millesimes": [
+          {
+            "millesime": "2026-11",
+            "rows": 207868,
+            "date_diffusion": "2026-11-27T07:45:00.000Z",
+            "columns_count": 81
+          },
+          {
+            "millesime": "2026-10",
+            "rows": 206223,
+            "date_diffusion": "2026-10-28T07:45:00.000Z",
+            "columns_count": 81
+          }
+        ]
+      }
+    ]
+  },
+  "files_meta": {
+    "logements": {
+      "rid": "8b35affb-55fc-4c1f-915b-7750f974446a",
+      "title": "Liste des autorisations d'urbanisme créant des logements",
+      "millesime": "2026-11",
+      "millesimes_list": [
+        {
+          "millesime": "2026-11",
+          "rows": 1950492,
+          "date_diffusion": "2026-11-27T07:45:00.000Z"
+        },
+        {
+          "millesime": "2026-10",
+          "rows": 1941999,
+          "date_diffusion": "2026-10-28T07:45:00.000Z"
+        }
+      ],
+      "rows_in_metadata": 1950492,
+      "temporal_coverage": {
+        "start": "2013-01-01",
+        "end": "2026-10-31"
+      },
+      "last_modified": "2026-11-27T09:48:04.820Z",
+      "published": "2026-11-27T07:45:00.000Z",
+      "date_diffusion": "2026-11-27T07:45:00.000Z",
+      "refs": [
+        {
+          "name": "referentiels/cog",
+          "filters": [
+            {
+              "field": "LEVEL",
+              "filter": "eq",
+              "value": "region"
+            },
+            {
+              "field": "MILLESIME",
+              "filter": "eq",
+              "value": "2022"
+            }
+          ],
+          "labelFilters": [
+            "LEVEL=region",
+            "MILLESIME=2022"
+          ]
+        },
+        {
+          "name": "referentiels/cog",
+          "filters": [
+            {
+              "field": "LEVEL",
+              "filter": "eq",
+              "value": "departement"
+            },
+            {
+              "field": "MILLESIME",
+              "filter": "eq",
+              "value": "2022"
+            }
+          ],
+          "labelFilters": [
+            "LEVEL=departement",
+            "MILLESIME=2022"
+          ]
+        }
+      ],
+      "geoFields": [
+        "REG",
+        "DEP"
+      ],
+      "extendedFilters": [
+        {
+          "name": "REG",
+          "columns": [
+            "REG_CODE",
+            "REG_LIBELLE"
+          ],
+          "filters": [
+            "withinCogZones",
+            "withinGeometry"
+          ]
+        },
+        {
+          "name": "DEP",
+          "columns": [
+            "DEP_CODE",
+            "DEP_LIBELLE"
+          ],
+          "filters": [
+            "withinCogZones",
+            "withinGeometry"
+          ]
+        }
+      ],
+      "api_columns_count": 142,
+      "dict_variables_count": 140
+    },
+    "locaux": {
+      "rid": "f8f0700f-806c-40a7-83b1-f21cf507e7c4",
+      "title": "Liste des autorisations d'urbanisme créant des locaux non résidentiels",
+      "millesime": "2026-11",
+      "millesimes_list": [
+        {
+          "millesime": "2026-11",
+          "rows": 802474,
+          "date_diffusion": "2026-11-27T07:45:00.000Z"
+        },
+        {
+          "millesime": "2026-10",
+          "rows": 805973,
+          "date_diffusion": "2026-10-28T07:45:00.000Z"
+        }
+      ],
+      "rows_in_metadata": 802474,
+      "temporal_coverage": {
+        "start": "2013-01-01",
+        "end": "2026-10-31"
+      },
+      "last_modified": "2026-11-24T16:29:21.288Z",
+      "published": "2026-11-27T07:45:00.000Z",
+      "date_diffusion": "2026-11-27T07:45:00.000Z",
+      "refs": [
+        {
+          "name": "referentiels/cog",
+          "filters": [
+            {
+              "field": "LEVEL",
+              "filter": "eq",
+              "value": "region"
+            },
+            {
+              "field": "MILLESIME",
+              "filter": "eq",
+              "value": "2022"
+            }
+          ],
+          "labelFilters": [
+            "LEVEL=region",
+            "MILLESIME=2022"
+          ]
+        },
+        {
+          "name": "referentiels/cog",
+          "filters": [
+            {
+              "field": "LEVEL",
+              "filter": "eq",
+              "value": "departement"
+            },
+            {
+              "field": "MILLESIME",
+              "filter": "eq",
+              "value": "2022"
+            }
+          ],
+          "labelFilters": [
+            "LEVEL=departement",
+            "MILLESIME=2022"
+          ]
+        }
+      ],
+      "geoFields": [
+        "REG",
+        "DEP"
+      ],
+      "extendedFilters": [
+        {
+          "name": "REG",
+          "columns": [
+            "REG_CODE",
+            "REG_LIBELLE"
+          ],
+          "filters": [
+            "withinCogZones",
+            "withinGeometry"
+          ]
+        },
+        {
+          "name": "DEP",
+          "columns": [
+            "DEP_CODE",
+            "DEP_LIBELLE"
+          ],
+          "filters": [
+            "withinCogZones",
+            "withinGeometry"
+          ]
+        }
+      ],
+      "api_columns_count": 141,
+      "dict_variables_count": 141
+    },
+    "amenager": {
+      "rid": "96883f50-538b-41f9-a059-c6eb97e6a23a",
+      "title": "Liste des permis d'aménager",
+      "millesime": "2026-11",
+      "millesimes_list": [
+        {
+          "millesime": "2026-11",
+          "rows": 110215,
+          "date_diffusion": "2026-11-27T07:45:00.000Z"
+        },
+        {
+          "millesime": "2026-10",
+          "rows": 109624,
+          "date_diffusion": "2026-10-28T07:45:00.000Z"
+        }
+      ],
+      "rows_in_metadata": 110215,
+      "temporal_coverage": {
+        "start": "2013-01-01",
+        "end": "2026-10-31"
+      },
+      "last_modified": "2026-11-24T16:10:56.924Z",
+      "published": "2026-11-27T07:45:00.000Z",
+      "date_diffusion": "2026-11-27T07:45:00.000Z",
+      "refs": [
+        {
+          "name": "referentiels/cog",
+          "filters": [
+            {
+              "field": "LEVEL",
+              "filter": "eq",
+              "value": "region"
+            },
+            {
+              "field": "MILLESIME",
+              "filter": "eq",
+              "value": "2022"
+            }
+          ],
+          "labelFilters": [
+            "LEVEL=region",
+            "MILLESIME=2022"
+          ]
+        },
+        {
+          "name": "referentiels/cog",
+          "filters": [
+            {
+              "field": "LEVEL",
+              "filter": "eq",
+              "value": "departement"
+            },
+            {
+              "field": "MILLESIME",
+              "filter": "eq",
+              "value": "2022"
+            }
+          ],
+          "labelFilters": [
+            "LEVEL=departement",
+            "MILLESIME=2022"
+          ]
+        }
+      ],
+      "geoFields": [
+        "REG",
+        "DEP"
+      ],
+      "extendedFilters": [
+        {
+          "name": "REG",
+          "columns": [
+            "REG_CODE",
+            "REG_LIBELLE"
+          ],
+          "filters": [
+            "withinCogZones",
+            "withinGeometry"
+          ]
+        },
+        {
+          "name": "DEP",
+          "columns": [
+            "DEP_CODE",
+            "DEP_LIBELLE"
+          ],
+          "filters": [
+            "withinCogZones",
+            "withinGeometry"
+          ]
+        }
+      ],
+      "api_columns_count": 84,
+      "dict_variables_count": 82
+    },
+    "demolir": {
+      "rid": "1a9a2f0c-56fe-4e69-84a7-fbbda2121f02",
+      "title": "Liste des permis de démolir",
+      "millesime": "2026-11",
+      "millesimes_list": [
+        {
+          "millesime": "2026-11",
+          "rows": 207868,
+          "date_diffusion": "2026-11-27T07:45:00.000Z"
+        },
+        {
+          "millesime": "2026-10",
+          "rows": 206223,
+          "date_diffusion": "2026-10-28T07:45:00.000Z"
+        }
+      ],
+      "rows_in_metadata": 207868,
+      "temporal_coverage": {
+        "start": "2013-01-01",
+        "end": "2026-10-31"
+      },
+      "last_modified": "2026-11-24T16:17:24.017Z",
+      "published": "2026-11-27T07:45:00.000Z",
+      "date_diffusion": "2026-11-27T07:45:00.000Z",
+      "refs": [
+        {
+          "name": "referentiels/cog",
+          "filters": [
+            {
+              "field": "LEVEL",
+              "filter": "eq",
+              "value": "region"
+            },
+            {
+              "field": "MILLESIME",
+              "filter": "eq",
+              "value": "2022"
+            }
+          ],
+          "labelFilters": [
+            "LEVEL=region",
+            "MILLESIME=2022"
+          ]
+        },
+        {
+          "name": "referentiels/cog",
+          "filters": [
+            {
+              "field": "LEVEL",
+              "filter": "eq",
+              "value": "departement"
+            },
+            {
+              "field": "MILLESIME",
+              "filter": "eq",
+              "value": "2022"
+            }
+          ],
+          "labelFilters": [
+            "LEVEL=departement",
+            "MILLESIME=2022"
+          ]
+        }
+      ],
+      "geoFields": [
+        "REG",
+        "DEP"
+      ],
+      "extendedFilters": [
+        {
+          "name": "REG",
+          "columns": [
+            "REG_CODE",
+            "REG_LIBELLE"
+          ],
+          "filters": [
+            "withinCogZones",
+            "withinGeometry"
+          ]
+        },
+        {
+          "name": "DEP",
+          "columns": [
+            "DEP_CODE",
+            "DEP_LIBELLE"
+          ],
+          "filters": [
+            "withinCogZones",
+            "withinGeometry"
+          ]
+        }
+      ],
+      "api_columns_count": 81,
+      "dict_variables_count": 79
+    }
+  },
+  "special_params_locaux": {
+    "orderBy": {
+      "name": "orderBy",
+      "in": "query",
+      "description": "Options de tri",
+      "required": false,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "REG_CODE",
+            "REG_LIBELLE",
+            "DEP_CODE",
+            "DEP_LIBELLE",
+            "COMM",
+            "TYPE_DAU",
+            "NUM_DAU",
+            "ETAT_DAU",
+            "DATE_REELLE_AUTORISATION",
+            "DATE_REELLE_DOC",
+            "DATE_REELLE_DAACT",
+            "AN_DEPOT",
+            "DR_DEPOT",
+            "DPC_AUT",
+            "DPC_DOC",
+            "DPC_DERN",
+            "APE_DEM",
+            "CJ_DEM",
+            "DENOM_DEM",
+            "SIREN_DEM",
+            "SIRET_DEM",
+            "CODPOST_DEM",
+            "LOCALITE_DEM",
+            "REC_ARCHI",
+            "ADR_NUM_TER",
+            "ADR_LIBVOIE_TER",
+            "ADR_LIEUDIT_TER",
+            "ADR_LOCALITE_TER",
+            "ADR_CODPOST_TER",
+            "SEC_CADASTRE1",
+            "NUM_CADASTRE1",
+            "SEC_CADASTRE2",
+            "NUM_CADASTRE2",
+            "SEC_CADASTRE3",
+            "NUM_CADASTRE3",
+            "SEC_CADASTRE4",
+            "NUM_CADASTRE4",
+            "SEC_CADASTRE5",
+            "NUM_CADASTRE5",
+            "SEC_CADASTRE6",
+            "NUM_CADASTRE6",
+            "SEC_CADASTRE7",
+            "NUM_CADASTRE7",
+            "SEC_CADASTRE8",
+            "NUM_CADASTRE8",
+            "SEC_CADASTRE9",
+            "NUM_CADASTRE9",
+            "SEC_CADASTRE10",
+            "NUM_CADASTRE10",
+            "SEC_CADASTRE11",
+            "NUM_CADASTRE11",
+            "SEC_CADASTRE12",
+            "NUM_CADASTRE12",
+            "SEC_CADASTRE13",
+            "NUM_CADASTRE13",
+            "SEC_CADASTRE14",
+            "NUM_CADASTRE14",
+            "SEC_CADASTRE15",
+            "NUM_CADASTRE15",
+            "SEC_CADASTRE16",
+            "NUM_CADASTRE16",
+            "SEC_CADASTRE17",
+            "NUM_CADASTRE17",
+            "SEC_CADASTRE18",
+            "NUM_CADASTRE18",
+            "SEC_CADASTRE19",
+            "NUM_CADASTRE19",
+            "SEC_CADASTRE20",
+            "NUM_CADASTRE20",
+            "SEC_CADASTRE21",
+            "NUM_CADASTRE21",
+            "SEC_CADASTRE22",
+            "NUM_CADASTRE22",
+            "SEC_CADASTRE23",
+            "NUM_CADASTRE23",
+            "SEC_CADASTRE24",
+            "NUM_CADASTRE24",
+            "SEC_CADASTRE25",
+            "NUM_CADASTRE25",
+            "AGRIVOLTAIQUE",
+            "EMPRISE_SOL_AVANT",
+            "EMPRISE_SOL_CREEE",
+            "EMPRISE_SOL_SUPPRIMEE",
+            "SUPERFICIE_TERRAIN",
+            "ZONE_OP",
+            "NATURE_PROJET_DECLAREE",
+            "NATURE_PROJET_COMPLETEE",
+            "DESTINATION_PRINCIPALE",
+            "TYPE_TRANSFO_PRINCIPAL",
+            "TYPE_PRINCIP_LOCAUX_TRANSFORMES",
+            "I_EXTENSION",
+            "I_SURELEVATION",
+            "I_NIVSUPP",
+            "NB_NIV_MAX",
+            "NB_CHAMBRES",
+            "SURF_AGR_AVANT",
+            "SURF_AGR_CREEE",
+            "SURF_AGR_ISSUE_TRANSFO",
+            "SURF_AGR_DEMOLIE",
+            "SURF_AGR_TRANSFORMEE",
+            "SURF_HAB_AVANT",
+            "SURF_HAB_CREEE",
+            "SURF_HAB_ISSUE_TRANSFO",
+            "SURF_HAB_DEMOLIE",
+            "SURF_HAB_TRANSFORMEE",
+            "SURF_COM_AVANT",
+            "SURF_COM_CREEE",
+            "SURF_COM_ISSUE_TRANSFO",
+            "SURF_COM_DEMOLIE",
+            "SURF_COM_TRANSFORMEE",
+            "SURF_PUB_AVANT",
+            "SURF_PUB_CREEE",
+            "SURF_PUB_ISSUE_TRANSFO",
+            "SURF_PUB_DEMOLIE",
+            "SURF_PUB_TRANSFORMEE",
+            "SURF_LOC_AVANT",
+            "SURF_LOC_CREEE",
+            "SURF_LOC_ISSUE_TRANSFO",
+            "SURF_LOC_DEMOLIE",
+            "SURF_LOC_TRANSFORMEE",
+            "TYPE_SERVICE_PUBLIC",
+            "SURF_HEB_AVANT",
+            "SURF_HEB_CREEE",
+            "SURF_HEB_ISSUE_TRANSFO",
+            "SURF_HEB_DEMOLIE",
+            "SURF_HEB_TRANSFORMEE",
+            "SURF_BUR_AVANT",
+            "SURF_BUR_CREEE",
+            "SURF_BUR_ISSUE_TRANSFO",
+            "SURF_BUR_DEMOLIE",
+            "SURF_BUR_TRANSFORMEE",
+            "SURF_IND_AVANT",
+            "SURF_IND_CREEE",
+            "SURF_IND_ISSUE_TRANSFO",
+            "SURF_IND_DEMOLIE",
+            "SURF_IND_TRANSFORMEE",
+            "SURF_ENT_AVANT",
+            "SURF_ENT_CREEE",
+            "SURF_ENT_ISSUE_TRANSFO",
+            "SURF_ENT_DEMOLIE",
+            "SURF_ENT_TRANSFORMEE",
+            "-REG_CODE",
+            "-REG_LIBELLE",
+            "-DEP_CODE",
+            "-DEP_LIBELLE",
+            "-COMM",
+            "-TYPE_DAU",
+            "-NUM_DAU",
+            "-ETAT_DAU",
+            "-DATE_REELLE_AUTORISATION",
+            "-DATE_REELLE_DOC",
+            "-DATE_REELLE_DAACT",
+            "-AN_DEPOT",
+            "-DR_DEPOT",
+            "-DPC_AUT",
+            "-DPC_DOC",
+            "-DPC_DERN",
+            "-APE_DEM",
+            "-CJ_DEM",
+            "-DENOM_DEM",
+            "-SIREN_DEM",
+            "-SIRET_DEM",
+            "-CODPOST_DEM",
+            "-LOCALITE_DEM",
+            "-REC_ARCHI",
+            "-ADR_NUM_TER",
+            "-ADR_LIBVOIE_TER",
+            "-ADR_LIEUDIT_TER",
+            "-ADR_LOCALITE_TER",
+            "-ADR_CODPOST_TER",
+            "-SEC_CADASTRE1",
+            "-NUM_CADASTRE1",
+            "-SEC_CADASTRE2",
+            "-NUM_CADASTRE2",
+            "-SEC_CADASTRE3",
+            "-NUM_CADASTRE3",
+            "-SEC_CADASTRE4",
+            "-NUM_CADASTRE4",
+            "-SEC_CADASTRE5",
+            "-NUM_CADASTRE5",
+            "-SEC_CADASTRE6",
+            "-NUM_CADASTRE6",
+            "-SEC_CADASTRE7",
+            "-NUM_CADASTRE7",
+            "-SEC_CADASTRE8",
+            "-NUM_CADASTRE8",
+            "-SEC_CADASTRE9",
+            "-NUM_CADASTRE9",
+            "-SEC_CADASTRE10",
+            "-NUM_CADASTRE10",
+            "-SEC_CADASTRE11",
+            "-NUM_CADASTRE11",
+            "-SEC_CADASTRE12",
+            "-NUM_CADASTRE12",
+            "-SEC_CADASTRE13",
+            "-NUM_CADASTRE13",
+            "-SEC_CADASTRE14",
+            "-NUM_CADASTRE14",
+            "-SEC_CADASTRE15",
+            "-NUM_CADASTRE15",
+            "-SEC_CADASTRE16",
+            "-NUM_CADASTRE16",
+            "-SEC_CADASTRE17",
+            "-NUM_CADASTRE17",
+            "-SEC_CADASTRE18",
+            "-NUM_CADASTRE18",
+            "-SEC_CADASTRE19",
+            "-NUM_CADASTRE19",
+            "-SEC_CADASTRE20",
+            "-NUM_CADASTRE20",
+            "-SEC_CADASTRE21",
+            "-NUM_CADASTRE21",
+            "-SEC_CADASTRE22",
+            "-NUM_CADASTRE22",
+            "-SEC_CADASTRE23",
+            "-NUM_CADASTRE23",
+            "-SEC_CADASTRE24",
+            "-NUM_CADASTRE24",
+            "-SEC_CADASTRE25",
+            "-NUM_CADASTRE25",
+            "-AGRIVOLTAIQUE",
+            "-EMPRISE_SOL_AVANT",
+            "-EMPRISE_SOL_CREEE",
+            "-EMPRISE_SOL_SUPPRIMEE",
+            "-SUPERFICIE_TERRAIN",
+            "-ZONE_OP",
+            "-NATURE_PROJET_DECLAREE",
+            "-NATURE_PROJET_COMPLETEE",
+            "-DESTINATION_PRINCIPALE",
+            "-TYPE_TRANSFO_PRINCIPAL",
+            "-TYPE_PRINCIP_LOCAUX_TRANSFORMES",
+            "-I_EXTENSION",
+            "-I_SURELEVATION",
+            "-I_NIVSUPP",
+            "-NB_NIV_MAX",
+            "-NB_CHAMBRES",
+            "-SURF_AGR_AVANT",
+            "-SURF_AGR_CREEE",
+            "-SURF_AGR_ISSUE_TRANSFO",
+            "-SURF_AGR_DEMOLIE",
+            "-SURF_AGR_TRANSFORMEE",
+            "-SURF_HAB_AVANT",
+            "-SURF_HAB_CREEE",
+            "-SURF_HAB_ISSUE_TRANSFO",
+            "-SURF_HAB_DEMOLIE",
+            "-SURF_HAB_TRANSFORMEE",
+            "-SURF_COM_AVANT",
+            "-SURF_COM_CREEE",
+            "-SURF_COM_ISSUE_TRANSFO",
+            "-SURF_COM_DEMOLIE",
+            "-SURF_COM_TRANSFORMEE",
+            "-SURF_PUB_AVANT",
+            "-SURF_PUB_CREEE",
+            "-SURF_PUB_ISSUE_TRANSFO",
+            "-SURF_PUB_DEMOLIE",
+            "-SURF_PUB_TRANSFORMEE",
+            "-SURF_LOC_AVANT",
+            "-SURF_LOC_CREEE",
+            "-SURF_LOC_ISSUE_TRANSFO",
+            "-SURF_LOC_DEMOLIE",
+            "-SURF_LOC_TRANSFORMEE",
+            "-TYPE_SERVICE_PUBLIC",
+            "-SURF_HEB_AVANT",
+            "-SURF_HEB_CREEE",
+            "-SURF_HEB_ISSUE_TRANSFO",
+            "-SURF_HEB_DEMOLIE",
+            "-SURF_HEB_TRANSFORMEE",
+            "-SURF_BUR_AVANT",
+            "-SURF_BUR_CREEE",
+            "-SURF_BUR_ISSUE_TRANSFO",
+            "-SURF_BUR_DEMOLIE",
+            "-SURF_BUR_TRANSFORMEE",
+            "-SURF_IND_AVANT",
+            "-SURF_IND_CREEE",
+            "-SURF_IND_ISSUE_TRANSFO",
+            "-SURF_IND_DEMOLIE",
+            "-SURF_IND_TRANSFORMEE",
+            "-SURF_ENT_AVANT",
+            "-SURF_ENT_CREEE",
+            "-SURF_ENT_ISSUE_TRANSFO",
+            "-SURF_ENT_DEMOLIE",
+            "-SURF_ENT_TRANSFORMEE"
+          ]
+        }
+      },
+      "style": "form",
+      "explode": false,
+      "example": "-REG_CODE"
+    },
+    "columns": {
+      "name": "columns",
+      "in": "query",
+      "description": "Liste des colonnes à inclure dans le résultat. Les colonnes doivent être saisies en séparant chaque valeur par une virgule.\nLa liste des colonnes disponibles est la suivante: REG_CODE, REG_LIBELLE, DEP_CODE, DEP_LIBELLE, COMM, TYPE_DAU, NUM_DAU, ETAT_DAU, DATE_REELLE_AUTORISATION, DATE_REELLE_DOC, DATE_REELLE_DAACT, AN_DEPOT, DR_DEPOT, DPC_AUT, DPC_DOC, DPC_DERN, APE_DEM, CJ_DEM, DENOM_DEM, SIREN_DEM, SIRET_DEM, CODPOST_DEM, LOCALITE_DEM, REC_ARCHI, ADR_NUM_TER, ADR_LIBVOIE_TER, ADR_LIEUDIT_TER, ADR_LOCALITE_TER, ADR_CODPOST_TER, SEC_CADASTRE1, NUM_CADASTRE1, SEC_CADASTRE2, NUM_CADASTRE2, SEC_CADASTRE3, NUM_CADASTRE3, SEC_CADASTRE4, NUM_CADASTRE4, SEC_CADASTRE5, NUM_CADASTRE5, SEC_CADASTRE6, NUM_CADASTRE6, SEC_CADASTRE7, NUM_CADASTRE7, SEC_CADASTRE8, NUM_CADASTRE8, SEC_CADASTRE9, NUM_CADASTRE9, SEC_CADASTRE10, NUM_CADASTRE10, SEC_CADASTRE11, NUM_CADASTRE11, SEC_CADASTRE12, NUM_CADASTRE12, SEC_CADASTRE13, NUM_CADASTRE13, SEC_CADASTRE14, NUM_CADASTRE14, SEC_CADASTRE15, NUM_CADASTRE15, SEC_CADASTRE16, NUM_CADASTRE16, SEC_CADASTRE17, NUM_CADASTRE17, SEC_CADASTRE18, NUM_CADASTRE18, SEC_CADASTRE19, NUM_CADASTRE19, SEC_CADASTRE20, NUM_CADASTRE20, SEC_CADASTRE21, NUM_CADASTRE21, SEC_CADASTRE22, NUM_CADASTRE22, SEC_CADASTRE23, NUM_CADASTRE23, SEC_CADASTRE24, NUM_CADASTRE24, SEC_CADASTRE25, NUM_CADASTRE25, AGRIVOLTAIQUE, EMPRISE_SOL_AVANT, EMPRISE_SOL_CREEE, EMPRISE_SOL_SUPPRIMEE, SUPERFICIE_TERRAIN, ZONE_OP, NATURE_PROJET_DECLAREE, NATURE_PROJET_COMPLETEE, DESTINATION_PRINCIPALE, TYPE_TRANSFO_PRINCIPAL, TYPE_PRINCIP_LOCAUX_TRANSFORMES, I_EXTENSION, I_SURELEVATION, I_NIVSUPP, NB_NIV_MAX, NB_CHAMBRES, SURF_AGR_AVANT, SURF_AGR_CREEE, SURF_AGR_ISSUE_TRANSFO, SURF_AGR_DEMOLIE, SURF_AGR_TRANSFORMEE, SURF_HAB_AVANT, SURF_HAB_CREEE, SURF_HAB_ISSUE_TRANSFO, SURF_HAB_DEMOLIE, SURF_HAB_TRANSFORMEE, SURF_COM_AVANT, SURF_COM_CREEE, SURF_COM_ISSUE_TRANSFO, SURF_COM_DEMOLIE, SURF_COM_TRANSFORMEE, SURF_PUB_AVANT, SURF_PUB_CREEE, SURF_PUB_ISSUE_TRANSFO, SURF_PUB_DEMOLIE, SURF_PUB_TRANSFORMEE, SURF_LOC_AVANT, SURF_LOC_CREEE, SURF_LOC_ISSUE_TRANSFO, SURF_LOC_DEMOLIE, SURF_LOC_TRANSFORMEE, TYPE_SERVICE_PUBLIC, SURF_HEB_AVANT, SURF_HEB_CREEE, SURF_HEB_ISSUE_TRANSFO, SURF_HEB_DEMOLIE, SURF_HEB_TRANSFORMEE, SURF_BUR_AVANT, SURF_BUR_CREEE, SURF_BUR_ISSUE_TRANSFO, SURF_BUR_DEMOLIE, SURF_BUR_TRANSFORMEE, SURF_IND_AVANT, SURF_IND_CREEE, SURF_IND_ISSUE_TRANSFO, SURF_IND_DEMOLIE, SURF_IND_TRANSFORMEE, SURF_ENT_AVANT, SURF_ENT_CREEE, SURF_ENT_ISSUE_TRANSFO, SURF_ENT_DEMOLIE, SURF_ENT_TRANSFORMEE",
+      "required": false,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "REG_CODE",
+            "REG_LIBELLE",
+            "DEP_CODE",
+            "DEP_LIBELLE",
+            "COMM",
+            "TYPE_DAU",
+            "NUM_DAU",
+            "ETAT_DAU",
+            "DATE_REELLE_AUTORISATION",
+            "DATE_REELLE_DOC",
+            "DATE_REELLE_DAACT",
+            "AN_DEPOT",
+            "DR_DEPOT",
+            "DPC_AUT",
+            "DPC_DOC",
+            "DPC_DERN",
+            "APE_DEM",
+            "CJ_DEM",
+            "DENOM_DEM",
+            "SIREN_DEM",
+            "SIRET_DEM",
+            "CODPOST_DEM",
+            "LOCALITE_DEM",
+            "REC_ARCHI",
+            "ADR_NUM_TER",
+            "ADR_LIBVOIE_TER",
+            "ADR_LIEUDIT_TER",
+            "ADR_LOCALITE_TER",
+            "ADR_CODPOST_TER",
+            "SEC_CADASTRE1",
+            "NUM_CADASTRE1",
+            "SEC_CADASTRE2",
+            "NUM_CADASTRE2",
+            "SEC_CADASTRE3",
+            "NUM_CADASTRE3",
+            "SEC_CADASTRE4",
+            "NUM_CADASTRE4",
+            "SEC_CADASTRE5",
+            "NUM_CADASTRE5",
+            "SEC_CADASTRE6",
+            "NUM_CADASTRE6",
+            "SEC_CADASTRE7",
+            "NUM_CADASTRE7",
+            "SEC_CADASTRE8",
+            "NUM_CADASTRE8",
+            "SEC_CADASTRE9",
+            "NUM_CADASTRE9",
+            "SEC_CADASTRE10",
+            "NUM_CADASTRE10",
+            "SEC_CADASTRE11",
+            "NUM_CADASTRE11",
+            "SEC_CADASTRE12",
+            "NUM_CADASTRE12",
+            "SEC_CADASTRE13",
+            "NUM_CADASTRE13",
+            "SEC_CADASTRE14",
+            "NUM_CADASTRE14",
+            "SEC_CADASTRE15",
+            "NUM_CADASTRE15",
+            "SEC_CADASTRE16",
+            "NUM_CADASTRE16",
+            "SEC_CADASTRE17",
+            "NUM_CADASTRE17",
+            "SEC_CADASTRE18",
+            "NUM_CADASTRE18",
+            "SEC_CADASTRE19",
+            "NUM_CADASTRE19",
+            "SEC_CADASTRE20",
+            "NUM_CADASTRE20",
+            "SEC_CADASTRE21",
+            "NUM_CADASTRE21",
+            "SEC_CADASTRE22",
+            "NUM_CADASTRE22",
+            "SEC_CADASTRE23",
+            "NUM_CADASTRE23",
+            "SEC_CADASTRE24",
+            "NUM_CADASTRE24",
+            "SEC_CADASTRE25",
+            "NUM_CADASTRE25",
+            "AGRIVOLTAIQUE",
+            "EMPRISE_SOL_AVANT",
+            "EMPRISE_SOL_CREEE",
+            "EMPRISE_SOL_SUPPRIMEE",
+            "SUPERFICIE_TERRAIN",
+            "ZONE_OP",
+            "NATURE_PROJET_DECLAREE",
+            "NATURE_PROJET_COMPLETEE",
+            "DESTINATION_PRINCIPALE",
+            "TYPE_TRANSFO_PRINCIPAL",
+            "TYPE_PRINCIP_LOCAUX_TRANSFORMES",
+            "I_EXTENSION",
+            "I_SURELEVATION",
+            "I_NIVSUPP",
+            "NB_NIV_MAX",
+            "NB_CHAMBRES",
+            "SURF_AGR_AVANT",
+            "SURF_AGR_CREEE",
+            "SURF_AGR_ISSUE_TRANSFO",
+            "SURF_AGR_DEMOLIE",
+            "SURF_AGR_TRANSFORMEE",
+            "SURF_HAB_AVANT",
+            "SURF_HAB_CREEE",
+            "SURF_HAB_ISSUE_TRANSFO",
+            "SURF_HAB_DEMOLIE",
+            "SURF_HAB_TRANSFORMEE",
+            "SURF_COM_AVANT",
+            "SURF_COM_CREEE",
+            "SURF_COM_ISSUE_TRANSFO",
+            "SURF_COM_DEMOLIE",
+            "SURF_COM_TRANSFORMEE",
+            "SURF_PUB_AVANT",
+            "SURF_PUB_CREEE",
+            "SURF_PUB_ISSUE_TRANSFO",
+            "SURF_PUB_DEMOLIE",
+            "SURF_PUB_TRANSFORMEE",
+            "SURF_LOC_AVANT",
+            "SURF_LOC_CREEE",
+            "SURF_LOC_ISSUE_TRANSFO",
+            "SURF_LOC_DEMOLIE",
+            "SURF_LOC_TRANSFORMEE",
+            "TYPE_SERVICE_PUBLIC",
+            "SURF_HEB_AVANT",
+            "SURF_HEB_CREEE",
+            "SURF_HEB_ISSUE_TRANSFO",
+            "SURF_HEB_DEMOLIE",
+            "SURF_HEB_TRANSFORMEE",
+            "SURF_BUR_AVANT",
+            "SURF_BUR_CREEE",
+            "SURF_BUR_ISSUE_TRANSFO",
+            "SURF_BUR_DEMOLIE",
+            "SURF_BUR_TRANSFORMEE",
+            "SURF_IND_AVANT",
+            "SURF_IND_CREEE",
+            "SURF_IND_ISSUE_TRANSFO",
+            "SURF_IND_DEMOLIE",
+            "SURF_IND_TRANSFORMEE",
+            "SURF_ENT_AVANT",
+            "SURF_ENT_CREEE",
+            "SURF_ENT_ISSUE_TRANSFO",
+            "SURF_ENT_DEMOLIE",
+            "SURF_ENT_TRANSFORMEE"
+          ]
+        }
+      },
+      "style": "form",
+      "explode": false,
+      "example": "REG_CODE"
+    },
+    "REG": {
+      "name": "REG",
+      "in": "query",
+      "description": "Pour filtrer selon la valeur de REG. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour REG sont: withinCogZones, withinGeometry",
+      "schema": {
+        "type": "string"
+      },
+      "example": "withinCogZones:valeur"
+    },
+    "DEP": {
+      "name": "DEP",
+      "in": "query",
+      "description": "Pour filtrer selon la valeur de DEP. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour DEP sont: withinCogZones, withinGeometry",
+      "schema": {
+        "type": "string"
+      },
+      "example": "withinCogZones:valeur"
+    },
+    "REG_CODE": {
+      "name": "REG_CODE",
+      "in": "query",
+      "description": "Pour filtrer selon la valeur de REG_CODE. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour REG_CODE sont: contains, eq, ne, startsWith, endsWith, in, nin",
+      "schema": {
+        "type": "string"
+      },
+      "example": "contains:valeur"
+    },
+    "DATE_REELLE_AUTORISATION": {
+      "name": "DATE_REELLE_AUTORISATION",
+      "in": "query",
+      "description": "Pour filtrer selon la valeur de DATE_REELLE_AUTORISATION. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour DATE_REELLE_AUTORISATION sont: contains, eq, ne, gt, gte, lt, lte, in, nin",
+      "schema": {
+        "type": "string"
+      },
+      "example": "contains:valeur"
+    },
+    "REC_ARCHI": {
+      "name": "REC_ARCHI",
+      "in": "query",
+      "description": "Pour filtrer selon la valeur de REC_ARCHI. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour REC_ARCHI sont: in, nin",
+      "schema": {
+        "type": "string"
+      },
+      "example": "in:valeur"
+    },
+    "ETAT_DAU": {
+      "name": "ETAT_DAU",
+      "in": "query",
+      "description": "Pour filtrer selon la valeur de ETAT_DAU. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour ETAT_DAU sont: eq, ne, gt, gte, lt, lte, in, nin",
+      "schema": {
+        "type": "string"
+      },
+      "example": "eq:valeur"
+    }
+  },
+  "page_response_200": {
+    "description": "Réponse avec une page d'éléments",
+    "content": {
+      "application/json": {
+        "schema": {
+          "$ref": "#/components/schemas/page_rows"
+        }
+      }
+    }
+  },
+  "rows_response_200": {
+    "description": "Réponse avec une liste paginée d'éléments",
+    "content": {
+      "application/json": {
+        "schema": {
+          "$ref": "#/components/schemas/paginateList_row"
+        }
+      }
+    }
+  },
+  "count_response_200": {
+    "description": "Réponse avec le total de lignes",
+    "content": {
+      "application/json": {
+        "schema": {
+          "$ref": "#/components/schemas/count_rows"
+        }
+      }
+    }
+  },
+  "validation_error_response": {
+    "description": "Réponse dans le cas d'une erreur de validation",
+    "content": {
+      "application/json": {
+        "schema": {
+          "$ref": "#/components/schemas/validationError"
+        }
+      }
+    }
+  },
+  "referentiels_cog": {
+    "tags": [
+      "referentiels"
+    ],
+    "summary": "Pagination \"referentiel - cog\"",
+    "description": "Permet d'obtenir une liste paginée d'éléments de \"referentiel - cog\".\nIl est possible de trier, filtrer et sélectionner les colonnes souhaitées.",
+    "operationId": "paginate_referentiel_cog",
+    "parameters": [
+      {
+        "$ref": "#/components/parameters/page"
+      },
+      {
+        "$ref": "#/components/parameters/pageSize"
+      },
+      {
+        "name": "orderBy",
+        "in": "query",
+        "description": "Options de tri",
+        "required": false,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "ID",
+              "MILLESIME",
+              "TYPE",
+              "LEVEL",
+              "CODE_MILLESIME",
+              "CODE_CURRENT",
+              "OFFICIAL_NAME",
+              "UPPER_NAME",
+              "LOWER_NAME",
+              "LONGITUDE",
+              "LATITUDE",
+              "-ID",
+              "-MILLESIME",
+              "-TYPE",
+              "-LEVEL",
+              "-CODE_MILLESIME",
+              "-CODE_CURRENT",
+              "-OFFICIAL_NAME",
+              "-UPPER_NAME",
+              "-LOWER_NAME",
+              "-LONGITUDE",
+              "-LATITUDE"
+            ]
+          }
+        },
+        "style": "form",
+        "explode": false,
+        "example": "ID"
+      },
+      {
+        "name": "columns",
+        "in": "query",
+        "description": "Liste des colonnes à inclure dans le résultat. Les colonnes doivent être saisies en séparant chaque valeur par une virgule.\nLa liste des colonnes disponibles est la suivante: ID, MILLESIME, TYPE, LEVEL, CODE_MILLESIME, CODE_CURRENT, OFFICIAL_NAME, UPPER_NAME, LOWER_NAME, LONGITUDE, LATITUDE",
+        "required": false,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "ID",
+              "MILLESIME",
+              "TYPE",
+              "LEVEL",
+              "CODE_MILLESIME",
+              "CODE_CURRENT",
+              "OFFICIAL_NAME",
+              "UPPER_NAME",
+              "LOWER_NAME",
+              "LONGITUDE",
+              "LATITUDE"
+            ]
+          }
+        },
+        "style": "form",
+        "explode": false,
+        "example": "ID"
+      },
+      {
+        "name": "ID",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de ID. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour ID sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      },
+      {
+        "name": "MILLESIME",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de MILLESIME. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour MILLESIME sont: eq, ne, gt, gte, lt, lte, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "eq:uneValeur"
+      },
+      {
+        "name": "TYPE",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de TYPE. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour TYPE sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      },
+      {
+        "name": "LEVEL",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de LEVEL. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour LEVEL sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      },
+      {
+        "name": "CODE_MILLESIME",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de CODE_MILLESIME. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour CODE_MILLESIME sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      },
+      {
+        "name": "CODE_CURRENT",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de CODE_CURRENT. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour CODE_CURRENT sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      },
+      {
+        "name": "OFFICIAL_NAME",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de OFFICIAL_NAME. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour OFFICIAL_NAME sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      },
+      {
+        "name": "UPPER_NAME",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de UPPER_NAME. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour UPPER_NAME sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      },
+      {
+        "name": "LOWER_NAME",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de LOWER_NAME. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour LOWER_NAME sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      },
+      {
+        "name": "GEO_POINT",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de GEO_POINT. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour GEO_POINT sont: near, within",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "near:uneValeur"
+      },
+      {
+        "name": "LONGITUDE",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de LONGITUDE. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour LONGITUDE sont: eq, ne, gt, gte, lt, lte, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "eq:uneValeur"
+      },
+      {
+        "name": "LATITUDE",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de LATITUDE. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour LATITUDE sont: eq, ne, gt, gte, lt, lte, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "eq:uneValeur"
+      },
+      {
+        "name": "GEO_SHAPE",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de GEO_SHAPE. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour GEO_SHAPE sont: near, within",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "near:uneValeur"
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "Réponse avec une liste paginée d'éléments",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/paginateList_cog"
+            }
+          }
+        }
+      },
+      "400": {
+        "$ref": "#/components/responses/validationErrorResponse"
+      },
+      "404": {
+        "$ref": "#/components/responses/notFoundErrorResponse"
+      },
+      "500": {
+        "$ref": "#/components/responses/serverErrorResponse"
+      }
+    }
+  },
+  "referentiels_naf": {
+    "tags": [
+      "referentiels"
+    ],
+    "summary": "Pagination \"referentiel - naf\"",
+    "description": "Permet d'obtenir une liste paginée d'éléments de \"referentiel - naf\".\nIl est possible de trier, filtrer et sélectionner les colonnes souhaitées.",
+    "operationId": "paginate_referentiel_naf",
+    "parameters": [
+      {
+        "$ref": "#/components/parameters/page"
+      },
+      {
+        "$ref": "#/components/parameters/pageSize"
+      },
+      {
+        "name": "orderBy",
+        "in": "query",
+        "description": "Options de tri",
+        "required": false,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "CODE_SECTION",
+              "NAME_SECTION",
+              "CODE_DIVISION",
+              "NAME_DIVISION",
+              "CODE_GROUPE",
+              "NAME_GROUPE",
+              "CODE_CLASSE",
+              "NAME_CLASSE",
+              "CODE_SOUS_CLASSE",
+              "NAME_SOUS_CLASSE",
+              "-CODE_SECTION",
+              "-NAME_SECTION",
+              "-CODE_DIVISION",
+              "-NAME_DIVISION",
+              "-CODE_GROUPE",
+              "-NAME_GROUPE",
+              "-CODE_CLASSE",
+              "-NAME_CLASSE",
+              "-CODE_SOUS_CLASSE",
+              "-NAME_SOUS_CLASSE"
+            ]
+          }
+        },
+        "style": "form",
+        "explode": false,
+        "example": "CODE_SECTION"
+      },
+      {
+        "name": "columns",
+        "in": "query",
+        "description": "Liste des colonnes à inclure dans le résultat. Les colonnes doivent être saisies en séparant chaque valeur par une virgule.\nLa liste des colonnes disponibles est la suivante: CODE_SECTION, NAME_SECTION, CODE_DIVISION, NAME_DIVISION, CODE_GROUPE, NAME_GROUPE, CODE_CLASSE, NAME_CLASSE, CODE_SOUS_CLASSE, NAME_SOUS_CLASSE",
+        "required": false,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "CODE_SECTION",
+              "NAME_SECTION",
+              "CODE_DIVISION",
+              "NAME_DIVISION",
+              "CODE_GROUPE",
+              "NAME_GROUPE",
+              "CODE_CLASSE",
+              "NAME_CLASSE",
+              "CODE_SOUS_CLASSE",
+              "NAME_SOUS_CLASSE"
+            ]
+          }
+        },
+        "style": "form",
+        "explode": false,
+        "example": "CODE_SECTION"
+      },
+      {
+        "name": "CODE_SECTION",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de CODE_SECTION. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour CODE_SECTION sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      },
+      {
+        "name": "NAME_SECTION",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de NAME_SECTION. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour NAME_SECTION sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      },
+      {
+        "name": "CODE_DIVISION",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de CODE_DIVISION. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour CODE_DIVISION sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      },
+      {
+        "name": "NAME_DIVISION",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de NAME_DIVISION. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour NAME_DIVISION sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      },
+      {
+        "name": "CODE_GROUPE",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de CODE_GROUPE. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour CODE_GROUPE sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      },
+      {
+        "name": "NAME_GROUPE",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de NAME_GROUPE. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour NAME_GROUPE sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      },
+      {
+        "name": "CODE_CLASSE",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de CODE_CLASSE. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour CODE_CLASSE sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      },
+      {
+        "name": "NAME_CLASSE",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de NAME_CLASSE. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour NAME_CLASSE sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      },
+      {
+        "name": "CODE_SOUS_CLASSE",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de CODE_SOUS_CLASSE. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour CODE_SOUS_CLASSE sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      },
+      {
+        "name": "NAME_SOUS_CLASSE",
+        "in": "query",
+        "description": "Pour filtrer selon la valeur de NAME_SOUS_CLASSE. Le format doit être de la forme \"typeFiltre:valeurFiltre\". Les types de filtres disponibles pour NAME_SOUS_CLASSE sont: contains, eq, ne, startsWith, endsWith, in, nin",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "contains:uneValeur"
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "Réponse avec une liste paginée d'éléments",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/paginateList_naf"
+            }
+          }
+        }
+      },
+      "400": {
+        "$ref": "#/components/responses/validationErrorResponse"
+      },
+      "404": {
+        "$ref": "#/components/responses/notFoundErrorResponse"
+      },
+      "500": {
+        "$ref": "#/components/responses/serverErrorResponse"
+      }
+    }
+  },
+  "available_values_all_files": {
+    "logements": [
+      {
+        "name": "REG_CODE",
+        "api_type": "string",
+        "api_available_values": [],
+        "dict_modalites": "Nomenclature du Code Officiel Géographique (COG Insee)"
+      },
+      {
+        "name": "COMM",
+        "api_type": "string",
+        "api_available_values": [],
+        "dict_modalites": "Nomenclature du Code Officiel Géographique (COG Insee)"
+      },
+      {
+        "name": "TYPE_DAU",
+        "api_type": "string",
+        "api_available_values": [
+          "PC",
+          "DP",
+          "PA",
+          "PD"
+        ],
+        "dict_modalites": "PC (Permis de construire)\nDP (Déclaration Préalable)"
+      },
+      {
+        "name": "ETAT_DAU",
+        "api_type": "integer",
+        "api_available_values": [
+          6,
+          2,
+          5,
+          4
+        ],
+        "dict_modalites": "2 = Autorisé\n4 = Annulé\n5 = Commencé\n6 = Terminé"
+      },
+      {
+        "name": "APE_DEM",
+        "api_type": "string",
+        "api_available_values": [],
+        "dict_modalites": "Nomenclature NAF Rév2"
+      },
+      {
+        "name": "CJ_DEM",
+        "api_type": "integer",
+        "api_available_values": [],
+        "dict_modalites": "Nomenclature du répertoire Sirène"
+      },
+      {
+        "name": "REC_ARCHI",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "AGRIVOLTAIQUE",
+        "api_type": "integer",
+        "api_available_values": [
+          null,
+          0,
+          1
+        ],
+        "dict_modalites": "1 si oui, 0 si non, vide si non renseigné"
+      },
+      {
+        "name": "ZONE_OP",
+        "api_type": "integer",
+        "api_available_values": [
+          1,
+          4,
+          2,
+          3
+        ],
+        "dict_modalites": "1 = Lotissement\n2 = ZAC\n3 = AFU\n4 = Hors zones ou ne sais pas"
+      },
+      {
+        "name": "NATURE_PROJET_DECLAREE",
+        "api_type": "integer",
+        "api_available_values": [
+          1,
+          2,
+          null
+        ],
+        "dict_modalites": "1 = nouvelle construction\n2 = travaux sur construction existante"
+      },
+      {
+        "name": "NATURE_PROJET_COMPLETEE",
+        "api_type": "integer",
+        "api_available_values": [
+          1,
+          5,
+          4,
+          3,
+          2,
+          6,
+          null
+        ],
+        "dict_modalites": "1 = nouvelle construction\n2 = transformation sans extension ni diminution de surface (inclut les changements de destination, réhabilitations, scissions/regroupements de logements ...)\n3 = transformation avec extension de surface\n4 = transformation avec diminution de surface\n5 = extension de surface sans transformation\n6 = diminution de surface sans transformation"
+      },
+      {
+        "name": "DESTINATION_PRINCIPALE",
+        "api_type": "integer",
+        "api_available_values": [
+          1,
+          2,
+          null
+        ],
+        "dict_modalites": "1 = logements\n2 = non résidentiel"
+      },
+      {
+        "name": "TYPE_PRINCIP_LOGTS_CREES",
+        "api_type": "integer",
+        "api_available_values": [
+          1,
+          2,
+          3,
+          4,
+          null
+        ],
+        "dict_modalites": "1 = un logement individuel\n2 = plusieurs logements individuels\n3 = collectif hors résidence\n4 = résidence"
+      },
+      {
+        "name": "TYPE_TRANSFO_PRINCIPAL",
+        "api_type": "integer",
+        "api_available_values": [
+          null,
+          1,
+          2,
+          3,
+          4
+        ],
+        "dict_modalites": "1 = transformation de locaux en logements (changement de destination)\n2 = transformation de logements (réhabilitation, scission, regroupement ...)\n3 = transformation de logements en locaux non résidentiels (changement de destination)\n4 = transformation de locaux non résidentiels (changement de destination, réhabilitation, scission, regroupement ...)"
+      },
+      {
+        "name": "TYPE_PRINCIP_LOCAUX_TRANSFORMES",
+        "api_type": "integer",
+        "api_available_values": [
+          null,
+          7,
+          8,
+          1,
+          9,
+          3,
+          5,
+          6,
+          4
+        ],
+        "dict_modalites": "1 = logements \n3 =  bureaux\n4 = commerce\n6 = industrie\n7 = agriculture\n8 = entrepôt\n9 = service public ou d'intérêt collectif"
+      },
+      {
+        "name": "I_EXTENSION",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "I_SURELEVATION",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "I_NIVSUPP",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "UTILISATION",
+        "api_type": "integer",
+        "api_available_values": [
+          5,
+          1,
+          3,
+          4,
+          2
+        ],
+        "dict_modalites": "1 = Occupation personnelle\n2 = Vente\n3 = Location \n4 = vente - location\n5 = non rempli"
+      },
+      {
+        "name": "RES_PRINCIP_OU_SECOND",
+        "api_type": "integer",
+        "api_available_values": [
+          3,
+          1,
+          2
+        ],
+        "dict_modalites": "1 = résidence principale\n2 = résidence secondaire\n3 = non rempli"
+      },
+      {
+        "name": "TYP_ANNEXE",
+        "api_type": "integer",
+        "api_available_values": [
+          7,
+          2,
+          6,
+          5,
+          1,
+          3,
+          4
+        ],
+        "dict_modalites": "1 = Piscine\n2 = Garage\n3 = Véranda\n4 = Abri de Jardin\n5 = Autre annexe\n6 = plusieurs annexes\n7 = pas d’annexe"
+      },
+      {
+        "name": "I_PISCINE",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "I_GARAGE",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "I_VERANDA",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "I_ABRI_JARDIN",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "I_AUTRE_ANNEXE",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "RESIDENCE",
+        "api_type": "integer",
+        "api_available_values": [
+          9,
+          5,
+          8,
+          7,
+          3,
+          1,
+          2,
+          4,
+          6
+        ],
+        "dict_modalites": "1 = res pour personnes âgées\n2 = res étudiantes\n3 = res de tourisme\n4 = res hôtelière à vocation sociale\n5 = res sociale\n6 = res pour handicapés\n7 = autre résidence\n8 = projet mixte\n9 = Non rempli"
+      },
+      {
+        "name": "RES_PERS_AGEES",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "RES_ETUDIANTS",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "RES_TOURISME",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "RES_HOTEL_SOCIALE",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "RES_SOCIALE",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "RES_HANDICAPES",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "RES_AUTRE",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "NB_LGT_INDIV_PURS",
+        "api_type": "integer",
+        "api_available_values": [
+          1,
+          0
+        ],
+        "dict_modalites": null
+      },
+      {
+        "name": "NB_LGT_PTZ",
+        "api_type": "integer",
+        "api_available_values": [
+          0
+        ],
+        "dict_modalites": null
+      }
+    ],
+    "locaux": [
+      {
+        "name": "REG_CODE",
+        "api_type": "string",
+        "api_available_values": [],
+        "dict_modalites": "Nomenclature du Code Officiel Géographique (COG Insee)"
+      },
+      {
+        "name": "COMM",
+        "api_type": "string",
+        "api_available_values": [],
+        "dict_modalites": "Nomenclature du Code Officiel Géographique (COG Insee)"
+      },
+      {
+        "name": "TYPE_DAU",
+        "api_type": "string",
+        "api_available_values": [
+          "PC",
+          "DP",
+          "PA",
+          "PD"
+        ],
+        "dict_modalites": "PC (Permis de construire)\nDP (Déclaration Préalable)"
+      },
+      {
+        "name": "ETAT_DAU",
+        "api_type": "integer",
+        "api_available_values": [
+          5,
+          6,
+          2,
+          4
+        ],
+        "dict_modalites": "2 = Autorisé\n4 = annulé\n5 = Commencé\n6 = terminé"
+      },
+      {
+        "name": "APE_DEM",
+        "api_type": "string",
+        "api_available_values": [],
+        "dict_modalites": "Nomenclature NAF Rév2"
+      },
+      {
+        "name": "CJ_DEM",
+        "api_type": "integer",
+        "api_available_values": [],
+        "dict_modalites": "Nomenclature du répertoire Sirène"
+      },
+      {
+        "name": "REC_ARCHI",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "AGRIVOLTAIQUE",
+        "api_type": "integer",
+        "api_available_values": [
+          null,
+          0,
+          1
+        ],
+        "dict_modalites": "1 si oui, 0 si non, vide si non renseigné"
+      },
+      {
+        "name": "ZONE_OP",
+        "api_type": "integer",
+        "api_available_values": [
+          4,
+          1,
+          2,
+          3
+        ],
+        "dict_modalites": "1 = Lotissement\n2 = ZAC\n3 = AFU\n4 = Hors zones ou ne sais pas"
+      },
+      {
+        "name": "NATURE_PROJET_DECLAREE",
+        "api_type": "integer",
+        "api_available_values": [
+          1,
+          2,
+          null
+        ],
+        "dict_modalites": "1 = nouvelle construction\n2 = travaux sur construction existante"
+      },
+      {
+        "name": "NATURE_PROJET_COMPLETEE",
+        "api_type": "integer",
+        "api_available_values": [
+          1,
+          5,
+          2,
+          3,
+          4,
+          6,
+          null
+        ],
+        "dict_modalites": "1 = nouvelle construction\n2 = transformation sans extension ni diminution de surface (inclut les changements de destination, réhabilitations, scissions/regroupements de logements ...)\n3 = transformation avec extension de surface\n4 = transformation avec diminution de surface\n5 = extension de surface sans transformation\n6 = diminution de surface sans transformation"
+      },
+      {
+        "name": "DESTINATION_PRINCIPALE",
+        "api_type": "integer",
+        "api_available_values": [
+          9,
+          4,
+          8,
+          2,
+          7,
+          3,
+          6,
+          1
+        ],
+        "dict_modalites": "1 = habitation\n2 = hôtels\n3 = bureaux\n4 = commerce\n6 = industrie \n7 = agriculture\n8 = entrepôt \n9 = service public ou d'intérêt collectif"
+      },
+      {
+        "name": "TYPE_TRANSFO_PRINCIPAL",
+        "api_type": "integer",
+        "api_available_values": [
+          null,
+          4,
+          3,
+          2,
+          1
+        ],
+        "dict_modalites": "1 = transformation de locaux en logements (changement de destination)\n2 = transformation de logements (réhabilitation, scission, regroupement ...)\n3 = transformation de logements en locaux non résidentiels (changement de destination)\n4 = transformation de locaux non résidentiels (changement de destination, réhabilitation, scission, regroupement ...)"
+      },
+      {
+        "name": "TYPE_PRINCIP_LOCAUX_TRANSFORMES",
+        "api_type": "integer",
+        "api_available_values": [
+          null,
+          8,
+          4,
+          1,
+          3,
+          6,
+          9,
+          7,
+          2
+        ],
+        "dict_modalites": "1 = habitation\n2 = hôtels\n3 = bureaux\n4 = commerce\n6 = industrie \n7 = agriculture\n8 = entrepôt \n9 = service public ou d'intérêt collectif"
+      },
+      {
+        "name": "I_EXTENSION",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "I_SURELEVATION",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "I_NIVSUPP",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "TYPE_SERVICE_PUBLIC",
+        "api_type": "integer",
+        "api_available_values": [
+          2,
+          7,
+          6,
+          5,
+          4,
+          8,
+          3,
+          1
+        ],
+        "dict_modalites": "1 = Transport\n2 = Enseignement et recherche\n3 = Santé\n4 = Action sociale\n5 = Ouvrage spécial\n6 = Culture et loisir\n7 = Non rempli\n8 = Plusieurs types renseignés"
+      }
+    ],
+    "amenager": [
+      {
+        "name": "REG_CODE",
+        "api_type": "string",
+        "api_available_values": [],
+        "dict_modalites": "Nomenclature du Code Officiel Géographique (COG Insee)"
+      },
+      {
+        "name": "COMM",
+        "api_type": "string",
+        "api_available_values": [],
+        "dict_modalites": "Nomenclature du Code Officiel Géographique (COG Insee)"
+      },
+      {
+        "name": "ETAT_PA",
+        "api_type": "integer",
+        "api_available_values": [
+          2,
+          6,
+          5,
+          4
+        ],
+        "dict_modalites": "2 = Autorisé\n4 = annulé\n5 = Commencé\n6 = terminé"
+      },
+      {
+        "name": "APE_DEM",
+        "api_type": "string",
+        "api_available_values": [],
+        "dict_modalites": "Nomenclature NAF Rév2"
+      },
+      {
+        "name": "CJ_DEM",
+        "api_type": "integer",
+        "api_available_values": [],
+        "dict_modalites": "Nomenclature du répertoire Sirène"
+      },
+      {
+        "name": "REC_ARCHI",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "AGRIVOLTAIQUE",
+        "api_type": "integer",
+        "api_available_values": [
+          null,
+          0
+        ],
+        "dict_modalites": "1 si oui, 0 si non, vide si non renseigné"
+      },
+      {
+        "name": "ZONE_OP",
+        "api_type": "integer",
+        "api_available_values": [
+          4,
+          1,
+          2,
+          3
+        ],
+        "dict_modalites": "1 = Lotissement\n2 = ZAC\n3 = AFU\n4 = Hors zones ou ne sais pas"
+      }
+    ],
+    "demolir": [
+      {
+        "name": "REG_CODE",
+        "api_type": "string",
+        "api_available_values": [],
+        "dict_modalites": "Nomenclature du Code Officiel Géographique (COG Insee)"
+      },
+      {
+        "name": "COMM",
+        "api_type": "string",
+        "api_available_values": [],
+        "dict_modalites": "Nomenclature du Code Officiel Géographique (COG Insee)"
+      },
+      {
+        "name": "ETAT_PD",
+        "api_type": "integer",
+        "api_available_values": [
+          2,
+          6,
+          4,
+          5
+        ],
+        "dict_modalites": "2 = Autorisé\n4 = annulé\n5 = Commencé\n6 = terminé"
+      },
+      {
+        "name": "APE_DEM",
+        "api_type": "string",
+        "api_available_values": [],
+        "dict_modalites": "Nomenclature NAF Rév2"
+      },
+      {
+        "name": "CJ_DEM",
+        "api_type": "integer",
+        "api_available_values": [],
+        "dict_modalites": "Nomenclature du répertoire Sirène"
+      },
+      {
+        "name": "REC_ARCHI",
+        "api_type": "boolean",
+        "api_available_values": [
+          false,
+          true
+        ],
+        "dict_modalites": "1 si oui, 0 si non"
+      },
+      {
+        "name": "AGRIVOLTAIQUE",
+        "api_type": "integer",
+        "api_available_values": [
+          null,
+          0
+        ],
+        "dict_modalites": "1 si oui, 0 si non, vide si non renseigné"
+      },
+      {
+        "name": "EMPRISE_SOL_AVANT",
+        "api_type": "number",
+        "api_available_values": [
+          null,
+          171,
+          0,
+          18.9,
+          4012,
+          308
+        ],
+        "dict_modalites": null
+      },
+      {
+        "name": "EMPRISE_SOL_CREEE",
+        "api_type": "number",
+        "api_available_values": [
+          null,
+          0,
+          18.9,
+          586
+        ],
+        "dict_modalites": null
+      },
+      {
+        "name": "EMPRISE_SOL_SUPPRIMEE",
+        "api_type": "number",
+        "api_available_values": [
+          null,
+          200,
+          57,
+          116,
+          4.5,
+          50,
+          18.9,
+          596,
+          308
+        ],
+        "dict_modalites": null
+      },
+      {
+        "name": "ZONE_OP",
+        "api_type": "integer",
+        "api_available_values": [
+          4,
+          1,
+          2
+        ],
+        "dict_modalites": "1 = Lotissement\n2 = ZAC\n3 = AFU\n4 = Hors zones ou ne sais pas"
+      }
+    ]
+  },
+  "schemas_keys": [
+    "datasetSimple",
+    "attachment",
+    "millesimeDatafileNoData",
+    "millesimeDatafile",
+    "basePaginationObject",
+    "paginateList_row",
+    "page_rows",
+    "count_rows",
+    "row",
+    "item_cog",
+    "paginateList_cog",
+    "validationError",
+    "notFoundError",
+    "serverError"
+  ],
+  "component_schemas": {
+    "datasetSimple": {
+      "title": "datasetSimple",
+      "description": "Schéma json d'un jeu de données sans ses fichiers de données",
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "description",
+        "organization",
+        "topic",
+        "license",
+        "tags",
+        "frequency",
+        "created_at",
+        "weburl",
+        "attachments",
+        "views"
+      ],
+      "properties": {
+        "id": {
+          "description": "Identifiant du jeu de données",
+          "type": "string",
+          "format": "ObjectId",
+          "example": "6513f0189d7d312c80ec5b5b"
+        },
+        "title": {
+          "description": "Titre du jeu de données",
+          "type": "string",
+          "example": "Liste des permis de construire et autres autorisations d’urbanisme"
+        },
+        "description": {
+          "description": "Description du jeu de données",
+          "type": "string",
+          "example": "Dans le cadre de l’ouverture des données publiques, le service des données et études statistiques, SDES, met à disposition une large partie des informations concernant les autorisations d’urbanisme renseignées dans la base de données Sitadel. L’essentiel des données de cette base, alimentée par les collectivités territoriales et les directions départementales du territoire, est diffusé chaque mois en même temps que les statistiques sur la construction neuve (logements et locaux). Sont mises à disposition les autorisations d’urbanisme délivrées depuis 2013, qu’il s’agisse de permis de construire (PC) et de déclarations préalables (DP) créant au moins un logement, de permis de construire et de déclarations préalables de création ou d’extension de locaux non résidentiels, de permis d’aménager (PA) ou encore de permis de démolir (PD)."
+        },
+        "organization": {
+          "description": "informations sur le producteur du jeu de données",
+          "type": "object",
+          "required": [
+            "id",
+            "title"
+          ],
+          "properties": {
+            "id": {
+              "description": "Identifiant du producteur",
+              "type": "string",
+              "format": "ObjectId",
+              "example": "6273cf16ed00fe6d5495e145"
+            },
+            "title": {
+              "description": "Nom du producteur",
+              "type": "string",
+              "example": "Bureau des statistiques de l'offre du logement et locaux"
+            },
+            "acronym": {
+              "description": "Acronyme du producteur",
+              "type": "string",
+              "example": "CGDD/SDES/SDSLC/BSOLL"
+            },
+            "description": {
+              "description": "Description du producteur",
+              "type": "string",
+              "example": "Bureau des statistiques de l'offre du logement et locaux"
+            }
+          }
+        },
+        "topic": {
+          "description": "Thème du jeu de données (liste limitée aux valeurs suivantes: Environnement, Énergie, Transports, Logement, Changement climatique )",
+          "type": "string",
+          "example": "Logement"
+        },
+        "tags": {
+          "description": "Liste des mot-clés du jeu de données (liste limitée aux valeurs du referentiel des tags)",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Un mot-clé"
+          },
+          "example": [
+            "construction-neuve",
+            "logement-neuf",
+            "sitadel"
+          ]
+        },
+        "license": {
+          "description": "Licence sous laquelle est publiée le jeu de données (liste limitée)",
+          "type": "string",
+          "example": "fr-lo"
+        },
+        "frequency": {
+          "description": "Fréquence d'actualisation du jeu de données (liste limitée aux valeurs suivantes: daily, weekly, monthly, quarterly, semiannual, annual, punctual, irregular, unknown)",
+          "type": "string",
+          "example": "monthly"
+        },
+        "frequency_date": {
+          "description": "Prochaine date d'actualisation du jeu de données (obligatoire dés que frequency n'est pas égal à unknown) - format YYYY-MM-DD",
+          "type": "string",
+          "format": "date",
+          "example": "2026-12-30"
+        },
+        "spatial": {
+          "description": "Informations spatiales du jeu de données",
+          "type": "object",
+          "properties": {
+            "granularity": {
+              "description": "Granularité du jeu de données (liste limitée aux valeurs suivantes: country, fr:region, fr:epci, fr:departement, fr:collectivite, fr:commune, fr:arrondissement, fr:canton, fr:iris, poi, other)",
+              "type": "string"
+            },
+            "zones": {
+              "description": "Liste de zones géographiques du jeu de données (correspond à un identifiant du référentiel geozone)",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "Une geozone"
+              }
+            }
+          },
+          "example": {
+            "zones": [
+              "country:fr"
+            ],
+            "granularity": "fr:commune"
+          }
+        },
+        "temporal_coverage": {
+          "description": "Couverture temporelle du jeu de données",
+          "type": "object",
+          "required": [
+            "start",
+            "end"
+          ],
+          "properties": {
+            "start": {
+              "description": "Date de début de la couverture temporelle du jeu de données - format YYYY-MM-DD",
+              "type": "string",
+              "format": "date"
+            },
+            "end": {
+              "description": "Date de fin de la couverture temporelle du jeu de données - format YYYY-MM-DD",
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "example": {
+            "start": "2013-01-01",
+            "end": "2026-10-31"
+          }
+        },
+        "caution": {
+          "description": "Mise en garde concernant le jeu de données",
+          "type": "string"
+        },
+        "weburl": {
+          "description": "Url pour accéder à l'interface de visualisation du jeu de données",
+          "type": "string",
+          "example": "https://www.statistiques.developpement-durable.gouv.fr/catalogue?page=dataset&datasetId=6513f0189d7d312c80ec5b5b"
+        },
+        "attachments": {
+          "description": "La liste des fichiers joints",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/attachment"
+          },
+          "example": [
+            {
+              "rid": "9b3be806-351e-4a2c-afa0-2260943be910",
+              "type": "documentation",
+              "title": "Dictionnaire des variables des permis d'aménager",
+              "description": "Dictionnaire des variables des permis d'aménager",
+              "published": "2026-11-19T23:00:00.000Z",
+              "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/files/9b3be806-351e-4a2c-afa0-2260943be910",
+              "created_at": "2026-11-20T14:46:30.343Z",
+              "last_modified": "2026-11-20T14:46:30.634Z",
+              "udata_url": "http://admin.dido.cgdd.e2.rie.gouv.fr/udata/s/resources/liste-des-permis-de-construire-et-autres-autorisations-durbanisme/20261120-144630/dictionnaire-variables-permis-amenager-20261027-modification.xls",
+              "remote": false
+            },
+            {
+              "rid": "38ca96c1-c8af-42db-bba1-13cd4bc713f3",
+              "type": "documentation",
+              "title": "Dictionnaire des variables des permis de construire des locaux",
+              "description": "Dictionnaire des variables des permis de construire des locaux",
+              "published": "2023-09-27T09:07:38.000Z",
+              "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/files/38ca96c1-c8af-42db-bba1-13cd4bc713f3",
+              "created_at": "2023-09-27T09:07:39.156Z",
+              "last_modified": "2026-10-27T17:05:45.634Z",
+              "udata_url": "http://admin.dido.cgdd.e2.rie.gouv.fr/udata/s/resources/liste-des-permis-de-construire-et-autres-autorisations-durbanisme/20261027-170545/dictionnaire-variables-locaux-permis-construire-20261027-modification.xls",
+              "remote": false
+            },
+            {
+              "rid": "ab799b04-0b03-4f96-949c-eb23c478a8e8",
+              "type": "documentation",
+              "title": "Dictionnaire des variables des permis de construire des logements",
+              "description": "Dictionnaire des variables des permis de construire des logements",
+              "published": "2023-09-27T09:07:47.000Z",
+              "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/files/ab799b04-0b03-4f96-949c-eb23c478a8e8",
+              "created_at": "2023-09-27T09:07:48.542Z",
+              "last_modified": "2026-10-27T17:06:18.400Z",
+              "udata_url": "http://admin.dido.cgdd.e2.rie.gouv.fr/udata/s/resources/liste-des-permis-de-construire-et-autres-autorisations-durbanisme/20261027-170618/dictionnaire-variables-logements-permis-construire-20261027-modification.xls",
+              "remote": false
+            },
+            {
+              "rid": "fafd6542-ecc2-4ee3-9130-f17f7de8da09",
+              "type": "documentation",
+              "title": "Dictionnaire des variables des permis de démolir",
+              "description": "Dictionnaire des variables des permis de démolir",
+              "published": "2023-09-27T09:07:29.000Z",
+              "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/files/fafd6542-ecc2-4ee3-9130-f17f7de8da09",
+              "created_at": "2023-09-27T09:07:29.694Z",
+              "last_modified": "2026-10-27T17:06:43.166Z",
+              "udata_url": "http://admin.dido.cgdd.e2.rie.gouv.fr/udata/s/resources/liste-des-permis-de-construire-et-autres-autorisations-durbanisme/20261027-170642/dictionnaire-variables-permis-demolir-20261027-modification.xls",
+              "remote": false
+            },
+            {
+              "rid": "52ce326b-45b2-42ce-a2e7-4a60554ef559",
+              "type": "documentation",
+              "title": "Note de présentation de la base ouverte Sitadel",
+              "description": "Note de présentation de la base ouverte Sitadel",
+              "published": "2023-09-27T09:07:59.000Z",
+              "url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/files/52ce326b-45b2-42ce-a2e7-4a60554ef559",
+              "created_at": "2023-09-27T09:08:00.148Z",
+              "last_modified": "2023-09-27T09:08:00.523Z",
+              "udata_url": "http://admin.dido.cgdd.e2.rie.gouv.fr/udata/s/resources/liste-des-permis-de-construire-et-autres-autorisations-durbanisme/20230927-090800/note-presentation-open-data-sitadel-1erjuin2021.pdf",
+              "remote": false
+            }
+          ]
+        },
+        "created_at": {
+          "description": "date de création du jeu de données - format iso 8601",
+          "type": "string",
+          "format": "date-time",
+          "example": "2023-09-27T09:04:24.833Z"
+        },
+        "last_modified": {
+          "description": "Date de dernière modification du jeu de données - format iso 8601",
+          "type": "string",
+          "format": "date-time",
+          "example": "2026-11-27T09:48:04.841Z"
+        },
+        "views": {
+          "description": "Nombre de vue du jeu de données",
+          "type": "integer",
+          "example": 666
+        }
+      }
+    },
+    "attachment": {
+      "title": "attachment",
+      "description": "Schéma json d'un fichier joint",
+      "type": "object",
+      "required": [
+        "rid",
+        "title",
+        "description",
+        "published",
+        "url",
+        "created_at",
+        "downloads"
+      ],
+      "properties": {
+        "rid": {
+          "description": "Identifiant du fichier joint",
+          "type": "string",
+          "format": "uuid",
+          "example": "9b3be806-351e-4a2c-afa0-2260943be910"
+        },
+        "title": {
+          "description": "Titre du fichier joint",
+          "type": "string",
+          "example": "Dictionnaire des variables des permis d'aménager"
+        },
+        "description": {
+          "description": "Description du fichier joint",
+          "type": "string",
+          "example": "Dictionnaire des variables des permis d'aménager"
+        },
+        "published": {
+          "description": "Date de publication du fichier joint - format iso 8601",
+          "type": "string",
+          "format": "date-time",
+          "example": "2026-11-19T23:00:00.000Z"
+        },
+        "url": {
+          "description": "Url pour accéder au fichier joint",
+          "type": "string",
+          "example": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/files/9b3be806-351e-4a2c-afa0-2260943be910"
+        },
+        "created_at": {
+          "description": "Date de création du fichier de données - format iso 8601",
+          "type": "string",
+          "format": "date-time",
+          "example": "2026-11-20T14:46:30.343Z"
+        },
+        "last_modified": {
+          "description": "Date de dernière modification du fichier de données - format iso 8601",
+          "type": "string",
+          "format": "date-time",
+          "example": "2026-11-20T14:46:30.634Z"
+        },
+        "downloads": {
+          "description": "Nombre de téléchargement du fichier joint",
+          "type": "integer",
+          "example": 666
+        }
+      }
+    },
+    "millesimeDatafileNoData": {
+      "title": "millesimeDatafileNoData",
+      "description": "Schéma json d'un millésime de fichier de données sous embargo",
+      "type": "object",
+      "required": [
+        "rid",
+        "title",
+        "description",
+        "published",
+        "weburl",
+        "millesime",
+        "date_diffusion",
+        "views",
+        "downloads",
+        "created_at",
+        "dataset",
+        "previous_millesime_href",
+        "next_millesime_href"
+      ],
+      "properties": {
+        "rid": {
+          "description": "Identifiant du fichier de données",
+          "type": "string",
+          "format": "uuid",
+          "example": "f8f0700f-806c-40a7-83b1-f21cf507e7c4"
+        },
+        "millesime": {
+          "description": "La valeur du millésime - format YYYY-MM",
+          "type": "string",
+          "example": "2026-11"
+        },
+        "title": {
+          "description": "Titre du fichier de données",
+          "type": "string",
+          "example": "Liste des autorisations d'urbanisme créant des locaux non résidentiels"
+        },
+        "description": {
+          "description": "Description du fichier de données",
+          "type": "string",
+          "example": "Données relatives aux permis de construire et déclarations préalables de création ou extension de locaux non résidentiels (y compris par transformation ou réhabilitation de locaux préexistants).\n  - Le fichier contient les données depuis 2013.\n  - Pour en savoir plus sur les  variables du fichier de données, voir le dictionnaire de variables (dictionnaire_variables locaux_permis_construire.xls)."
+        },
+        "published": {
+          "description": "Date de publication du fichier de données - format iso 8601",
+          "type": "string",
+          "format": "date-time",
+          "example": "2026-11-27T07:45:00.000Z"
+        },
+        "temporal_coverage": {
+          "description": "Couverture temporelle du fichier de données",
+          "type": "object",
+          "required": [
+            "start",
+            "end"
+          ],
+          "properties": {
+            "start": {
+              "description": "Date de début de la couverture temporelle du fichier de données - format YYYY-MM-DD",
+              "type": "string",
+              "format": "date"
+            },
+            "end": {
+              "description": "Date de fin de la couverture temporelle du fichier de données - format YYYY-MM-DD",
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "example": {
+            "start": "2013-01-01",
+            "end": "2026-10-31"
+          }
+        },
+        "legal_notice": {
+          "description": "Notice légale concernant le fichier de données",
+          "type": "string",
+          "example": "SDES"
+        },
+        "weburl": {
+          "description": "Url pour accéder à l'interface de visualisation du fichier de données",
+          "type": "string",
+          "example": "https://www.statistiques.developpement-durable.gouv.fr/catalogue?page=datafile&datafileRid=f8f0700f-806c-40a7-83b1-f21cf507e7c4&datafileMillesime=2026-11"
+        },
+        "created_at": {
+          "description": "date de création du fichier de données - format iso 8601",
+          "type": "string",
+          "format": "date-time",
+          "example": "2023-09-29T08:16:10.028Z"
+        },
+        "last_modified": {
+          "description": "Date de dernière modification du fichier de données - format iso 8601",
+          "type": "string",
+          "format": "date-time",
+          "example": "2026-11-24T16:29:21.288Z"
+        },
+        "date_diffusion": {
+          "description": "Date de diffusion du millesime du fichier de données - format iso 8601",
+          "type": "string",
+          "format": "date-time",
+          "example": "2026-11-27T07:45:00.000Z"
+        },
+        "views": {
+          "description": "Nombre de vue du fichier de données",
+          "type": "integer",
+          "example": 666
+        },
+        "downloads": {
+          "description": "Nombre de téléchargement du fichier de données",
+          "type": "integer",
+          "example": 400
+        },
+        "dataset": {
+          "$ref": "#/components/schemas/datasetSimple"
+        },
+        "previous_millesime_href": {
+          "description": "Lien api du précédent millésime de ce fichier de données (peut être égale à null)",
+          "type": "string",
+          "nullable": true
+        },
+        "next_millesime_href": {
+          "description": "Lien api du millésime suivant de ce fichier de données (peut être égale à null)",
+          "type": "string",
+          "nullable": true,
+          "example": "https://www.statistiques.developpement-durable.gouv.fr/catalogue?page=datafile&datafileRid=f8f0700f-806c-40a7-83b1-f21cf507e7c4&datafileMillesime=2026-10"
+        }
+      }
+    },
+    "millesimeDatafile": {
+      "title": "millesimeDatafile",
+      "description": "Schéma json d'un millésime de fichier de données",
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/millesimeDatafileNoData"
+        },
+        {
+          "type": "object",
+          "required": [
+            "rows",
+            "columns",
+            "extendedFilters",
+            "geoFields",
+            "refs"
+          ],
+          "properties": {
+            "rows": {
+              "description": "Nombre de lignes dans le millésime",
+              "type": "integer",
+              "example": 802474
+            },
+            "columns": {
+              "description": "Liste des colonnes du millésime",
+              "type": "array",
+              "items": {
+                "description": "Détail d'une colonne du millésime",
+                "type": "object",
+                "required": [
+                  "name",
+                  "description",
+                  "type",
+                  "unit",
+                  "filters"
+                ],
+                "properties": {
+                  "name": {
+                    "description": "Nom de la colonne",
+                    "type": "string",
+                    "example": "COLONNE_N"
+                  },
+                  "description": {
+                    "description": "Description de la colonne",
+                    "type": "string",
+                    "example": "Description de la COLONNE_N....."
+                  },
+                  "type": {
+                    "description": "Type de la colonne au sens de \"Table Schema\"",
+                    "type": "string",
+                    "example": "date"
+                  },
+                  "format": {
+                    "description": "format de la colonne au sens de \"Table Schema\"",
+                    "type": "string",
+                    "nullable": true,
+                    "example": "%Y-%m-%dT%H:%M:%S.%fZ"
+                  },
+                  "unit": {
+                    "description": "Unité de la colonne",
+                    "type": "string",
+                    "nullable": true,
+                    "example": "t"
+                  },
+                  "precision": {
+                    "description": "Précision éventuelle d'une colonne de type number",
+                    "type": "number",
+                    "nullable": true,
+                    "example": 2
+                  },
+                  "filters": {
+                    "description": "Liste des filtres disponibles pour cette colonne. Dépend de la colonne.",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": [
+                      "eq",
+                      "ne",
+                      "gt",
+                      "gte",
+                      "lt",
+                      "lte",
+                      "in",
+                      "nin",
+                      "startsWith",
+                      "endsWith",
+                      "contains"
+                    ]
+                  },
+                  "ref": {
+                    "description": "Référentiel ou nomenclature lié à cette colonne",
+                    "type": "string",
+                    "exemple": "referentiel/ports"
+                  }
+                }
+              },
+              "example": [
+                {
+                  "name": "REG_CODE",
+                  "description": "Code de la région du lieu des travaux - Code de la zone",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "ref": "referentiels/cog (LEVEL=region, MILLESIME=2022)",
+                  "availableValues": []
+                },
+                {
+                  "name": "REG_LIBELLE",
+                  "description": "Code de la région du lieu des travaux - Libellé de la zone",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "DEP_CODE",
+                  "description": "Code du département du lieu des travaux - Code de la zone",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "ref": "referentiels/cog (LEVEL=departement, MILLESIME=2022)",
+                  "availableValues": []
+                },
+                {
+                  "name": "DEP_LIBELLE",
+                  "description": "Code du département du lieu des travaux - Libellé de la zone",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "COMM",
+                  "description": "Code de la commune du lieu des travaux",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "TYPE_DAU",
+                  "description": "Type de DAU -- demande d'autorisation d'urbanisme (PC ou DP généralement, rarement PA)",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": [
+                    "PC",
+                    "DP",
+                    "PA",
+                    "PD"
+                  ]
+                },
+                {
+                  "name": "NUM_DAU",
+                  "description": "Numéro d'enregistrement de la DAU",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "ETAT_DAU",
+                  "description": "Etat d'avancement du projet",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": [
+                    5,
+                    6,
+                    2,
+                    4
+                  ]
+                },
+                {
+                  "name": "DATE_REELLE_AUTORISATION",
+                  "description": "Date réelle d'autorisation (PC) ou de non-opposition (DP) initiale",
+                  "unit": "n/a",
+                  "type": "date",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "DATE_REELLE_DOC",
+                  "description": "Date réelle d'ouverture de chantier",
+                  "unit": "n/a",
+                  "type": "date",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "DATE_REELLE_DAACT",
+                  "description": "Date réelle d'achèvement des travaux",
+                  "unit": "n/a",
+                  "type": "date",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "AN_DEPOT",
+                  "description": "Année de dépôt de la DAU",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "DR_DEPOT",
+                  "description": "Date réelle de dépôt de la DAU",
+                  "unit": "n/a",
+                  "type": "date",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "DPC_AUT",
+                  "description": "Date (mois) de prise en compte (DPC) de l'autorisation initiale",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "DPC_DOC",
+                  "description": "Date (mois) de prise en compte (DPC) de l'ouverture du chantier",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "DPC_DERN",
+                  "description": "Date (mois) (DPC) de dernière mise à jour des données",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "APE_DEM",
+                  "description": "Code d'activité principale de l'établissement d'un demandeur avéré en tant que personne morale",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "CJ_DEM",
+                  "description": "Catégorie juridique d'un demandeur avéré en tant que personne morale",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "DENOM_DEM",
+                  "description": "Dénomination d'un demandeur avéré en tant que personne morale",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SIREN_DEM",
+                  "description": "Numéro SIREN d'un demandeur avéré en tant que personne morale",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SIRET_DEM",
+                  "description": "Numéro SIRET d'un demandeur avéré en tant que personne morale",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "CODPOST_DEM",
+                  "description": "Code postal du demandeur",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "LOCALITE_DEM",
+                  "description": "Localité du demandeur",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "REC_ARCHI",
+                  "description": "Indicateur de recours à un architecte",
+                  "unit": "n/a",
+                  "type": "boolean",
+                  "filters": [
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": [
+                    false,
+                    true
+                  ]
+                },
+                {
+                  "name": "ADR_NUM_TER",
+                  "description": "Numéro de voie du terrain",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "ADR_LIBVOIE_TER",
+                  "description": "Libellé de la voie du terrain",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "ADR_LIEUDIT_TER",
+                  "description": "Lieu-dit du terrain",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "ADR_LOCALITE_TER",
+                  "description": "Localité du terrain",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "ADR_CODPOST_TER",
+                  "description": "Code postal du terrain",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE1",
+                  "description": "Section cadastrale 1",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE1",
+                  "description": "Numéro parcelle cadastrale 1",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE2",
+                  "description": "Section cadastrale 2",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE2",
+                  "description": "Numéro parcelle cadastrale 2",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE3",
+                  "description": "Section cadastrale 3",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE3",
+                  "description": "Numéro parcelle cadastrale 3",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE4",
+                  "description": "Section cadastrale 4",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE4",
+                  "description": "Numéro parcelle cadastrale 4",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE5",
+                  "description": "Section cadastrale 5",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE5",
+                  "description": "Numéro parcelle cadastrale 5",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE6",
+                  "description": "Section cadastrale 6",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE6",
+                  "description": "Numéro parcelle cadastrale 6",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE7",
+                  "description": "Section cadastrale 7",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE7",
+                  "description": "Numéro parcelle cadastrale 7",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE8",
+                  "description": "Section cadastrale 8",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE8",
+                  "description": "Numéro parcelle cadastrale 8",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE9",
+                  "description": "Section cadastrale 9",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE9",
+                  "description": "Numéro parcelle cadastrale 9",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE10",
+                  "description": "Section cadastrale 10",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE10",
+                  "description": "Numéro parcelle cadastrale 10",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE11",
+                  "description": "Section cadastrale 11",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE11",
+                  "description": "Numéro parcelle cadastrale 11",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE12",
+                  "description": "Section cadastrale 12",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE12",
+                  "description": "Numéro parcelle cadastrale 12",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE13",
+                  "description": "Section cadastrale 13",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE13",
+                  "description": "Numéro parcelle cadastrale 13",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE14",
+                  "description": "Section cadastrale 14",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE14",
+                  "description": "Numéro parcelle cadastrale 14",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE15",
+                  "description": "Section cadastrale 15",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE15",
+                  "description": "Numéro parcelle cadastrale 15",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE16",
+                  "description": "Section cadastrale 16",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE16",
+                  "description": "Numéro parcelle cadastrale 16",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE17",
+                  "description": "Section cadastrale 17",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE17",
+                  "description": "Numéro parcelle cadastrale 17",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE18",
+                  "description": "Section cadastrale 18",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE18",
+                  "description": "Numéro parcelle cadastrale 18",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE19",
+                  "description": "Section cadastrale 19",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE19",
+                  "description": "Numéro parcelle cadastrale 19",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE20",
+                  "description": "Section cadastrale 20",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE20",
+                  "description": "Numéro parcelle cadastrale 20",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE21",
+                  "description": "Section cadastrale 21",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE21",
+                  "description": "Numéro parcelle cadastrale 21",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE22",
+                  "description": "Section cadastrale 22",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE22",
+                  "description": "Numéro parcelle cadastrale 22",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE23",
+                  "description": "Section cadastrale 23",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE23",
+                  "description": "Numéro parcelle cadastrale 23",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE24",
+                  "description": "Section cadastrale 24",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE24",
+                  "description": "Numéro parcelle cadastrale 24",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SEC_CADASTRE25",
+                  "description": "Section cadastrale 25",
+                  "unit": "n/a",
+                  "type": "string",
+                  "filters": [
+                    "contains",
+                    "eq",
+                    "ne",
+                    "startsWith",
+                    "endsWith",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NUM_CADASTRE25",
+                  "description": "Numéro parcelle cadastrale 25",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "AGRIVOLTAIQUE",
+                  "description": "Projet portant sur une installation photovoltaïque",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": [
+                    null,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "EMPRISE_SOL_AVANT",
+                  "description": "Emprise au sol avant travaux",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "EMPRISE_SOL_CREEE",
+                  "description": "Emprise au sol créée",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "EMPRISE_SOL_SUPPRIMEE",
+                  "description": "Emprise au sol supprimée",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SUPERFICIE_TERRAIN",
+                  "description": "Superficie du terrain",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "ZONE_OP",
+                  "description": "Code zone opératoire",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": [
+                    4,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "name": "NATURE_PROJET_DECLAREE",
+                  "description": "Nature du projet déclarée par le demandeur",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": [
+                    1,
+                    2,
+                    null
+                  ]
+                },
+                {
+                  "name": "NATURE_PROJET_COMPLETEE",
+                  "description": "Nature de projet détaillée",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": [
+                    1,
+                    5,
+                    2,
+                    3,
+                    4,
+                    6,
+                    null
+                  ]
+                },
+                {
+                  "name": "DESTINATION_PRINCIPALE",
+                  "description": "Destination principale",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": [
+                    9,
+                    4,
+                    8,
+                    2,
+                    7,
+                    3,
+                    6,
+                    1
+                  ]
+                },
+                {
+                  "name": "TYPE_TRANSFO_PRINCIPAL",
+                  "description": "Type principal de transformation",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": [
+                    null,
+                    4,
+                    3,
+                    2,
+                    1
+                  ]
+                },
+                {
+                  "name": "TYPE_PRINCIP_LOCAUX_TRANSFORMES",
+                  "description": "Type principal des locaux d'origine transformés",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": [
+                    null,
+                    8,
+                    4,
+                    1,
+                    3,
+                    6,
+                    9,
+                    7,
+                    2
+                  ]
+                },
+                {
+                  "name": "I_EXTENSION",
+                  "description": "Indicateur d'extension",
+                  "unit": "n/a",
+                  "type": "boolean",
+                  "filters": [
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": [
+                    false,
+                    true
+                  ]
+                },
+                {
+                  "name": "I_SURELEVATION",
+                  "description": "Indicateur de surélévation",
+                  "unit": "n/a",
+                  "type": "boolean",
+                  "filters": [
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": [
+                    false,
+                    true
+                  ]
+                },
+                {
+                  "name": "I_NIVSUPP",
+                  "description": "Indicateur de création de niveau(x) supplémentaire(s)",
+                  "unit": "n/a",
+                  "type": "boolean",
+                  "filters": [
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": [
+                    false,
+                    true
+                  ]
+                },
+                {
+                  "name": "NB_NIV_MAX",
+                  "description": "Nombre de niveaux du bâtiment le plus élevé",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "NB_CHAMBRES",
+                  "description": "Nombre de chambres (hôtels et autres hébergements, notamment sociaux)",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_AGR_AVANT",
+                  "description": "Surface de plancher de la destination 'Exploitation agricole et forestière' existante avant travaux",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_AGR_CREEE",
+                  "description": "Surface de plancher de la destination 'Exploitation agricole et forestière' nouvelle construite",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_AGR_ISSUE_TRANSFO",
+                  "description": "Surface de plancher de la destination 'Exploitation agricole et forestière' issue d'une transformation",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_AGR_DEMOLIE",
+                  "description": "Surface de plancher de la destination 'Exploitation agricole et forestière' démolie",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_AGR_TRANSFORMEE",
+                  "description": "Surface de plancher de la destination 'Exploitation agricole et forestière' transformée",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_HAB_AVANT",
+                  "description": "Surface de plancher de la destination 'Habitation' existante avant travaux",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_HAB_CREEE",
+                  "description": "Surface de plancher de la destination 'Habitation' nouvelle construite",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_HAB_ISSUE_TRANSFO",
+                  "description": "Surface de plancher de la destination 'Habitation' issue d'une transformation",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_HAB_DEMOLIE",
+                  "description": "Surface de plancher de la destination 'Habitation' supprimée (démolie)",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_HAB_TRANSFORMEE",
+                  "description": "Surface de plancher de la destination 'Habitation' transformée",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_COM_AVANT",
+                  "description": "Surface de plancher de la destination 'Commerce et activités de service' existante avant travaux",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_COM_CREEE",
+                  "description": "Surface de plancher de la destination 'Commerce et activités de services' nouvelle construite",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_COM_ISSUE_TRANSFO",
+                  "description": "Surface de plancher de la destination 'Commerce et activités de services' issue d'une transformation",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_COM_DEMOLIE",
+                  "description": "Surface de plancher de la destination 'Commerce et activités de service' démolie",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_COM_TRANSFORMEE",
+                  "description": "Surface de plancher de la destination 'Commerce et activités de service' transformée",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_PUB_AVANT",
+                  "description": "Surface de plancher de la destination 'Equipements d'intérêt collectif et services publics' existante avant travaux",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_PUB_CREEE",
+                  "description": "Surface de plancher de la destination 'Equipements d'intérêt collectif et services publics' nouvelle construite",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_PUB_ISSUE_TRANSFO",
+                  "description": "Surface de plancher de la destination 'Equipements d'intérêt collectif et services publics' issue d'une transformation",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_PUB_DEMOLIE",
+                  "description": "Surface de plancher de la destination 'Equipements d'intérêt collectif et services publics' démolie",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_PUB_TRANSFORMEE",
+                  "description": "Surface de plancher de la destination 'Equipements d'intérêt collectif et services publics' transformée",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_LOC_AVANT",
+                  "description": "Surface de plancher de locaux non résidentiels (i.e. autres que d'habitation) existante avant travaux",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_LOC_CREEE",
+                  "description": "Surface de plancher de locaux non résidentiels (i.e. autres que d'habitation) nouvelle construite",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_LOC_ISSUE_TRANSFO",
+                  "description": "Surface de plancher de locaux non résidentiels (i.e. autres que d'habitation) issue d'une transformation",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_LOC_DEMOLIE",
+                  "description": "Surface de plancher de locaux non résidentiels (i.e. autres que d'habitation) démolie",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_LOC_TRANSFORMEE",
+                  "description": "Surface de plancher de locaux non résidentiels (i.e. autres que d'habitation) transformée",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "TYPE_SERVICE_PUBLIC",
+                  "description": "Type d'équipements d'intérêt collectif et services publics",
+                  "unit": "s/u",
+                  "type": "integer",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": [
+                    2,
+                    7,
+                    6,
+                    5,
+                    4,
+                    8,
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "name": "SURF_HEB_AVANT",
+                  "description": "Surface de plancher de la sous-destination 'Hôtels' existante avant travaux",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_HEB_CREEE",
+                  "description": "Surface de plancher de la sous-destination 'Hôtels' nouvelle construite",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_HEB_ISSUE_TRANSFO",
+                  "description": "Surface de plancher de la sous-destination 'Hôtels' issue d'une transformation",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_HEB_DEMOLIE",
+                  "description": "Surface de plancher de la sous-destination 'Hôtels' démolie",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_HEB_TRANSFORMEE",
+                  "description": "Surface de plancher de la sous-destination 'Hôtels' transformée",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_BUR_AVANT",
+                  "description": "Surface de plancher de la sous-destination 'Bureau' existante avant travaux",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_BUR_CREEE",
+                  "description": "Surface de plancher de la sous-destination 'Bureau' nouvelle construite",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_BUR_ISSUE_TRANSFO",
+                  "description": "Surface de plancher de la sous-destination 'Bureau' issue d'une transformation",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_BUR_DEMOLIE",
+                  "description": "Surface de plancher de la sous-destination 'Bureau' démolie",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_BUR_TRANSFORMEE",
+                  "description": "Surface de plancher de la sous-destination 'Bureau' transformée",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_IND_AVANT",
+                  "description": "Surface de plancher de la sous-destination 'Industrie' existante avant travaux",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_IND_CREEE",
+                  "description": "Surface de plancher de la sous-destination 'Industrie' nouvelle construite",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_IND_ISSUE_TRANSFO",
+                  "description": "Surface de plancher de la sous-destination 'Industrie' issue d'une transformation",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_IND_DEMOLIE",
+                  "description": "Surface de plancher de la sous-destination 'Industrie' démolie",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_IND_TRANSFORMEE",
+                  "description": "Surface de plancher de la sous-destination 'Industrie' transformée",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_ENT_AVANT",
+                  "description": "Surface de plancher de la sous-destination 'Entrepôt' existante avant travaux",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_ENT_CREEE",
+                  "description": "Surface de plancher de la sous-destination 'Entrepôt' nouvelle construite",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_ENT_ISSUE_TRANSFO",
+                  "description": "Surface de plancher de la sous-destination 'Entrepôt' issue d'une transformation",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_ENT_DEMOLIE",
+                  "description": "Surface de plancher de la sous-destination 'Entrepôt' démolie",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                },
+                {
+                  "name": "SURF_ENT_TRANSFORMEE",
+                  "description": "Surface de plancher de la sous-destination 'Entrepôt' transformée",
+                  "unit": "s/u",
+                  "type": "number",
+                  "precision": null,
+                  "filters": [
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "in",
+                    "nin"
+                  ],
+                  "availableValues": []
+                }
+              ]
+            },
+            "extendedFilters": {
+              "description": "Liste des filtres étendus du millésime",
+              "type": "array",
+              "items": {
+                "description": "Détail d'un filtre étendu du millésime",
+                "type": "object",
+                "required": [
+                  "name",
+                  "columns",
+                  "filters"
+                ],
+                "properties": {
+                  "name": {
+                    "description": "Nom du filtre étendu",
+                    "type": "string",
+                    "example": "LOCATION"
+                  },
+                  "columns": {
+                    "description": "La liste des colonnes sur lesquelles s'appliquent le filtre étendu",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": [
+                      "COMMUNE_LIBELLE",
+                      "COMMUNE_CODE"
+                    ]
+                  },
+                  "filters": {
+                    "description": "Liste des type de filtres disponibles pour ce filtre étendu.",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": [
+                      "withinCogZones",
+                      "withinGeometry"
+                    ]
+                  }
+                }
+              },
+              "example": [
+                {
+                  "name": "REG",
+                  "columns": [
+                    "REG_CODE",
+                    "REG_LIBELLE"
+                  ],
+                  "filters": [
+                    "withinCogZones",
+                    "withinGeometry"
+                  ]
+                },
+                {
+                  "name": "DEP",
+                  "columns": [
+                    "DEP_CODE",
+                    "DEP_LIBELLE"
+                  ],
+                  "filters": [
+                    "withinCogZones",
+                    "withinGeometry"
+                  ]
+                }
+              ]
+            },
+            "geoFields": {
+              "description": "Liste des champs disposant d'une géométrie dans le millésime",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "Un champ",
+                "example": "LOCATION"
+              },
+              "example": [
+                "REG",
+                "DEP"
+              ]
+            },
+            "refs": {
+              "description": "Liste des référentiels et nomenclatures utilisés par le millésime",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "description": "Un référentiel ou une nomenclature",
+                    "type": "string",
+                    "example": "referentiels/cog"
+                  },
+                  "filters": {
+                    "description": "Liste des filtres utilisés pour filtrer le réferentiel ou la nomenclature pour limiter aux seules enregistrements utiles",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "field",
+                        "filter",
+                        "value"
+                      ],
+                      "properties": {
+                        "field": {
+                          "description": "Le champ concerné par le filtre",
+                          "type": "string",
+                          "example": "LEVEL"
+                        },
+                        "filtre": {
+                          "description": "Le type de filtre utilisé",
+                          "type": "string",
+                          "example": "eq"
+                        },
+                        "value": {
+                          "description": "La valeur utilisée par le filtre",
+                          "type": "string",
+                          "example": "departement"
+                        }
+                      }
+                    }
+                  },
+                  "labelFilters": {
+                    "description": "Liste des textes correspondant aux filtres utilisés pour filtrer le référentiel",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": [
+                      "LEVEL=departement",
+                      "MILLESIME=2020"
+                    ]
+                  }
+                }
+              },
+              "example": [
+                {
+                  "name": "referentiels/cog",
+                  "filters": [
+                    {
+                      "field": "LEVEL",
+                      "filter": "eq",
+                      "value": "region"
+                    },
+                    {
+                      "field": "MILLESIME",
+                      "filter": "eq",
+                      "value": "2022"
+                    }
+                  ],
+                  "labelFilters": [
+                    "LEVEL=region",
+                    "MILLESIME=2022"
+                  ]
+                },
+                {
+                  "name": "referentiels/cog",
+                  "filters": [
+                    {
+                      "field": "LEVEL",
+                      "filter": "eq",
+                      "value": "departement"
+                    },
+                    {
+                      "field": "MILLESIME",
+                      "filter": "eq",
+                      "value": "2022"
+                    }
+                  ],
+                  "labelFilters": [
+                    "LEVEL=departement",
+                    "MILLESIME=2022"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "basePaginationObject": {
+      "title": "basePaginationObject",
+      "description": "Schéma de base pour une réponse JSON de type pagination",
+      "type": "object",
+      "required": [
+        "pageSize",
+        "total",
+        "page",
+        "firstPage",
+        "previousPage",
+        "nextPage",
+        "lastPage"
+      ],
+      "properties": {
+        "pageSize": {
+          "description": "le nombre de lignes dans la page",
+          "type": "string",
+          "example": "30"
+        },
+        "page": {
+          "description": "le numéro de la page actuelle",
+          "type": "integer",
+          "example": 6
+        },
+        "total": {
+          "description": "le nombre total de lignes",
+          "type": "integer",
+          "example": 199
+        },
+        "firstPage": {
+          "description": "le lien vers la première page",
+          "type": "string"
+        },
+        "previousPage": {
+          "description": "le lien vers la page précédente",
+          "type": "string"
+        },
+        "nextPage": {
+          "description": "le lien vers la page suivante",
+          "type": "string"
+        },
+        "lastPage": {
+          "description": "le lien vers la dernière page",
+          "type": "string"
+        }
+      }
+    },
+    "paginateList_row": {
+      "title": "paginateList_rows",
+      "description": "Une liste paginée de lignes des données d'un millésime de fichier de données au format json",
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/basePaginationObject"
+        },
+        {
+          "type": "object",
+          "required": [
+            "data"
+          ],
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/row"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "count_rows": {
+      "title": "count_rows",
+      "description": "le nombre de lignes des données d'un millésime de fichier de données au format json",
+      "type": "object",
+      "required": [
+        "total"
+      ],
+      "properties": {
+        "total": {
+          "description": "Le nombre de lignes correspondant aux critères",
+          "type": "integer"
+        }
+      }
+    },
+    "item_cog": {
+      "title": "item_cog",
+      "description": "Schéma Json d'un élément de \"referentiel - cog\"",
+      "properties": {
+        "ID": {
+          "description": "Identifiant de la zone",
+          "type": "string"
+        },
+        "MILLESIME": {
+          "description": "Millésime de la zone",
+          "type": "number"
+        },
+        "TYPE": {
+          "description": "Type de la zone",
+          "type": "string"
+        },
+        "LEVEL": {
+          "description": "Niveau géographique de la zone",
+          "type": "string"
+        },
+        "CODE_MILLESIME": {
+          "description": "Code de la zone dans le millésime",
+          "type": "string"
+        },
+        "CODE_CURRENT": {
+          "description": "Code actuel de la zone",
+          "type": "string"
+        },
+        "OFFICIAL_NAME": {
+          "description": "Nom officiel de la zone",
+          "type": "string"
+        },
+        "UPPER_NAME": {
+          "description": "Nom de la zone en majuscule",
+          "type": "string"
+        },
+        "LOWER_NAME": {
+          "description": "Nom la zone en miniscule",
+          "type": "string"
+        },
+        "LONGITUDE": {
+          "description": "Localisation de la zone - Longitude",
+          "type": "number"
+        },
+        "LATITUDE": {
+          "description": "Localisation de la zone - Latitude",
+          "type": "number"
+        }
+      }
+    },
+    "paginateList_cog": {
+      "title": "paginateList_cog",
+      "description": "Une liste d'éléments paginée au format json de \"referentiel - cog\"",
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/basePaginationObject"
+        },
+        {
+          "type": "object",
+          "required": [
+            "data"
+          ],
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/item_cog"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "validationError": {
+      "title": "validationError",
+      "description": "Le détail d'une erreur de validation au format json",
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "description": "le code HTTP de l'erreur",
+          "type": "integer",
+          "example": 400
+        },
+        "message": {
+          "description": "le message de l'erreur",
+          "type": "string",
+          "example": "Erreur de validation"
+        },
+        "errors": {
+          "description": "La liste des différentes erreurs",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Un message d'erreur",
+            "example": "Le champ \"rid\" est requis et doit être un entier strictement positif"
+          }
+        }
+      }
+    },
+    "notFoundError": {
+      "title": "notFoundError",
+      "description": "Le détail d'une erreur de type non trouvé au format json",
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "description": "le code HTTP de l'erreur",
+          "type": "integer",
+          "example": 404
+        },
+        "message": {
+          "description": "le message de l'erreur",
+          "type": "string",
+          "example": "Pas de jeu de données avec l'id 5c3c951785b914002287c7bd"
+        }
+      }
+    },
+    "serverError": {
+      "title": "serverError",
+      "description": "Le détail d'une erreur interne au serveur au format json",
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "description": "le code HTTP de l'erreur",
+          "type": "integer",
+          "example": 500
+        },
+        "message": {
+          "description": "le message de l'erreur",
+          "type": "string",
+          "example": "Erreur interne au serveur"
+        }
+      }
+    }
+  }
+}

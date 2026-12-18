@@ -1,0 +1,438 @@
+{
+  "logements": {
+    "filename": "dictionnaire-variables-logements-permis-construire-20261027-modification.xls",
+    "sheets": [
+      {
+        "sheet_name": "Variables_Logements",
+        "nrows": 141,
+        "ncols": 7,
+        "non_empty_rows": 141,
+        "preview_rows": [
+          {
+            "row": 1,
+            "values": [
+              "Nom de la variable",
+              "Description de la variable",
+              "Nouveau mai 2022?",
+              "Modalités",
+              "Format",
+              "Observations",
+              "Origine"
+            ]
+          },
+          {
+            "row": 2,
+            "values": [
+              "REG_CODE",
+              "Code de la région du lieu des travaux",
+              null,
+              "Nomenclature du Code Officiel Géographique (COG Insee)",
+              "Alphanumérique, 2 caractères",
+              null,
+              "Numéro d'enregistrement de la DAU"
+            ]
+          },
+          {
+            "row": 3,
+            "values": [
+              "DEP_CODE",
+              "Code du département du lieu des travaux",
+              null,
+              null,
+              "Alphanumérique, 2 caractères",
+              null,
+              "Numéro d'enregistrement de la DAU"
+            ]
+          },
+          {
+            "row": 4,
+            "values": [
+              "COMM",
+              "Code de la commune du lieu des travaux",
+              null,
+              "Nomenclature du Code Officiel Géographique (COG Insee)",
+              "Alphanumérique, 5 caractères",
+              "Le code vient directement du numéro d'enregistrement de la DAU, donc dépend du code de la commune au moment où la DAU a été déposée ; il n'est pas recodifié dans un millésime particulier du COG",
+              "Numéro d'enregistrement de la DAU"
+            ]
+          },
+          {
+            "row": 5,
+            "values": [
+              "TYPE_DAU",
+              "Type de DAU -- demande d'autorisation d'urbanisme (PC ou DP généralement, rarement PA)",
+              null,
+              "PC (Permis de construire)\nDP (Déclaration Préalable)",
+              "Alphanumérique, 2 caractères",
+              null,
+              "Numéro d'enregistrement de la DAU"
+            ]
+          },
+          {
+            "row": 6,
+            "values": [
+              "NUM_DAU",
+              "Numéro d'enregistrement de la DAU",
+              null,
+              null,
+              "Alphanumérique, 13 caractères",
+              "Numéro sur 13 caractères : les 6 premiers caractères correspondent au code commune, les 2 suivants à l'année de dépôt de la DAU, les 5 derniers à un numéro d'ordre",
+              "Numéro d'enregistrement de la DAU"
+            ]
+          },
+          {
+            "row": 7,
+            "values": [
+              "ETAT_DAU",
+              "Etat d'avancement du projet",
+              null,
+              "2 = Autorisé\n4 = Annulé\n5 = Commencé\n6 = Terminé",
+              "Numérique, 1 chiffre",
+              "Toutes les DAU du fichier ont été autorisées ; les modalités 4 à 6 concernent des DAU pour lesquelles est connu l'état postérieur d'avancement du projet .",
+              "Décision / suivi des travaux"
+            ]
+          },
+          {
+            "row": 8,
+            "values": [
+              "DATE_REELLE_AUTORISATION",
+              "Date réelle d'autorisation (PC) ou de non-opposition (DP) initiale",
+              null,
+              null,
+              "Date, format AAAA-MM-JJ",
+              "Date de décision relative à la demande initiale, sans prise en compte d'éventuels modificatifs.",
+              "Décision"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "locaux": {
+    "filename": "dictionnaire-variables-locaux-permis-construire-20261027-modification.xls",
+    "sheets": [
+      {
+        "sheet_name": "Variables_Locaux",
+        "nrows": 142,
+        "ncols": 7,
+        "non_empty_rows": 142,
+        "preview_rows": [
+          {
+            "row": 1,
+            "values": [
+              "Nom de la variable",
+              "Description de la variable",
+              "Nouveau mai 2022?",
+              "Modalités",
+              "Format",
+              "Observations",
+              "Origine"
+            ]
+          },
+          {
+            "row": 2,
+            "values": [
+              "REG_CODE",
+              "Code de la région du lieu des travaux",
+              null,
+              "Nomenclature du Code Officiel Géographique (COG Insee)",
+              "Alphanumérique, 2 caractères",
+              null,
+              "Numéro d'enregistrement de la DAU"
+            ]
+          },
+          {
+            "row": 3,
+            "values": [
+              "DEP_CODE",
+              "Code du département du lieu des travaux",
+              null,
+              null,
+              "Alphanumérique, 2 caractères",
+              null,
+              "Numéro d'enregistrement de la DAU"
+            ]
+          },
+          {
+            "row": 4,
+            "values": [
+              "COMM",
+              "Code de la commune du lieu des travaux",
+              null,
+              "Nomenclature du Code Officiel Géographique (COG Insee)",
+              "Alphanumérique, 5 caractères",
+              "Le code vient directement du numéro d'enregistrement de la DAU, donc dépend du code de la commune au moment où la DAU a été déposée ; il n'est pas recodifié dans un millésime particulier du COG",
+              "Numéro d'enregistrement de la DAU"
+            ]
+          },
+          {
+            "row": 5,
+            "values": [
+              "TYPE_DAU",
+              "Type de DAU -- demande d'autorisation d'urbanisme (PC ou DP généralement, rarement PA)",
+              null,
+              "PC (Permis de construire)\nDP (Déclaration Préalable)",
+              "Alphanumérique, 2 caractères",
+              null,
+              "Numéro d'enregistrement de la DAU"
+            ]
+          },
+          {
+            "row": 6,
+            "values": [
+              "NUM_DAU",
+              "Numéro d'enregistrement de la DAU",
+              null,
+              null,
+              "Alphanumérique, 13 caractères",
+              "Numéro sur 13 caractères : les 6 premiers caractères correspondent au code commune, les 2 suivants à l'année de dépôt de la DAU, les 5 derniers à un numéro d'ordre",
+              "Numéro d'enregistrement de la DAU"
+            ]
+          },
+          {
+            "row": 7,
+            "values": [
+              "ETAT_DAU",
+              "Etat d'avancement du projet",
+              null,
+              "2 = Autorisé\n4 = annulé\n5 = Commencé\n6 = terminé",
+              "numérique, 1 chiffre",
+              "Toutes les DAU du fichier ont été autorisées ; les modalités 4 à 6 concernent des DAU pour lesquelles est connu l'état postérieur d'avancement du projet .",
+              "Décision / suivi des travaux"
+            ]
+          },
+          {
+            "row": 8,
+            "values": [
+              "DATE_REELLE_AUTORISATION",
+              "Date réelle d'autorisation (PC) ou de non-opposition (DP) initiale",
+              null,
+              null,
+              "Date, format AAAA-MM-JJ",
+              "Date de décision relative à la demande initiale, sans prise en compte d'éventuels modificatifs.",
+              "Décision"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "amenager": {
+    "filename": "dictionnaire-variables-permis-amenager-20261027-modification.xls",
+    "sheets": [
+      {
+        "sheet_name": "Variables_Permis_Aménager",
+        "nrows": 83,
+        "ncols": 7,
+        "non_empty_rows": 83,
+        "preview_rows": [
+          {
+            "row": 1,
+            "values": [
+              "Nom de la variable",
+              "Description de la variable",
+              "Nouveau mai 2022?",
+              "Modalités",
+              "Format",
+              "Observations",
+              "Origine"
+            ]
+          },
+          {
+            "row": 2,
+            "values": [
+              "REG_CODE",
+              "Code de la région du lieu des travaux",
+              null,
+              "Nomenclature du Code Officiel Géographique (COG Insee)",
+              "Alphanumérique, 2 caractères",
+              null,
+              "Numéro d'enregistrement du PA"
+            ]
+          },
+          {
+            "row": 3,
+            "values": [
+              "DEP_CODE",
+              "Code du département du lieu des travaux",
+              null,
+              null,
+              "Alphanumérique, 2 caractères",
+              null,
+              "Numéro d'enregistrement du PA"
+            ]
+          },
+          {
+            "row": 4,
+            "values": [
+              "COMM",
+              "Code de la commune du lieu des travaux",
+              null,
+              "Nomenclature du Code Officiel Géographique (COG Insee)",
+              "Alphanumérique, 5 caractères",
+              "Le code vient directement du numéro d'enregistrement de la DAU, donc dépend du code de la commune au moment où la DAU a été déposée ; il n'est pas recodifié dans un millésime particulier du COG",
+              "Numéro d'enregistrement du PA"
+            ]
+          },
+          {
+            "row": 5,
+            "values": [
+              "NUM_PA",
+              "Numéro d'enregistrement du permis d'aménager (PA)",
+              null,
+              null,
+              "Alphanumérique, 13 caractères",
+              "Numéro sur 13 caractères : les 6 premiers caractères correspondent au code commune, les 2 suivants à l'année de dépôt de la DAU, les 5 derniers à un numéro d'ordre",
+              "Numéro d'enregistrement du PA"
+            ]
+          },
+          {
+            "row": 6,
+            "values": [
+              "ETAT_PA",
+              "Etat d'avancement du projet",
+              null,
+              "2 = Autorisé\n4 = annulé\n5 = Commencé\n6 = terminé",
+              "Numérique, 1 chiffre",
+              "Toutes les DAU du fichier ont été autorisées ; les modalités 4 à 6 concernent des DAU pour lesquelles est connu l'état postérieur d'avancement du projet .",
+              "Décision / suivi des travaux"
+            ]
+          },
+          {
+            "row": 7,
+            "values": [
+              "DATE_REELLE_AUTORISATION",
+              "Date réelle d'autorisation initiale",
+              null,
+              null,
+              "Date, format AAAA-MM-JJ",
+              "Date de décision relative à la demande initiale, sans prise en compte d'éventuels modificatifs.",
+              "Décision"
+            ]
+          },
+          {
+            "row": 8,
+            "values": [
+              "DATE_REELLE_DOC",
+              "Date réelle d'ouverture de chantier",
+              null,
+              null,
+              "Date, format AAAA-MM-JJ",
+              null,
+              "Déclaration officielle (DOC)"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "demolir": {
+    "filename": "dictionnaire-variables-permis-demolir-20261027-modification.xls",
+    "sheets": [
+      {
+        "sheet_name": "Variables_Permis_Démolir",
+        "nrows": 80,
+        "ncols": 7,
+        "non_empty_rows": 80,
+        "preview_rows": [
+          {
+            "row": 1,
+            "values": [
+              "Nom de la variable",
+              "Description de la variable",
+              "Nouveau mai 2022?",
+              "Modalités",
+              "Format",
+              "Observations",
+              "Origine"
+            ]
+          },
+          {
+            "row": 2,
+            "values": [
+              "REG_CODE",
+              "Code de la région du lieu des travaux",
+              null,
+              "Nomenclature du Code Officiel Géographique (COG Insee)",
+              "Alphanumérique, 2 caractères",
+              null,
+              "Numéro d'enregistrement du PD"
+            ]
+          },
+          {
+            "row": 3,
+            "values": [
+              "DEP_CODE",
+              "Code du département du lieu des travaux",
+              null,
+              null,
+              "Alphanumérique, 2 caractères",
+              null,
+              "Numéro d'enregistrement du PD"
+            ]
+          },
+          {
+            "row": 4,
+            "values": [
+              "COMM",
+              "Code de la commune du lieu des travaux",
+              null,
+              "Nomenclature du Code Officiel Géographique (COG Insee)",
+              "Alphanumérique, 5 caractères",
+              "Le code vient directement du numéro d'enregistrement de la DAU, donc dépend du code de la commune au moment où la DAU a été déposée ; il n'est PDs recodifié dans un millésime PDrticulier du COG",
+              "Numéro d'enregistrement du PD"
+            ]
+          },
+          {
+            "row": 5,
+            "values": [
+              "NUM_PD",
+              "Numéro d'enregistrement du permis de démolir (PD)",
+              null,
+              null,
+              "Alphanumérique, 13 caractères",
+              "Numéro sur 13 caractères : les 6 premiers caractères correspondent au code commune, les 2 suivants à l'année de dépôt de la DAU, les 5 derniers à un numéro d'ordre",
+              "Numéro d'enregistrement du PD"
+            ]
+          },
+          {
+            "row": 6,
+            "values": [
+              "ETAT_PD",
+              "Etat d'avancement du projet",
+              null,
+              "2 = Autorisé\n4 = annulé\n5 = Commencé\n6 = terminé",
+              "Numérique, 1 chiffre",
+              "Toutes les DAU du fichier ont été autorisées ; les modalités 4 à 6 concernent des DAU pour lesquelles est connu l'état postérieur d'avancement du projet .",
+              "Décision / suivi des travaux"
+            ]
+          },
+          {
+            "row": 7,
+            "values": [
+              "DATE_REELLE_AUTORISATION",
+              "Date réelle d'autorisation initiale",
+              null,
+              null,
+              "Date, format AAAA-MM-JJ",
+              "Date de décision relative à la demande initiale, sans prise en compte d'éventuels modificatifs.",
+              "Décision"
+            ]
+          },
+          {
+            "row": 8,
+            "values": [
+              "AN_DEPOT",
+              "Année de dépôt de la DAU",
+              "Introduit en mai 2022",
+              null,
+              "Alphanumérique, 2 caractères",
+              "2 caractères issus du numéro d'enregistrement de la DAU",
+              "Numéro d'enregistrement de la DAU"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
