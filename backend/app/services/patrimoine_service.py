@@ -23,6 +23,7 @@ from app.clients.inpi_parser import build_company_links, build_person_links, par
 from app.clients.parcel_owners_client import (
     ParcelOwnersClient,
     _PLM_EXPANSION,
+    classify_droit_group,
     classify_owner_category,
     parse_parcel_ref,
 )
@@ -36,6 +37,7 @@ logger = logging.getLogger(__name__)
 
 _COMM_RE = re.compile(r"^\d[\dAB]\d{3}$")
 _VALID_OWNER_TYPES = ("sci", "sccv", "societe", "public", "ei")
+_VALID_DROIT_GROUPS = ("pleine_propriete", "demembrement", "gestionnaire", "bail_special")
 
 _CATEGORY_TO_NJ: dict[str, tuple[str, ...]] = {
     "sci": ("6540",),
@@ -46,12 +48,45 @@ _CATEGORY_TO_NJ: dict[str, tuple[str, ...]] = {
 }
 
 _CATEGORY_PRIORITY: dict[str, int] = {
-    "sci_old": 0,
-    "sci": 1,
-    "sccv": 2,
-    "societe": 3,
-    "public": 4,
+    "demembrement": 0,
+    "sci_old": 1,
+    "sci": 2,
+    "sccv": 3,
+    "societe": 4,
+    "public": 5,
+    "gestionnaire": 6,
 }
+
+_DRAWER_DROIT_ORDER: dict[str, int] = {
+    "demembrement": 0,
+    "pleine_propriete": 1,
+    "bail_special": 2,
+    "gestionnaire": 3,
+}
+
+
+def _parse_droit_groups(raw: list[str] | str | None) -> set[str]:
+    allowed = set(_VALID_DROIT_GROUPS)
+    if raw is None:
+        return set(allowed)
+    if isinstance(raw, str):
+        tokens = [t.strip().lower() for t in raw.split(",") if t.strip()]
+    else:
+        tokens = [str(t).strip().lower() for t in raw if str(t).strip()]
+    selected = {t for t in tokens if t in allowed}
+    return selected if selected else set(allowed)
+
+
+def _compute_person_age(annee_de_naissance: Any, *, today: date | None = None) -> int | None:
+    if annee_de_naissance is None:
+        return None
+    raw = str(annee_de_naissance).strip()
+    if len(raw) >= 4 and raw[:4].isdigit():
+        yr = int(raw[:4])
+        ref_yr = (today or date.today()).year
+        if 1900 <= yr <= ref_yr:
+            return ref_yr - yr
+    return None
 
 
 def compute_age_years(date_creation: str | None, *, today: date | None = None) -> float | None:
@@ -280,6 +315,7 @@ class PatrimoineService:
         comm_code: str,
         *,
         owner_types: list[str] | str | None = None,
+        droit_groups: list[str] | str | None = None,
         include_parcelles: bool = True,
         include_locaux: bool = True,
         held_since_2019: bool = False,
@@ -295,6 +331,7 @@ class PatrimoineService:
             raise ValueError(f"Code commune invalide : {comm_code}")
 
         selected_types = _parse_owner_types(owner_types, include_ei=False)
+        selected_droits = _parse_droit_groups(droit_groups)
         q_norm = strip_accents_lower(owner_query or "")
 
         summary = await self.parcel_owners_client.fetch_commune_majic_summary(
@@ -310,13 +347,17 @@ class PatrimoineService:
             else set()
         )
 
-        # Premier filtrage purement Majic / surface / texte / permis
+        # Premier filtrage purement Majic / droit / surface / texte / permis
         stage1: list[tuple[dict[str, Any], list[dict[str, Any]]]] = []
         stats_sci = 0
         stats_sccv = 0
         stats_soc = 0
         stats_pub = 0
         stats_held_2019 = 0
+        stats_demembrement = 0
+        stats_gestionnaire = 0
+        stats_pleine_prop = 0
+        stats_indivision = 0
 
         for p in raw_parcels:
             if held_since_2019 and not p.get("held_since_2019"):
@@ -336,11 +377,18 @@ class PatrimoineService:
                     continue
                 if o.get("category") not in selected_types:
                     continue
+                d_group = o.get("droit_group") or classify_droit_group(
+                    o.get("code_droit"),
+                    o.get("forme_juridique"),
+                    o.get("forme_juridique_abregee"),
+                )
+                if d_group not in selected_droits:
+                    continue
                 if q_norm:
                     hay = strip_accents_lower(f"{o.get('denomination') or ''} {o.get('raw_siren') or ''}")
                     if q_norm not in hay:
                         continue
-                matching_owners.append(o)
+                matching_owners.append({**o, "droit_group": d_group})
 
             if not matching_owners:
                 continue
@@ -380,7 +428,7 @@ class PatrimoineService:
         final_parcels: list[dict[str, Any]] = []
         today = date.today()
         for p, owners in stage1:
-            enriched_owners: list[tuple[dict[str, Any], float | None, str | None]] = []
+            enriched_owners: list[tuple[dict[str, Any], float | None, str | None, str]] = []
             for o in owners:
                 s = o.get("siren")
                 meta = self._rne_meta_cache.get(s) if s else None
@@ -389,35 +437,56 @@ class PatrimoineService:
                 if min_age_years is not None and min_age_years > 0:
                     if age is None or age < min_age_years:
                         continue
-                enriched_owners.append((o, age, dc))
+                d_group = o.get("droit_group") or "pleine_propriete"
+                base_cat = o["category"]
+                if d_group == "gestionnaire":
+                    owner_disp_cat = "gestionnaire"
+                elif d_group == "demembrement":
+                    owner_disp_cat = "demembrement"
+                elif base_cat == "sci" and ((age is not None and age >= 10.0) or o.get("held_since_2019")):
+                    owner_disp_cat = "sci_old"
+                else:
+                    owner_disp_cat = base_cat
+                enriched_owners.append((o, age, dc, owner_disp_cat))
 
             if not enriched_owners:
                 continue
 
-            # Choix de la catégorie dominante (met en avant SCI ≥ 10 ans en ambre)
+            # Choix de la catégorie dominante : Démembrement > SCI ≥10 ans > SCI > SCCV > Société > Public > Syndic/Gestionnaire
             enriched_owners.sort(
                 key=lambda tup: (
-                    _CATEGORY_PRIORITY.get(tup[0]["category"], 9),
+                    _CATEGORY_PRIORITY.get(tup[3], 9),
                     -(tup[1] or 0.0),
                 )
             )
-            primary_o, primary_age, primary_dc = enriched_owners[0]
+            primary_o, primary_age, primary_dc, display_cat = enriched_owners[0]
             cat = primary_o["category"]
-            if cat == "sci" and primary_age is not None and primary_age >= 10.0:
-                display_cat = "sci_old"
-            elif cat == "sci" and primary_o.get("held_since_2019"):
-                display_cat = "sci_old"
-            else:
-                display_cat = cat
+            primary_droit_group = primary_o.get("droit_group") or "pleine_propriete"
 
-            if cat == "sci":
-                stats_sci += 1
-            elif cat == "sccv":
-                stats_sccv += 1
-            elif cat == "societe":
-                stats_soc += 1
+            direct_owner_keys = {
+                f"{(t[0].get('raw_siren') or '')}|{t[0]['denomination'].upper()}"
+                for t in enriched_owners
+                if t[0].get("droit_group") in ("pleine_propriete", "demembrement")
+            }
+            direct_owners_count = len(direct_owner_keys)
+            is_indivision = direct_owners_count >= 2
+
+            if display_cat == "gestionnaire":
+                stats_gestionnaire += 1
+            elif display_cat == "demembrement":
+                stats_demembrement += 1
             else:
-                stats_pub += 1
+                stats_pleine_prop += 1
+                if cat == "sci":
+                    stats_sci += 1
+                elif cat == "sccv":
+                    stats_sccv += 1
+                elif cat == "societe":
+                    stats_soc += 1
+                else:
+                    stats_pub += 1
+            if is_indivision:
+                stats_indivision += 1
             if p.get("held_since_2019"):
                 stats_held_2019 += 1
 
@@ -427,7 +496,12 @@ class PatrimoineService:
                     "alt_parcel_id": p.get("alt_parcel_id"),
                     "category": display_cat,
                     "base_category": cat,
+                    "primary_droit": primary_o.get("code_droit_libelle") or primary_o.get("code_droit"),
+                    "primary_droit_code": primary_o.get("code_droit"),
+                    "primary_droit_group": primary_droit_group,
                     "owners_count": len(enriched_owners),
+                    "direct_owners_count": direct_owners_count,
+                    "is_indivision": is_indivision,
                     "primary_owner": primary_o["denomination"],
                     "primary_siren": primary_o.get("siren"),
                     "primary_forme": primary_o.get("forme_juridique_abregee") or primary_o.get("forme_juridique"),
@@ -450,6 +524,10 @@ class PatrimoineService:
                 "sccv_count": stats_sccv,
                 "societe_count": stats_soc,
                 "public_count": stats_pub,
+                "pleine_propriete_count": stats_pleine_prop,
+                "demembrement_count": stats_demembrement,
+                "gestionnaire_count": stats_gestionnaire,
+                "indivision_count": stats_indivision,
                 "held_2019_count": stats_held_2019,
                 "rne_checked_sirens": rne_checked,
                 "rne_total_sirens": rne_total,
@@ -648,11 +726,14 @@ class PatrimoineService:
             if key in seen_people:
                 return
             seen_people.add(key)
+            birth_year = p.get("annee_de_naissance")
+            person_age = _compute_person_age(birth_year, today=today)
             linked_people.append(
                 {
                     "nom_complet": nom,
                     "qualite": p.get("qualite"),
-                    "annee_de_naissance": p.get("annee_de_naissance"),
+                    "annee_de_naissance": birth_year,
+                    "age_ans": person_age,
                     "type": "morale" if p.get("denomination") else "physique",
                     "company_name": company_name,
                     "company_siren": company_siren,
@@ -669,30 +750,65 @@ class PatrimoineService:
             gov = gov_by_siren.get(s) if s else None
             dc = gov.get("date_creation") if gov else None
             age = compute_age_years(dc, today=today)
+            nj = gov.get("nature_juridique") if gov else None
             cat = classify_owner_category(
-                gov.get("nature_juridique") if gov else None,
+                nj,
                 o.get("forme_juridique_abregee"),
                 None,
             )
+            d_group = classify_droit_group(
+                o.get("code_droit"),
+                nj,
+                o.get("forme_juridique_abregee"),
+            )
             held_2019 = bool(raw_s and raw_s in held_2019_sirens)
-            dir_phys = (gov.get("dirigeants_physiques") or []) if gov else []
+            raw_dir_phys = (gov.get("dirigeants_physiques") or []) if gov else []
+            dir_phys = [
+                {**dp, "age_ans": _compute_person_age(dp.get("annee_de_naissance"), today=today)}
+                for dp in raw_dir_phys
+            ]
+            dir_ages = [dp["age_ans"] for dp in dir_phys if dp.get("age_ans") is not None]
+            max_dir_age = max(dir_ages) if dir_ages else None
             dir_moraux = (gov.get("dirigeants_moraux") or []) if gov else []
             enriched_owners.append(
                 {
                     **o,
                     "category": cat,
+                    "droit_group": d_group,
                     "date_creation": dc,
                     "age_years": age,
                     "etat_administratif": gov.get("etat_administratif") if gov else None,
                     "held_since_2019": held_2019,
                     "dirigeants_physiques": dir_phys,
                     "dirigeants_moraux": dir_moraux,
+                    "max_dirigeant_age": max_dir_age,
+                    "has_senior_dirigeant": bool(max_dir_age is not None and max_dir_age >= 70),
                 }
             )
+            rel_label = (
+                "Syndic / Gestionnaire (Majic)"
+                if d_group == "gestionnaire"
+                else ("Démembrement (Majic)" if d_group == "demembrement" else "Propriétaire Majic")
+            )
             for dp in dir_phys:
-                _add_person(dp, o["denomination"], s, "Propriétaire Majic")
+                _add_person(dp, o["denomination"], s, rel_label)
             for dm in dir_moraux:
                 _add_person(dm, o["denomination"], s, "Dirigeant moral (Majic)")
+
+        # Trier les propriétaires : Démembrement & Pleine propriété d'abord, Syndics/Gestionnaires en bas
+        enriched_owners.sort(
+            key=lambda item: (
+                _DRAWER_DROIT_ORDER.get(item.get("droit_group") or "pleine_propriete", 9),
+                _CATEGORY_PRIORITY.get(item.get("category") or "societe", 9),
+                -(item.get("age_years") or 0.0),
+            )
+        )
+        direct_owner_keys = {
+            f"{(o.get('raw_siren') or '')}|{o['denomination'].upper()}"
+            for o in enriched_owners
+            if o.get("droit_group") in ("pleine_propriete", "demembrement")
+        }
+        direct_owners_count = len(direct_owner_keys)
 
         # Croisement : marquer les sociétés domiciliées qui sont AUSSI propriétaires Majic
         for comp in companies_at_address:
@@ -712,6 +828,8 @@ class PatrimoineService:
             "source_url": FPMU_DATASET_URL,
             "found_majic": bool(parcel_majic.get("found")),
             "held_since_2019": bool(held_2019_sirens),
+            "direct_owners_count": direct_owners_count,
+            "is_indivision": direct_owners_count >= 2,
             "owners": enriched_owners,
             "companies_at_address": companies_at_address,
             "linked_people": linked_people,

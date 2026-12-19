@@ -57,6 +57,8 @@ body.pat-page {
   flex-shrink: 0;
 }
 
+.pat-dot--demembrement { background: #db2777; }
+.pat-dot--gestionnaire { background: #a855f7; }
 .pat-dot--sci-old { background: #d97706; }
 .pat-dot--sci { background: #10b981; }
 .pat-dot--sccv { background: #0d9488; }
@@ -240,6 +242,22 @@ body.pat-page {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 5px 8px;
+}
+
+.pat-droit-block {
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pat-droit-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
 }
 
 .pat-sub-row {
@@ -682,9 +700,22 @@ body.pat-page {
 }
 
 .pat-card--majic { border-left: 3px solid #10b981; }
-.pat-card--sci-old { border-left: 3px solid #d97706; }
+.pat-card--societe { border-left: 3px solid #2563eb; }
+.pat-card--sci-old { border-left: 4px solid #d97706; background: #fffbeb; }
+.pat-card--demembrement { border-left: 4px solid #db2777; background: #fdf2f8; }
+.pat-card--gestionnaire { border-left: 4px solid #a855f7; background: #faf5ff; opacity: 0.92; }
 .pat-card--inpi { border-left: 3px solid #7c3aed; }
 .pat-card--permit { border-left: 3px solid #2563eb; }
+
+.pat-indivision-banner {
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  color: #3730a3;
+  font-size: 11.5px;
+  font-weight: 700;
+}
 
 .pat-card-top {
   display: flex;
@@ -716,6 +747,10 @@ body.pat-page {
 
 .pat-badge--sci { background: #dcfce7; color: #166534; }
 .pat-badge--old { background: #fef3c7; color: #92400e; }
+.pat-badge--demembrement { background: #fce7f3; color: #9d174d; }
+.pat-badge--gestionnaire { background: #f3e8ff; color: #6b21a8; }
+.pat-badge--senior { background: #fee2e2; color: #991b1b; }
+.pat-badge--indivision { background: #e0e7ff; color: #3730a3; }
 .pat-badge--inpi { background: #ede9fe; color: #6d28d9; }
 .pat-badge--blue { background: #dbeafe; color: #1e40af; }
 .pat-badge--slate { background: #f1f5f9; color: #475569; }

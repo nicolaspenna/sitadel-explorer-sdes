@@ -14,6 +14,7 @@ async def get_patrimoine_commune(
     request: Request,
     comm_code: str = ApiPath(..., min_length=5, max_length=6),
     owner_types: str | None = Query(default=None),
+    droit_groups: str | None = Query(default=None),
     include_parcelles: bool = Query(default=True),
     include_locaux: bool = Query(default=True),
     held_since_2019: bool = Query(default=False),
@@ -28,6 +29,7 @@ async def get_patrimoine_commune(
         return await svc.get_commune_parcels(
             comm_code,
             owner_types=owner_types,
+            droit_groups=droit_groups,
             include_parcelles=include_parcelles,
             include_locaux=include_locaux,
             held_since_2019=held_since_2019,

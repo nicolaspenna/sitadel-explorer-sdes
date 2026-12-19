@@ -8,11 +8,13 @@ const COMM_CODE_RE = /^\d[\dAB]\d{3}$/;
 const PARCEL_ID_RE = /^\d[\dAB]\d{3}[A-Z0-9]{5}\d{4}$/;
 
 const PAT_COLORS = {
+  demembrement: "#db2777",
   sci_old: "#d97706",
   sci: "#10b981",
   sccv: "#0d9488",
   societe: "#2563eb",
   public: "#64748b",
+  gestionnaire: "#a855f7",
 };
 
 function buildPatrimoineStyle() {
@@ -143,6 +145,8 @@ function buildPatrimoineStyle() {
           "fill-color": [
             "match",
             ["feature-state", "patCat"],
+            "demembrement",
+            PAT_COLORS.demembrement,
             "sci_old",
             PAT_COLORS.sci_old,
             "sci",
@@ -153,12 +157,22 @@ function buildPatrimoineStyle() {
             PAT_COLORS.societe,
             "public",
             PAT_COLORS.public,
+            "gestionnaire",
+            PAT_COLORS.gestionnaire,
             "#cbd5e1",
           ],
           "fill-opacity": [
             "case",
             ["boolean", ["feature-state", "patMatched"], false],
-            0.46,
+            [
+              "match",
+              ["feature-state", "patCat"],
+              "gestionnaire",
+              0.2,
+              "demembrement",
+              0.56,
+              0.46,
+            ],
             ["boolean", ["feature-state", "patSelected"], false],
             0.35,
             0.05,
@@ -191,6 +205,8 @@ function buildPatrimoineStyle() {
             [
               "match",
               ["feature-state", "patCat"],
+              "demembrement",
+              "#9d174d",
               "sci_old",
               "#92400e",
               "sci",
@@ -201,6 +217,8 @@ function buildPatrimoineStyle() {
               "#1d4ed8",
               "public",
               "#334155",
+              "gestionnaire",
+              "#9333ea",
               "#64748b",
             ],
             "#94a3b8",
@@ -210,7 +228,15 @@ function buildPatrimoineStyle() {
             ["boolean", ["feature-state", "patSelected"], false],
             2.8,
             ["boolean", ["feature-state", "patMatched"], false],
-            1.4,
+            [
+              "match",
+              ["feature-state", "patCat"],
+              "gestionnaire",
+              0.9,
+              "demembrement",
+              1.8,
+              1.4,
+            ],
             0.55,
           ],
         },
@@ -597,10 +623,18 @@ export function createPatrimoineMap({
         if (meta) {
           const ageStr = meta.primary_age_years != null ? ` · ${meta.primary_age_years} ans` : "";
           const h19 = meta.held_since_2019 ? " · détenue ≤ 2019" : "";
+          const droitStr = meta.primary_droit ? `${meta.primary_droit} · ` : "";
+          const indivStr = meta.is_indivision ? ` · Indivision / ${meta.direct_owners_count} PM` : "";
+          const droitColor =
+            meta.primary_droit_group === "demembrement"
+              ? "#f472b6"
+              : meta.primary_droit_group === "gestionnaire"
+              ? "#d8b4fe"
+              : "#86efac";
           showTooltip(
             e.point,
             `<div><strong>${escapeHtml(meta.primary_owner)}</strong></div>
-             <div>${escapeHtml(meta.primary_forme || meta.base_category)}${escapeHtml(ageStr)}${escapeHtml(h19)}</div>
+             <div style="color:${droitColor};font-weight:600;">${escapeHtml(droitStr)}${escapeHtml(meta.primary_forme || meta.base_category)}${escapeHtml(ageStr)}${escapeHtml(h19)}${escapeHtml(indivStr)}</div>
              <div style="color:#93c5fd;font-size:10.5px;">${escapeHtml(pid)}${meta.surface_m2 ? ` · ${formatIntFr(meta.surface_m2)} m²` : ""}</div>`
           );
           return;

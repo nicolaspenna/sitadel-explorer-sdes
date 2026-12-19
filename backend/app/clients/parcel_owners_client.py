@@ -52,12 +52,49 @@ _PLM_ARR_TO_PARENT: dict[str, str] = {
 }
 
 
+_DROIT_GESTIONNAIRE = frozenset({"S", "G", "Z"})
+_DROIT_DEMEMBREMENT = frozenset({"U", "N"})
+_DROIT_BAIL_SPECIAL = frozenset({"E", "B", "R", "V", "W", "A", "O"})
+
+
+def classify_droit_group(
+    code_droit: str | None,
+    forme_juridique: str | None = None,
+    forme_juridique_abregee: str | None = None,
+    groupe_personne_code: str | None = None,
+) -> str:
+    """Classe un droit Majic officiel en `pleine_propriete`, `demembrement`, `gestionnaire` ou `bail_special`.
+
+    - `gestionnaire` : codes DGFiP S (Syndic), G (Gérant/mandataire/gestionnaire), Z (Gestion État),
+      syndicat de copropriété (FJ 9110 / SYCO), ou groupe_personne_code '7' (copropriétaires).
+    - `demembrement` : codes DGFiP U (Usufruitier), N (Nu-propriétaire).
+    - `bail_special` : E (Emphytéote), B/R (Bail à construction), V/W (Bail à réhabilitation), A, O.
+    - `pleine_propriete` : P (Propriétaire), H (Transparence fiscale), C (Fiduciaire).
+    """
+    cd = (str(code_droit).strip().upper() if code_droit is not None else "")
+    fj = (str(forme_juridique).strip() if forme_juridique is not None else "")
+    abr = (str(forme_juridique_abregee).strip().upper() if forme_juridique_abregee is not None else "")
+    grp = (str(groupe_personne_code).strip() if groupe_personne_code is not None else "")
+
+    if cd in _DROIT_GESTIONNAIRE or fj == "9110" or abr == "SYCO" or grp == "7":
+        return "gestionnaire"
+    if cd in _DROIT_DEMEMBREMENT:
+        return "demembrement"
+    if cd in _DROIT_BAIL_SPECIAL:
+        return "bail_special"
+    return "pleine_propriete"
+
+
 def classify_owner_category(
     forme_juridique: str | None,
     forme_juridique_abregee: str | None = None,
     groupe_personne_code: str | None = None,
 ) -> str:
-    """Classe une personne morale Majic en `sci`, `sccv`, `societe` ou `public`."""
+    """Classe une personne morale Majic en `sci`, `sccv`, `societe` ou `public`.
+
+    NB : dans la nomenclature DGFiP Majic, `groupe_personne_code = '0'` signifie
+    'personnes morales non remarquables' (sociétés privées SAS/SARL/SA) et NON public.
+    """
     fj = (str(forme_juridique).strip() if forme_juridique is not None else "")
     abr = (str(forme_juridique_abregee).strip().upper() if forme_juridique_abregee is not None else "")
     grp = (str(groupe_personne_code).strip() if groupe_personne_code is not None else "")
@@ -66,7 +103,7 @@ def classify_owner_category(
         return "sccv"
     if fj == "6540" or abr == "SCI":
         return "sci"
-    if grp in ("0", "1", "2", "3", "4", "5", "9") or fj.startswith(("4", "7", "9")):
+    if grp in ("1", "2", "3", "4", "5", "9") or fj.startswith(("4", "7", "9")):
         return "public"
     if fj.startswith(("5", "6")):
         return "societe"
@@ -248,13 +285,21 @@ def _normalize_owner_entry(
         city=_clean_text(city),
     )
 
+    droit_code = _clean_text(code_droit)
+    droit_group = classify_droit_group(
+        droit_code,
+        None,
+        forme_juridique_abregee,
+    )
+
     out: dict[str, Any] = {
         "siren": siren_upper if is_real_siren else None,
         "raw_siren": siren_upper,
         "is_fictional_siren": is_fictional,
         "denomination": denom,
-        "code_droit": _clean_text(code_droit),
-        "code_droit_libelle": _clean_text(code_droit_libelle) or _clean_text(code_droit),
+        "code_droit": droit_code,
+        "code_droit_libelle": _clean_text(code_droit_libelle) or droit_code,
+        "droit_group": droit_group,
         "groupe_personne_libelle": _clean_text(groupe_libelle),
         "forme_juridique_libelle": _clean_text(forme_juridique_libelle),
         "forme_juridique_abregee": _clean_text(forme_juridique_abregee),
@@ -718,6 +763,7 @@ class ParcelOwnersClient:
             fj: Any,
             fj_abr: Any,
             grp_code: Any,
+            code_droit: Any,
             code_droit_lib: Any,
             surface_ca: Any,
             mil: Any,
@@ -735,6 +781,8 @@ class ParcelOwnersClient:
             is_real = bool(siren_raw and _NUMERIC_SIREN_RE.match(siren_raw))
             denom_clean = _clean_text(denom) or (siren_raw or "Personne morale")
             cat = classify_owner_category(fj, fj_abr, grp_code)
+            cd_clean = (_clean_text(code_droit) or "").upper() or None
+            d_group = classify_droit_group(cd_clean, fj, fj_abr, grp_code)
             held = bool(siren_raw and (exact_id, siren_raw) in held_2019_pairs)
             surf = int(surface_ca) if surface_ca is not None else None
 
@@ -755,7 +803,7 @@ class ParcelOwnersClient:
                 if held:
                     entry["held_since_2019"] = True
 
-            okey = f"{siren_raw}|{denom_clean.upper()}"
+            okey = f"{siren_raw}|{denom_clean.upper()}|{d_group}"
             existing = entry["owners"].get(okey)
             if existing is None:
                 entry["owners"][okey] = {
@@ -765,7 +813,9 @@ class ParcelOwnersClient:
                     "category": cat,
                     "forme_juridique": _clean_text(fj),
                     "forme_juridique_abregee": _clean_text(fj_abr),
+                    "code_droit": cd_clean,
                     "code_droit_libelle": _clean_text(code_droit_lib),
+                    "droit_group": d_group,
                     "source": source,
                     "held_since_2019": held,
                 }
@@ -778,7 +828,7 @@ class ParcelOwnersClient:
         if include_parcelles:
             sql_p = (
                 "SELECT code_insee, prefixe, section, numero_parcelle, numero_siren, denomination, "
-                "forme_juridique, forme_juridique_abregee, groupe_personne_code, code_droit_libelle, "
+                "forme_juridique, forme_juridique_abregee, groupe_personne_code, code_droit, code_droit_libelle, "
                 "contenance_parcelle_centiare, millesime "
                 f"FROM read_parquet('{parcelles_url}') "
                 f"WHERE departement = ? AND code_insee IN ({placeholders}) "
@@ -790,7 +840,7 @@ class ParcelOwnersClient:
         if include_locaux:
             sql_l = (
                 "SELECT code_insee, prefixe, section, numero_parcelle, numero_siren, denomination, "
-                "forme_juridique, forme_juridique_abregee, groupe_personne_code, code_droit_libelle, "
+                "forme_juridique, forme_juridique_abregee, groupe_personne_code, code_droit, code_droit_libelle, "
                 "millesime "
                 f"FROM read_parquet('{locaux_url}') "
                 f"WHERE departement = ? AND code_insee IN ({placeholders}) "
@@ -798,7 +848,7 @@ class ParcelOwnersClient:
             )
             for r in conn.execute(sql_l, params).fetchall():
                 _register_owner(
-                    "local", r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9], None, r[10]
+                    "local", r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10], None, r[11]
                 )
 
         parcels_list = [
@@ -833,7 +883,7 @@ class ParcelOwnersClient:
         if not re.match(r"^\d[\dAB]\d{3}$", clean_comm):
             raise ValueError(f"Code commune invalide : {comm_code}")
 
-        cache_key = f"comm:{clean_comm}:{int(include_parcelles)}:{int(include_locaux)}:{int(check_2019)}"
+        cache_key = f"comm_v3:{clean_comm}:{int(include_parcelles)}:{int(include_locaux)}:{int(check_2019)}"
         cached = self._mem_cache.get(cache_key)
         if isinstance(cached, dict):
             return cached

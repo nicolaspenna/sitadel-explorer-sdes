@@ -31,10 +31,40 @@ function renderOwnersTab(profile) {
       Aucun propriétaire personne morale identifié dans la base Majic pour cette parcelle (probable personne physique ou parcelle non référencée).
     </div>`;
   }
-  return owners
+  const indivBanner = profile.is_indivision
+    ? `<div class="pat-indivision-banner">Indivision / Multi-détention : ${formatIntFr(profile.direct_owners_count || 0)} personnes morales propriétaires directes sur cette parcelle</div>`
+    : "";
+
+  const cardsHtml = owners
     .map((o) => {
-      const isSciOld = o.category === "sci" && ((o.age_years != null && o.age_years >= 10) || o.held_since_2019);
-      const cls = isSciOld ? "pat-card pat-card--sci-old" : "pat-card pat-card--majic";
+      const dGroup = o.droit_group || "pleine_propriete";
+      const isGest = dGroup === "gestionnaire";
+      const isDem = dGroup === "demembrement";
+      const isSciOld = !isGest && !isDem && o.category === "sci" && ((o.age_years != null && o.age_years >= 10) || o.held_since_2019);
+      const cls = isGest
+        ? "pat-card pat-card--gestionnaire"
+        : isDem
+        ? "pat-card pat-card--demembrement"
+        : isSciOld
+        ? "pat-card pat-card--sci-old"
+        : o.category === "societe"
+        ? "pat-card pat-card--societe"
+        : "pat-card pat-card--majic";
+
+      const droitBadgeHtml = isGest
+        ? `<span class="pat-badge pat-badge--gestionnaire">${escapeHtml(
+            o.code_droit === "S"
+              ? "Syndic"
+              : o.forme_juridique_abregee === "SYCO"
+              ? "Syndicat copro"
+              : "Gestionnaire"
+          )}</span>`
+        : isDem
+        ? `<span class="pat-badge pat-badge--demembrement">${escapeHtml(o.code_droit_libelle || "Démembrement")}</span>`
+        : dGroup === "pleine_propriete"
+        ? `<span class="pat-badge pat-badge--sci">Pleine prop.</span>`
+        : `<span class="pat-badge pat-badge--slate">${escapeHtml(o.code_droit_libelle || "Bail spécial")}</span>`;
+
       const ageTxt = o.age_years != null ? `Créée ${formatDateFr(o.date_creation)} (${o.age_years} ans)` : o.date_creation ? `Créée ${formatDateFr(o.date_creation)}` : "";
       const metaBits = [
         o.code_droit_libelle || "",
@@ -43,35 +73,40 @@ function renderOwnersTab(profile) {
         o.contenance_m2 ? `${formatIntFr(o.contenance_m2)} m²` : "",
         ageTxt,
       ].filter(Boolean);
-      const dirCount = (o.dirigeants_physiques?.length || 0) + (o.dirigeants_moraux?.length || 0);
+      const dirPhys = o.dirigeants_physiques || [];
+      const dirCount = dirPhys.length + (o.dirigeants_moraux?.length || 0);
+      const dirLine =
+        dirPhys
+          .slice(0, 3)
+          .map((d) => {
+            const nm = d.full_name || d.nom_complet || "";
+            if (!nm) return "";
+            return d.age_ans != null ? `${nm} (${d.age_ans} ans)` : nm;
+          })
+          .filter(Boolean)
+          .join(", ") || `${dirCount} personne(s) morale(s)`;
       return `
         <article class="${cls}">
           <div class="pat-card-top">
             <span class="po-scope-tag">${escapeHtml(o.scope === "local" ? "Local" : "Parcelle")}</span>
-            ${o.held_since_2019 ? `<span class="pat-badge pat-badge--old">Détenue ≤ 2019</span>` : ""}
-            ${o.category === "sci" ? `<span class="pat-badge pat-badge--sci">SCI</span>` : ""}
-            ${o.category === "sccv" ? `<span class="pat-badge pat-badge--sci">SCCV</span>` : ""}
+            ${droitBadgeHtml}
+            ${!isGest && o.held_since_2019 ? `<span class="pat-badge pat-badge--old">Détenue ≤ 2019</span>` : ""}
+            ${!isGest && o.category === "sci" ? `<span class="pat-badge pat-badge--sci">SCI</span>` : ""}
+            ${!isGest && o.category === "sccv" ? `<span class="pat-badge pat-badge--sci">SCCV</span>` : ""}
+            ${!isGest && o.has_senior_dirigeant ? `<span class="pat-badge pat-badge--senior">Dirigeant ${o.max_dirigeant_age} ans</span>` : ""}
             ${o.is_fictional_siren ? `<span class="pat-badge pat-badge--old">${escapeHtml(o.raw_siren || "U…")} fictif</span>` : ""}
           </div>
           <div class="pat-card-title">${escapeHtml(o.denomination)}</div>
           ${metaBits.length ? `<div class="pat-card-meta">${escapeHtml(metaBits.join(" · "))}</div>` : ""}
           ${o.siren ? `<div class="po-siren-chip">SIREN ${escapeHtml(formatSiren(o.siren))}</div>` : ""}
-          ${
-            dirCount > 0
-              ? `<div class="pat-card-meta">Dirigeants : ${escapeHtml(
-                  (o.dirigeants_physiques || [])
-                    .slice(0, 2)
-                    .map((d) => d.full_name || d.nom_complet || "")
-                    .filter(Boolean)
-                    .join(", ") || `${dirCount} personne(s) morale(s)`
-                )}</div>`
-              : ""
-          }
+          ${dirCount > 0 ? `<div class="pat-card-meta">Dirigeants : ${escapeHtml(dirLine)}</div>` : ""}
           ${renderLinks(o.links, o.siren)}
         </article>
       `;
     })
     .join("");
+
+  return `${indivBanner}${cardsHtml}`;
 }
 
 function renderCompaniesTab(profile) {
@@ -108,12 +143,23 @@ function renderPeopleTab(profile) {
   }
   return list
     .map((p) => {
-      const born = p.annee_de_naissance ? `Né(e) ${p.annee_de_naissance}` : "";
+      const agePart = p.age_ans != null ? `${p.age_ans} ans` : "";
+      const born = p.annee_de_naissance ? `Né(e) ${p.annee_de_naissance}${agePart ? ` (${agePart})` : ""}` : "";
       const meta = [p.qualite || "", born, p.company_name || ""].filter(Boolean);
+      const isGestRel = (p.relation || "").includes("Syndic");
+      const isDemRel = (p.relation || "").includes("Démembrement");
+      const relCls = isGestRel
+        ? "pat-badge--gestionnaire"
+        : isDemRel
+        ? "pat-badge--demembrement"
+        : (p.relation || "").includes("Majic")
+        ? "pat-badge--sci"
+        : "pat-badge--inpi";
       return `
-        <article class="pat-card">
+        <article class="pat-card ${isGestRel ? "pat-card--gestionnaire" : isDemRel ? "pat-card--demembrement" : ""}">
           <div class="pat-card-top">
-            <span class="pat-badge ${p.relation.includes("Majic") ? "pat-badge--sci" : "pat-badge--inpi"}">${escapeHtml(p.relation)}</span>
+            <span class="pat-badge ${relCls}">${escapeHtml(p.relation)}</span>
+            ${p.age_ans != null && p.age_ans >= 70 ? `<span class="pat-badge pat-badge--senior">${p.age_ans} ans</span>` : ""}
             ${p.type === "morale" ? `<span class="pat-badge pat-badge--slate">Personne morale</span>` : ""}
           </div>
           <div class="pat-card-title">${escapeHtml(p.nom_complet)}</div>

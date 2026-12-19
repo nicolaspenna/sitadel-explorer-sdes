@@ -37,20 +37,23 @@
         </nav>
 
         <div class="pat-presets" role="group" aria-label="Filtres rapides patrimoine">
+          <button type="button" class="pat-preset-btn" data-preset="direct_owners" id="preset-direct-owners">
+            <span class="pat-dot pat-dot--sci"></span> Pleine prop. (hors syndics)
+          </button>
+          <button type="button" class="pat-preset-btn" data-preset="demembrement" id="preset-demembrement">
+            <span class="pat-dot pat-dot--demembrement"></span> Usufruit / Nue-prop.
+          </button>
           <button type="button" class="pat-preset-btn" data-preset="sci_10" id="preset-sci-10">
             <span class="pat-dot pat-dot--sci-old"></span> SCI ≥ 10 ans
           </button>
           <button type="button" class="pat-preset-btn" data-preset="sci_all" id="preset-sci-all">
-            <span class="pat-dot pat-dot--sci"></span> SCI / SCCV
-          </button>
-          <button type="button" class="pat-preset-btn" data-preset="private" id="preset-private">
-            <span class="pat-dot pat-dot--societe"></span> Sociétés privées
+            <span class="pat-dot pat-dot--sccv"></span> SCI / SCCV
           </button>
           <button type="button" class="pat-preset-btn" data-preset="permits" id="preset-permits">
             <span class="pat-dot pat-dot--permit"></span> Avec permis
           </button>
           <button type="button" class="pat-preset-btn" data-preset="all" id="preset-all">
-            Tout Majic + INPI
+            Tout
           </button>
         </div>
       </div>
@@ -107,6 +110,16 @@
             <label class="pat-chk"><input type="checkbox" name="majic_type" value="sccv" checked /> <span class="pat-dot pat-dot--sccv"></span> SCCV (6541)</label>
             <label class="pat-chk"><input type="checkbox" name="majic_type" value="societe" checked /> <span class="pat-dot pat-dot--societe"></span> Autres sociétés</label>
             <label class="pat-chk"><input type="checkbox" name="majic_type" value="public" checked /> <span class="pat-dot pat-dot--public"></span> Public / HLM</label>
+          </div>
+
+          <div class="pat-droit-block">
+            <div class="pat-droit-title">Type de droit Majic</div>
+            <div class="pat-check-grid">
+              <label class="pat-chk"><input type="checkbox" name="droit_group" value="pleine_propriete" checked /> Pleine prop. (P)</label>
+              <label class="pat-chk"><input type="checkbox" name="droit_group" value="demembrement" checked /> <span class="pat-dot pat-dot--demembrement"></span> Usufruit / NP (U/N)</label>
+              <label class="pat-chk"><input type="checkbox" name="droit_group" value="gestionnaire" checked /> <span class="pat-dot pat-dot--gestionnaire"></span> Syndic / Gest. (S/G)</label>
+              <label class="pat-chk"><input type="checkbox" name="droit_group" value="bail_special" checked /> Baux spéciaux (E/B)</label>
+            </div>
           </div>
 
           <div class="pat-sub-row">
@@ -254,11 +267,13 @@
       <div class="pat-legend-card" id="pat-legend-card">
         <div class="pat-legend-title">Légende parcellaire</div>
         <div class="pat-legend-grid">
-          <div class="pat-legend-item"><span class="pat-swatch" style="background:#d97706"></span><span>SCI ≥ 10 ans / ≤ 2019</span></div>
-          <div class="pat-legend-item"><span class="pat-swatch" style="background:#10b981"></span><span>SCI (&lt; 10 ans)</span></div>
-          <div class="pat-legend-item"><span class="pat-swatch" style="background:#0d9488"></span><span>SCCV</span></div>
-          <div class="pat-legend-item"><span class="pat-swatch" style="background:#2563eb"></span><span>Autre société privée</span></div>
+          <div class="pat-legend-item"><span class="pat-swatch" style="background:#db2777"></span><span>Usufruit / Nue-propriété (U/N)</span></div>
+          <div class="pat-legend-item"><span class="pat-swatch" style="background:#d97706"></span><span>SCI ≥ 10 ans / ≤ 2019 (P)</span></div>
+          <div class="pat-legend-item"><span class="pat-swatch" style="background:#10b981"></span><span>SCI pleine prop. (&lt; 10 ans)</span></div>
+          <div class="pat-legend-item"><span class="pat-swatch" style="background:#0d9488"></span><span>SCCV pleine prop.</span></div>
+          <div class="pat-legend-item"><span class="pat-swatch" style="background:#2563eb"></span><span>Autre société privée (P)</span></div>
           <div class="pat-legend-item"><span class="pat-swatch" style="background:#64748b"></span><span>Public / HLM / Assoc.</span></div>
+          <div class="pat-legend-item"><span class="pat-swatch" style="background:rgba(168,85,247,0.45);border-color:#9333ea"></span><span>Syndic / Gestionnaire (S/G/SYCO)</span></div>
           <div class="pat-legend-item"><span class="pat-legend-dot" style="background:#7c3aed"></span><span>Sociétés à l'adresse (INPI)</span></div>
         </div>
       </div>

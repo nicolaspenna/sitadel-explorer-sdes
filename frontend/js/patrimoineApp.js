@@ -44,6 +44,7 @@ let searchTimer = null;
 
 function readMajicFilters() {
   const types = Array.from(document.querySelectorAll('input[name="majic_type"]:checked')).map((el) => el.value);
+  const droits = Array.from(document.querySelectorAll('input[name="droit_group"]:checked')).map((el) => el.value);
   const incP = document.getElementById("chk-src-parcelles")?.checked ?? true;
   const incL = document.getElementById("chk-src-locaux")?.checked ?? true;
   const minAge = document.getElementById("sel-majic-min-age")?.value || "";
@@ -52,7 +53,7 @@ function readMajicFilters() {
   const minSurf = document.getElementById("inp-min-surface")?.value || "";
   const maxSurf = document.getElementById("inp-max-surface")?.value || "";
   const ownerQ = document.getElementById("inp-owner-query")?.value?.trim() || "";
-  return { types, incP, incL, minAge, held2019, withPermits, minSurf, maxSurf, ownerQ };
+  return { types, droits, incP, incL, minAge, held2019, withPermits, minSurf, maxSurf, ownerQ };
 }
 
 function readInpiFilters() {
@@ -120,8 +121,25 @@ function applyPreset(preset, triggerReload = true) {
   const chk2019 = document.getElementById("chk-held-2019");
   const chkPerm = document.getElementById("chk-with-permits");
 
-  if (preset === "sci_10") {
+  if (preset === "direct_owners") {
+    setChecks("majic_type", ["sci", "sccv", "societe", "public"]);
+    setChecks("droit_group", ["pleine_propriete", "demembrement"]);
+    setChecks("inpi_type", ["sci", "sccv", "societe"]);
+    if (selMajic) selMajic.value = "";
+    if (selInpi) selInpi.value = "";
+    if (chk2019) chk2019.checked = false;
+    if (chkPerm) chkPerm.checked = false;
+  } else if (preset === "demembrement") {
+    setChecks("majic_type", ["sci", "sccv", "societe", "public"]);
+    setChecks("droit_group", ["demembrement"]);
+    setChecks("inpi_type", ["sci", "sccv", "societe"]);
+    if (selMajic) selMajic.value = "";
+    if (selInpi) selInpi.value = "";
+    if (chk2019) chk2019.checked = false;
+    if (chkPerm) chkPerm.checked = false;
+  } else if (preset === "sci_10") {
     setChecks("majic_type", ["sci"]);
+    setChecks("droit_group", ["pleine_propriete", "demembrement"]);
     setChecks("inpi_type", ["sci"]);
     if (selMajic) selMajic.value = "10";
     if (selInpi) selInpi.value = "10";
@@ -129,6 +147,7 @@ function applyPreset(preset, triggerReload = true) {
     if (chkPerm) chkPerm.checked = false;
   } else if (preset === "sci_all") {
     setChecks("majic_type", ["sci", "sccv"]);
+    setChecks("droit_group", ["pleine_propriete", "demembrement"]);
     setChecks("inpi_type", ["sci", "sccv"]);
     if (selMajic) selMajic.value = "";
     if (selInpi) selInpi.value = "";
@@ -136,6 +155,7 @@ function applyPreset(preset, triggerReload = true) {
     if (chkPerm) chkPerm.checked = false;
   } else if (preset === "private") {
     setChecks("majic_type", ["sci", "sccv", "societe"]);
+    setChecks("droit_group", ["pleine_propriete", "demembrement"]);
     setChecks("inpi_type", ["sci", "sccv", "societe"]);
     if (selMajic) selMajic.value = "";
     if (selInpi) selInpi.value = "";
@@ -143,6 +163,7 @@ function applyPreset(preset, triggerReload = true) {
     if (chkPerm) chkPerm.checked = false;
   } else if (preset === "permits") {
     setChecks("majic_type", ["sci", "sccv", "societe", "public"]);
+    setChecks("droit_group", ["pleine_propriete", "demembrement", "gestionnaire", "bail_special"]);
     if (chkPerm) chkPerm.checked = true;
     const lp = document.getElementById("chk-layer-permits");
     if (lp) {
@@ -152,6 +173,7 @@ function applyPreset(preset, triggerReload = true) {
     }
   } else if (preset === "all") {
     setChecks("majic_type", ["sci", "sccv", "societe", "public"]);
+    setChecks("droit_group", ["pleine_propriete", "demembrement", "gestionnaire", "bail_special"]);
     setChecks("inpi_type", ["sci", "sccv", "societe", "public"]);
     if (selMajic) selMajic.value = "";
     if (selInpi) selInpi.value = "";
@@ -177,6 +199,7 @@ async function loadCommuneMajic() {
   const mf = readMajicFilters();
   const sp = new URLSearchParams();
   if (mf.types.length > 0) sp.set("owner_types", mf.types.join(","));
+  if (mf.droits.length > 0) sp.set("droit_groups", mf.droits.join(","));
   sp.set("include_parcelles", mf.incP ? "true" : "false");
   sp.set("include_locaux", mf.incL ? "true" : "false");
   if (mf.minAge) sp.set("min_age_years", mf.minAge);
@@ -198,8 +221,10 @@ async function loadCommuneMajic() {
       st.rne_total_sirens > 0
         ? ` · Âge RNE vérifié sur ${st.rne_checked_sirens}/${st.rne_total_sirens} SIREN`
         : "";
+    const demInfo = st.demembrement_count ? ` · ${st.demembrement_count} usufruit/NP` : "";
+    const gestInfo = st.gestionnaire_count ? ` · ${st.gestionnaire_count} syndics/gest.` : "";
     setStatusNote(
-      `Commune ${res.comm_code} · ${formatIntFr(st.matched_parcels || 0)}/${formatIntFr(st.total_majic_parcels || 0)} parcelles Majic affichées${st.held_2019_count ? ` · ${st.held_2019_count} détenues ≤ 2019` : ""}${rneInfo}`
+      `Commune ${res.comm_code} · ${formatIntFr(st.matched_parcels || 0)}/${formatIntFr(st.total_majic_parcels || 0)} parcelles Majic${demInfo}${gestInfo}${st.held_2019_count ? ` · ${st.held_2019_count} ≤ 2019` : ""}${rneInfo}`
     );
   } catch (err) {
     if (err.name === "AbortError") return;
@@ -422,6 +447,7 @@ function bindEvents() {
 
   const filterSelectors = [
     'input[name="majic_type"]',
+    'input[name="droit_group"]',
     'input[name="inpi_type"]',
     "#chk-src-parcelles",
     "#chk-src-locaux",
