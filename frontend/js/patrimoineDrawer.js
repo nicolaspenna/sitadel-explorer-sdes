@@ -56,7 +56,17 @@ function renderOwnersTab(profile) {
           <div class="pat-card-title">${escapeHtml(o.denomination)}</div>
           ${metaBits.length ? `<div class="pat-card-meta">${escapeHtml(metaBits.join(" · "))}</div>` : ""}
           ${o.siren ? `<div class="po-siren-chip">SIREN ${escapeHtml(formatSiren(o.siren))}</div>` : ""}
-          ${dirCount > 0 ? `<div class="pat-card-meta">Dirigeants : ${escapeHtml((o.dirigeants_physiques || []).slice(0, 2).map((d) => d.nom_complet).join(", ") || `${dirCount} personne(s) morale(s)`)}</div>` : ""}
+          ${
+            dirCount > 0
+              ? `<div class="pat-card-meta">Dirigeants : ${escapeHtml(
+                  (o.dirigeants_physiques || [])
+                    .slice(0, 2)
+                    .map((d) => d.full_name || d.nom_complet || "")
+                    .filter(Boolean)
+                    .join(", ") || `${dirCount} personne(s) morale(s)`
+                )}</div>`
+              : ""
+          }
           ${renderLinks(o.links, o.siren)}
         </article>
       `;

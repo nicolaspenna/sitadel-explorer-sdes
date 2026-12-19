@@ -287,6 +287,9 @@ body.pat-page {
 
 .pat-field select,
 .pat-field input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   height: 31px;
   padding: 0 8px;
   border-radius: 6px;
@@ -298,7 +301,7 @@ body.pat-page {
 
 .pat-field-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px;
 }
 

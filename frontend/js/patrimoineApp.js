@@ -316,7 +316,7 @@ function inspectCompanyCluster({ idx }) {
     companies_at_address: cl.companies || [],
     linked_people: (cl.companies || []).flatMap((c) =>
       (c.dirigeants_physiques || []).map((d) => ({
-        nom_complet: d.nom_complet,
+        nom_complet: d.full_name || d.nom_complet || "",
         qualite: d.qualite,
         annee_de_naissance: d.annee_de_naissance,
         type: "physique",

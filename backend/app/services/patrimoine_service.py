@@ -641,7 +641,7 @@ class PatrimoineService:
         seen_people: set[str] = set()
 
         def _add_person(p: dict[str, Any], company_name: str, company_siren: str | None, relation: str) -> None:
-            nom = str(p.get("nom_complet") or p.get("denomination") or "").strip()
+            nom = str(p.get("full_name") or p.get("nom_complet") or p.get("denomination") or "").strip()
             if not nom:
                 return
             key = f"{nom.upper()}|{company_siren or ''}|{relation}"

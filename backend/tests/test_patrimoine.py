@@ -133,7 +133,7 @@ async def test_patrimoine_service_commune_filters_and_parcel_profile(tmp_path: P
                 "etat_administratif": "A",
                 "nature_juridique": "6540",
                 "dirigeants_physiques": [
-                    {"nom_complet": "DUPONT JEAN", "qualite": "Gérant", "annee_de_naissance": "1975", "links": {}}
+                    {"full_name": "JEAN DUPONT", "qualite": "Gérant", "annee_de_naissance": "1975", "links": {}}
                 ],
                 "dirigeants_moraux": [],
             }
@@ -161,7 +161,7 @@ async def test_patrimoine_service_commune_filters_and_parcel_profile(tmp_path: P
     assert profile["held_since_2019"] is True
     assert profile["counts"]["owners"] == 1
     assert profile["counts"]["people"] == 1
-    assert profile["linked_people"][0]["nom_complet"] == "DUPONT JEAN"
+    assert profile["linked_people"][0]["nom_complet"] == "JEAN DUPONT"
 
 
 def test_patrimoine_routes_validation_and_mocked() -> None:
