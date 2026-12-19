@@ -10,9 +10,18 @@ from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.types import Scope
 
-from app.api.routes import company, map as map_routes, metadata, project_detail, projects, updates
+from app.api.routes import (
+    company,
+    map as map_routes,
+    metadata,
+    parcels as parcels_routes,
+    project_detail,
+    projects,
+    updates,
+)
 from app.clients.geo_client import GeoClient
 from app.clients.inpi_client import INPICompanyClient
+from app.clients.parcel_owners_client import ParcelOwnersClient
 from app.clients.sdes_client import SDESClient
 from app.core.config import FRONTEND_DIR, MAP_DB_PATH, UPDATES_DB_PATH
 from app.core.exceptions import register_exception_handlers
@@ -33,9 +42,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     client = SDESClient()
     inpi_client = INPICompanyClient()
     geo_client = GeoClient()
+    parcel_owners_client = ParcelOwnersClient()
     await client.startup()
     await inpi_client.startup()
     await geo_client.startup()
+    await parcel_owners_client.startup()
     await restore_startup_assets()
     search_service = SearchService(client=client, registry=registry)
     detail_service = DetailService(
@@ -64,6 +75,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.sdes_client = client
     app.state.inpi_client = inpi_client
     app.state.geo_client = geo_client
+    app.state.parcel_owners_client = parcel_owners_client
     app.state.search_service = search_service
     app.state.detail_service = detail_service
     app.state.updates_store = updates_store
@@ -75,6 +87,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         yield
     finally:
         await updates_service.shutdown()
+        await parcel_owners_client.shutdown()
         await geo_client.shutdown()
         await inpi_client.shutdown()
         await client.shutdown()
@@ -122,6 +135,7 @@ def create_app() -> FastAPI:
     app.include_router(company.router, prefix="/api")
     app.include_router(updates.router, prefix="/api")
     app.include_router(map_routes.router, prefix="/api")
+    app.include_router(parcels_routes.router, prefix="/api")
 
     @app.get("/health", include_in_schema=False)
     async def health_shortcut() -> dict[str, str]:

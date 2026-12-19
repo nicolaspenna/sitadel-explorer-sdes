@@ -3,6 +3,7 @@
  */
 
 import { hydratePageCompanies } from "./companyHydrator.js";
+import { renderCompactParcelOwnersHtml } from "./detailSections.js";
 import {
   buildQuickCompanyUrls,
   copyToClipboard,
@@ -502,6 +503,7 @@ export function renderInspectSidebar({
     </div>
     ${cadastreBanner}
     ${clusterBanner}
+    <div id="map-parcel-owners-slot"></div>
     <div id="map-inspect-list" class="map-inspect-list">
       ${cardsHtml}
     </div>
@@ -534,4 +536,19 @@ export function renderInspectSidebar({
   });
 
   hydratePageCompanies(items, (err) => refreshInspectGovernancePreviews(err));
+}
+
+/**
+ * Met à jour l'encart compact « Propriétaire personne morale » dans le panneau d'inspection Carte.
+ */
+export function updateMapParcelOwnersSlot(state) {
+  const slot = document.getElementById("map-parcel-owners-slot");
+  if (!slot) return;
+  slot.innerHTML = renderCompactParcelOwnersHtml(state);
+  slot.querySelectorAll("[data-copy-siren]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const siren = btn.dataset.copySiren || "";
+      if (siren) copyToClipboard(siren, `SIREN ${siren} copié !`);
+    });
+  });
 }

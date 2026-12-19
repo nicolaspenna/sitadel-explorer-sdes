@@ -117,3 +117,23 @@ export function triggerMapCommuneUpgrade(commCode) {
     method: "POST",
   });
 }
+
+export function fetchParcelOwners(
+  { parcelId = null, commCode = null, section = null, numero = null, parcels = null, applicantSiren = null } = {},
+  signal
+) {
+  const qs = new URLSearchParams();
+  if (Array.isArray(parcels) && parcels.length > 0) {
+    qs.set("parcels", parcels.join(","));
+  } else if (parcelId) {
+    qs.set("parcel_id", parcelId);
+  } else if (commCode && section && numero) {
+    qs.set("comm_code", commCode);
+    qs.set("section", section);
+    qs.set("numero", String(numero));
+  }
+  if (applicantSiren) {
+    qs.set("applicant_siren", applicantSiren);
+  }
+  return requestJson(`/api/parcels/owners?${qs.toString()}`, { signal });
+}

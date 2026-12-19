@@ -42,6 +42,20 @@ MAX_CONCURRENT_RNE_REQUESTS: Final[int] = 4
 MIN_RNE_REQUEST_INTERVAL_SECONDS: Final[float] = 0.18
 RNE_CACHE_TTL_SECONDS: Final[int] = 86400
 
+# Fichiers des locaux et des parcelles des personnes morales (version unifiée — data.gouv.fr)
+FPMU_DATASET_URL: Final[str] = (
+    "https://www.data.gouv.fr/datasets/fichiers-des-locaux-et-des-parcelles-des-personnes-morales-version-unifiee/"
+)
+FPMU_PARCELLES_RESOURCE_ID: Final[str] = "913b0f65-3a22-4049-beb0-c33e5084df79"
+FPMU_LOCAUX_RESOURCE_ID: Final[str] = "984539d4-51d4-40e5-afc0-66fac85039b7"
+FPMU_PARCELLES_FALLBACK_URL: Final[str] = (
+    "https://static.data.gouv.fr/resources/fichiers-des-locaux-et-des-parcelles-des-personnes-morales-version-unifiee/20261117-165448/parcelles-personnes-morales-latest.parquet"
+)
+FPMU_LOCAUX_FALLBACK_URL: Final[str] = (
+    "https://static.data.gouv.fr/resources/fichiers-des-locaux-et-des-parcelles-des-personnes-morales-version-unifiee/20261117-165458/locaux-personnes-morales-latest.parquet"
+)
+FPMU_CACHE_TTL_SECONDS: Final[int] = 7 * 86400
+
 VALID_DIDO_PAGE_SIZES: Final[tuple[int, ...]] = (10, 20, 50, 100)
 MAX_CONCURRENT_SDES_REQUESTS: Final[int] = 3
 MIN_REQUEST_INTERVAL_SECONDS: Final[float] = 0.05

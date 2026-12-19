@@ -14,6 +14,7 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
 COPY backend/pyproject.toml backend/uv.lock /app/backend/
 RUN uv sync --directory /app/backend --frozen --no-dev
+RUN uv run --no-sync --directory /app/backend python -c "import duckdb; c=duckdb.connect(); c.execute('INSTALL httpfs;')"
 
 COPY docs_sdes /app/docs_sdes
 COPY frontend /app/frontend

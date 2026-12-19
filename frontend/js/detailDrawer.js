@@ -2,7 +2,7 @@
  * Modale Fiche Projet Exhaustive : orchestration, navigation, recherche interne & export Markdown.
  */
 
-import { fetchProjectDetail } from "./api.js";
+import { fetchParcelOwners, fetchProjectDetail } from "./api.js";
 import { renderApplicantSideCardHtml, renderGovernanceCardHtml } from "./detailGovernance.js";
 import {
   buildCategoriesHtml,
@@ -10,6 +10,8 @@ import {
   renderHeroHtml,
   renderMapCardHtml,
   renderMixedSiblingCardHtml,
+  renderParcelOwnersCardHtml,
+  renderParcelOwnersCardInnerHtml,
   renderSynthesisCardHtml,
   renderTimelineCardHtml,
   renderTraceabilityCardHtml,
@@ -19,6 +21,7 @@ import { copyToClipboard, escapeHtml, formatIntFr } from "./formatters.js";
 import { store } from "./state.js";
 
 let detailAbortController = null;
+let parcelOwnersAbortController = null;
 let currentDetailData = null;
 let detailFieldQuery = "";
 let activeMapMode = "roadmap";
@@ -51,6 +54,10 @@ export function closeDetailModal() {
   if (detailAbortController) {
     detailAbortController.abort();
     detailAbortController = null;
+  }
+  if (parcelOwnersAbortController) {
+    parcelOwnersAbortController.abort();
+    parcelOwnersAbortController = null;
   }
   currentDetailData = null;
   setAgentCopyEnabled(false);
@@ -163,6 +170,7 @@ function renderDetailBody(detail) {
         ${renderUpdateDiffCardHtml(detail.update_diff)}
         ${renderSynthesisCardHtml(detail)}
         ${renderGovernanceCardHtml(detail)}
+        ${renderParcelOwnersCardHtml(detail, { status: "loading" })}
         ${renderMapCardHtml(detail, activeMapMode)}
 
         <div class="schema-controls">
@@ -212,6 +220,64 @@ function renderDetailBody(detail) {
   `;
 
   bindDetailEvents(body, detail);
+  loadDetailParcelOwners(detail);
+}
+
+function bindParcelOwnersCardEvents(cardEl, detail) {
+  cardEl.querySelectorAll("[data-copy-siren]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const siren = btn.dataset.copySiren || "";
+      if (siren) copyToClipboard(siren, `SIREN ${siren} copié !`);
+    });
+  });
+  cardEl.querySelector("#btn-retry-parcel-owners")?.addEventListener("click", () => {
+    loadDetailParcelOwners(detail);
+  });
+}
+
+async function loadDetailParcelOwners(detail) {
+  if (parcelOwnersAbortController) {
+    parcelOwnersAbortController.abort();
+    parcelOwnersAbortController = null;
+  }
+  const cardEl = document.getElementById("detail-parcel-owners-card");
+  if (!cardEl || !detail) return;
+
+  const commCode = detail.summary?.comm_code || "";
+  const validParcels = (Array.isArray(detail.cadastral_parcels) ? detail.cadastral_parcels : []).filter(
+    (p) => p && p.section && p.section !== "—" && p.numero && p.numero !== "—"
+  );
+  if (!commCode || validParcels.length === 0) {
+    cardEl.innerHTML = renderParcelOwnersCardInnerHtml(detail, { status: "idle" });
+    return;
+  }
+
+  const parcelSpecs = validParcels
+    .slice(0, 3)
+    .map((p) => `${commCode}:${String(p.section).trim()}:${String(p.numero).trim()}`);
+  const applicantSiren = detail.applicant_card?.siren || detail.summary?.applicant_siren || null;
+
+  cardEl.innerHTML = renderParcelOwnersCardInnerHtml(detail, { status: "loading" });
+  const ac = new AbortController();
+  parcelOwnersAbortController = ac;
+
+  try {
+    const data = await fetchParcelOwners({ parcels: parcelSpecs, applicantSiren }, ac.signal);
+    if (ac.signal.aborted || currentDetailData !== detail) return;
+    const liveCard = document.getElementById("detail-parcel-owners-card");
+    if (!liveCard) return;
+    liveCard.innerHTML = renderParcelOwnersCardInnerHtml(detail, { status: "ready", data });
+    bindParcelOwnersCardEvents(liveCard, detail);
+  } catch (err) {
+    if (err.name === "AbortError" || currentDetailData !== detail) return;
+    const liveCard = document.getElementById("detail-parcel-owners-card");
+    if (!liveCard) return;
+    liveCard.innerHTML = renderParcelOwnersCardInnerHtml(detail, {
+      status: "error",
+      message: err.message,
+    });
+    bindParcelOwnersCardEvents(liveCard, detail);
+  }
 }
 
 export async function copyCurrentAgentMarkdown() {

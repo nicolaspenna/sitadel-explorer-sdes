@@ -10,6 +10,7 @@ import {
   fetchMapStats,
   fetchMapStatus,
   fetchMetadata,
+  fetchParcelOwners,
   triggerMapCommuneUpgrade,
   triggerMapHydrate,
 } from "./api.js";
@@ -25,6 +26,7 @@ import {
   refreshInspectGovernancePreviews,
   renderInspectSidebar,
   renderTerritorySidebar,
+  updateMapParcelOwnersSlot,
 } from "./mapSidebar.js";
 import {
   ALL_DATASETS,
@@ -67,6 +69,7 @@ let engine = null;
 let statsAbort = null;
 let choroAbort = null;
 let inspectAbort = null;
+let mapParcelOwnersAbort = null;
 let geoSearchAbort = null;
 let statusAbort = null;
 
@@ -549,6 +552,10 @@ async function loadChoropleth(force = false) {
 }
 
 function clearInspectState({ refreshTerritory = true } = {}) {
+  if (mapParcelOwnersAbort) {
+    mapParcelOwnersAbort.abort();
+    mapParcelOwnersAbort = null;
+  }
   mapState.inspectActive = false;
   mapState.inspectContext = null;
   mapState.inspectResult = null;
@@ -624,6 +631,8 @@ async function loadInspect(ctx) {
       onOpenDetail: handleOpenInspectDetail,
     });
 
+    loadMapParcelOwners(mapState.activeParcelId, res?.items || []);
+
     if (res?.comm_cadastre_upgraded) {
       showToast("Cadastre Etalab chargé : parcelles recalées automatiquement !");
       engine?.updateTiles(buildFilterQueryString());
@@ -632,6 +641,31 @@ async function loadInspect(ctx) {
   } catch (err) {
     if (err.name === "AbortError") return;
     showToast(`Erreur inspection carte : ${err.message}`);
+  }
+}
+
+async function loadMapParcelOwners(parcelId, items) {
+  if (mapParcelOwnersAbort) {
+    mapParcelOwnersAbort.abort();
+    mapParcelOwnersAbort = null;
+  }
+  const cleanPid = String(parcelId || items?.[0]?.parcel_id || "").trim().toUpperCase();
+  if (!cleanPid || !/^\d[\dAB]\d{3}[A-Z0-9]{5}\d{4}$/.test(cleanPid)) {
+    updateMapParcelOwnersSlot({ status: "idle" });
+    return;
+  }
+  const applicantSiren = items?.[0]?.applicant_siren || null;
+  updateMapParcelOwnersSlot({ status: "loading" });
+  const ac = new AbortController();
+  mapParcelOwnersAbort = ac;
+
+  try {
+    const data = await fetchParcelOwners({ parcelId: cleanPid, applicantSiren }, ac.signal);
+    if (ac.signal.aborted) return;
+    updateMapParcelOwnersSlot({ status: "ready", data });
+  } catch (err) {
+    if (err.name === "AbortError") return;
+    updateMapParcelOwnersSlot({ status: "error", message: err.message });
   }
 }
 

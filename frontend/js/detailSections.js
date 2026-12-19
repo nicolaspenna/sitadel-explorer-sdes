@@ -2,7 +2,7 @@
  * Constructeurs de sections HTML pour la fiche projet (Hero, Synthèse, Carte Google Maps, Catégories, Chronologie).
  */
 
-import { escapeHtml } from "./formatters.js";
+import { escapeHtml, formatIntFr, formatSiren } from "./formatters.js";
 import { store } from "./state.js";
 
 function iconSvg(kind) {
@@ -218,6 +218,253 @@ export function renderUpdateDiffCardHtml(updateDiff) {
         </table>
       `
           : `<p class="synthesis-p">${escapeHtml(updateDiff.change_summary || "Mise à jour enregistrée.")}</p>`
+      }
+    </div>
+  `;
+}
+
+function renderOwnerLinksHtml(owner) {
+  const links = owner?.links || {};
+  const parts = [];
+  if (owner?.siren) {
+    parts.push(
+      `<button type="button" class="po-link-btn" data-copy-siren="${escapeHtml(owner.siren)}">Copier</button>`
+    );
+  }
+  if (links.google_url) {
+    parts.push(
+      `<a class="po-link-pill" href="${escapeHtml(links.google_url)}" target="_blank" rel="noopener noreferrer">Google &#8599;</a>`
+    );
+  }
+  if (links.linkedin_company_url) {
+    parts.push(
+      `<a class="po-link-pill" href="${escapeHtml(links.linkedin_company_url)}" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>`
+    );
+  }
+  if (links.inpi_url) {
+    parts.push(
+      `<a class="po-link-pill" href="${escapeHtml(links.inpi_url)}" target="_blank" rel="noopener noreferrer">INPI &#8599;</a>`
+    );
+  }
+  return parts.length ? `<div class="po-links">${parts.join("")}</div>` : "";
+}
+
+function renderSingleOwnerHtml(owner, scopeLabel) {
+  const sirenBadge = owner.siren
+    ? `<span class="po-siren-chip">SIREN ${escapeHtml(formatSiren(owner.siren))}</span>`
+    : owner.is_fictional_siren
+      ? `<span class="po-siren-chip po-siren-chip--fictional" title="Numéro fictif attribué par la DGFiP">${escapeHtml(owner.raw_siren || "U…")} (fictif DGFiP)</span>`
+      : "";
+  const matchBadge = owner.matches_applicant
+    ? `<span class="po-match-badge po-match-badge--yes">= Demandeur</span>`
+    : owner.siren
+      ? `<span class="po-match-badge po-match-badge--diff">Diff. demandeur</span>`
+      : "";
+  const metaBits = [
+    owner.code_droit_libelle || "",
+    owner.forme_juridique_abregee || owner.forme_juridique_libelle || owner.groupe_personne_libelle || "",
+    owner.lot_count ? `${formatIntFr(owner.lot_count)} local${owner.lot_count > 1 ? "aux" : ""}` : "",
+    owner.contenance_m2 ? `${formatIntFr(owner.contenance_m2)} m²` : "",
+    owner.nature_culture_libelle || "",
+  ].filter(Boolean);
+
+  return `
+    <div class="po-owner-row">
+      <div class="po-owner-main">
+        <div class="po-owner-head">
+          <span class="po-scope-tag">${escapeHtml(scopeLabel)}</span>
+          <strong class="po-owner-name">${escapeHtml(owner.denomination)}</strong>
+          ${matchBadge}
+        </div>
+        ${metaBits.length ? `<div class="po-owner-meta">${escapeHtml(metaBits.join(" · "))}</div>` : ""}
+        <div class="po-owner-sub">
+          ${sirenBadge}
+          ${renderOwnerLinksHtml(owner)}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function renderParcelOwnersCardInnerHtml(detail, state = { status: "idle" }) {
+  const parcels = Array.isArray(detail?.cadastral_parcels) ? detail.cadastral_parcels : [];
+  const validParcels = parcels.filter(
+    (p) => p && p.section && p.section !== "—" && p.numero && p.numero !== "—"
+  );
+
+  if (validParcels.length === 0) {
+    return `
+      <div class="po-head">
+        <h3>Propriétaire personne morale (Majic / data.gouv.fr)</h3>
+        <span class="po-status-pill po-status-pill--neutral">Non vérifiable</span>
+      </div>
+      <p class="synthesis-p">
+        Aucune référence cadastrale (section / numéro) n'est renseignée dans Sitadel pour ce dossier.
+      </p>
+    `;
+  }
+
+  if (state.status === "loading" || state.status === "idle") {
+    return `
+      <div class="po-head">
+        <h3>Propriétaire personne morale (Majic / data.gouv.fr)</h3>
+        <span class="po-status-pill po-status-pill--loading">Vérification…</span>
+      </div>
+      <p class="synthesis-p">
+        Interrogation en direct de la base nationale unifiée des personnes morales (parcelles + locaux) sur ${Math.min(validParcels.length, 3)} parcelle(s)…
+      </p>
+    `;
+  }
+
+  if (state.status === "error") {
+    return `
+      <div class="po-head">
+        <h3>Propriétaire personne morale (Majic / data.gouv.fr)</h3>
+        <span class="po-status-pill po-status-pill--warn">Erreur</span>
+      </div>
+      <p class="synthesis-p">Impossible d'interroger la base data.gouv.fr : ${escapeHtml(state.message || "Erreur réseau")}.</p>
+      <button type="button" class="btn-nav-step" id="btn-retry-parcel-owners">Réessayer</button>
+    `;
+  }
+
+  const data = state.data || {};
+  const resParcels = Array.isArray(data.parcels) ? data.parcels : [];
+  const anyFound = Boolean(data.any_found);
+  const anyUnavail = Boolean(data.any_unavailable);
+  const pillClass = anyFound
+    ? "po-status-pill--found"
+    : anyUnavail
+      ? "po-status-pill--warn"
+      : "po-status-pill--empty";
+  const pillText = anyFound
+    ? `Propriétaire PM trouvé (${formatIntFr(data.total_owners || 0)})`
+    : anyUnavail
+      ? "Source indisponible"
+      : "Aucun propriétaire PM trouvé";
+
+  const blocksHtml = resParcels
+    .map((p) => {
+      const pOwners = Array.isArray(p.parcel_owners) ? p.parcel_owners : [];
+      const lOwners = Array.isArray(p.local_owners) ? p.local_owners : [];
+      const bodyHtml = p.found
+        ? [
+            ...pOwners.map((o) => renderSingleOwnerHtml(o, "Parcelle")),
+            ...lOwners.map((o) => renderSingleOwnerHtml(o, "Local")),
+          ].join("")
+        : `<div class="po-empty-note">${escapeHtml(p.status_label || "Aucun propriétaire personne morale dans la base Majic.")}</div>`;
+
+      return `
+        <div class="po-parcel-block">
+          <div class="po-parcel-title">
+            <span class="mono-cell">${escapeHtml(p.parcel_id)}</span>
+            <span class="po-parcel-ref">Section ${escapeHtml(p.section)} · n° ${escapeHtml(p.numero)}</span>
+            <span class="po-mini-badge ${p.found ? "po-mini-badge--found" : "po-mini-badge--empty"}">
+              ${p.found ? "PM trouvée" : p.status === "unavailable" ? "Indisponible" : "Aucune PM"}
+            </span>
+          </div>
+          ${bodyHtml}
+        </div>
+      `;
+    })
+    .join("");
+
+  const extraNote =
+    validParcels.length > 3
+      ? `<div class="po-foot-note">Vérification effectuée sur les 3 premières parcelles (sur ${validParcels.length} renseignées).</div>`
+      : "";
+
+  return `
+    <div class="po-head">
+      <h3>Propriétaire personne morale (Majic / data.gouv.fr)</h3>
+      <span class="po-status-pill ${pillClass}">${escapeHtml(pillText)}</span>
+    </div>
+    ${blocksHtml}
+    ${extraNote}
+    <div class="po-source-foot">
+      <span>
+        Source : ${escapeHtml(data.source_label || "Majic personnes morales")}
+        ${data.millesime ? `· Millésime ${escapeHtml(String(data.millesime))}` : ""}
+      </span>
+      ${
+        data.source_url
+          ? `<a href="${escapeHtml(data.source_url)}" target="_blank" rel="noopener noreferrer">Voir sur data.gouv.fr &#8599;</a>`
+          : ""
+      }
+    </div>
+  `;
+}
+
+export function renderParcelOwnersCardHtml(detail, state = { status: "idle" }) {
+  return `
+    <div class="detail-card detail-parcel-owners-card" id="detail-parcel-owners-card">
+      ${renderParcelOwnersCardInnerHtml(detail, state)}
+    </div>
+  `;
+}
+
+export function renderCompactParcelOwnersHtml(state) {
+  if (!state || state.status === "idle") return "";
+  if (state.status === "loading") {
+    return `
+      <div class="map-po-box map-po-box--loading">
+        <span class="po-status-pill po-status-pill--loading">Majic PM…</span>
+        <span class="map-po-msg">Vérification propriétaire personne morale…</span>
+      </div>
+    `;
+  }
+  if (state.status === "error") {
+    return `
+      <div class="map-po-box map-po-box--warn">
+        <span class="po-status-pill po-status-pill--warn">Majic PM</span>
+        <span class="map-po-msg">Vérification indisponible (${escapeHtml(state.message || "erreur réseau")}).</span>
+      </div>
+    `;
+  }
+
+  const data = state.data || {};
+  const firstParcel = Array.isArray(data.parcels) ? data.parcels[0] : null;
+  if (!firstParcel) return "";
+
+  if (!firstParcel.found) {
+    return `
+      <div class="map-po-box map-po-box--empty">
+        <div class="map-po-top">
+          <span class="po-status-pill po-status-pill--empty">Aucun propriétaire PM</span>
+          ${data.millesime ? `<span class="map-po-mil">Majic ${escapeHtml(String(data.millesime))}</span>` : ""}
+        </div>
+        <div class="map-po-msg">
+          ${escapeHtml(firstParcel.status_label || "Probable personne physique ou parcelle absente de Majic.")}
+        </div>
+        ${
+          data.source_url
+            ? `<a class="map-po-src" href="${escapeHtml(data.source_url)}" target="_blank" rel="noopener noreferrer">Base Majic data.gouv.fr &#8599;</a>`
+            : ""
+        }
+      </div>
+    `;
+  }
+
+  const rows = [
+    ...(firstParcel.parcel_owners || []).map((o) => ({ scope: "Parcelle", owner: o })),
+    ...(firstParcel.local_owners || []).map((o) => ({ scope: "Local", owner: o })),
+  ];
+  const shown = rows.slice(0, 6);
+  const more = rows.length > 6 ? `<div class="map-po-msg">+ ${rows.length - 6} autre(s) — voir la fiche complète</div>` : "";
+
+  return `
+    <div class="map-po-box map-po-box--found">
+      <div class="map-po-top">
+        <span class="po-status-pill po-status-pill--found">Propriétaire PM trouvé (${formatIntFr(rows.length)})</span>
+        ${data.millesime ? `<span class="map-po-mil">Majic ${escapeHtml(String(data.millesime))}</span>` : ""}
+      </div>
+      <div class="map-po-list">
+        ${shown.map(({ scope, owner }) => renderSingleOwnerHtml(owner, scope)).join("")}
+      </div>
+      ${more}
+      ${
+        data.source_url
+          ? `<a class="map-po-src" href="${escapeHtml(data.source_url)}" target="_blank" rel="noopener noreferrer">Base Majic data.gouv.fr &#8599;</a>`
+          : ""
       }
     </div>
   `;
