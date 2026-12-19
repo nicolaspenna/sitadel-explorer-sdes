@@ -49,6 +49,12 @@ uv run pytest -v -k "not live"
 node --test ../frontend/tests/frontend.test.mjs
 ```
 
+### Déploiement Cloud (Firebase Hosting + Cloud Run + GCS)
+- **Site isolé & non indexé** : `https://cyram-sitadel-sdes.web.app` (2ᵉ site Firebase Hosting sur `cyram-a606c`, cible stricte `hosting:sitadel` dans `.firebaserc` et `firebase.json` — **ne touche jamais `cyram.fr`**). Protégé par `frontend/robots.txt` (`Disallow: /`) et `SITADEL_NOINDEX=1` (`X-Robots-Tag: noindex, nofollow, noarchive`).
+- **Backend conteneurisé** : `Dockerfile` (Python 3.12 + `uv` + SQLite R-Tree) déployé sur Cloud Run (`sitadel-explorer-api`, `europe-west1`, `2Gi` RAM, rewrites `/api/**` et `/health`).
+- **Persistance des archives** : bucket GCS privé `gs://cyram-a606c-sitadel-data` (`SITADEL_GCS_BUCKET`). Restauration automatique au cold start et sauvegarde WAL-safe après chaque synchronisation/hydratation (`backend/app/core/gcs_sync.py`, inactif en local).
+- **Runbook de mise à jour mensuelle (ex. `2026-12`)** : voir la section 6 de [AGENT_HANDOFF.md](AGENT_HANDOFF.md).
+
 ---
 
 ## 2. Architecture du projet

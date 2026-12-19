@@ -69,12 +69,15 @@ Lorsque tu extrais une fiche projet depuis l'UI (bouton **"Copier Fiche Synthès
 5. **Demandeur + Dirigeants & Structures mères (INPI / RNE)** : personnes morales dirigeantes (niveau 2 SCCV) et personnes physiques avec liens de recherche.
 6. **Champs renseignés par catégorie** + **Parcelles cadastrales** + **Liens de traçabilité SDES & Google Maps**.
 
-### Workflow C — Mettre à jour vers un nouveau millésime SDES (ex. `2026-12`)
-1. Télécharger les nouveaux fichiers `metadata_*.json`, `swagger_*_{millesime}.json` et `.xls` dans `docs_sdes/`.
-2. Mettre à jour `ACTIVE_MILLESIME`, `TEMPORAL_COVERAGE_END`, `YEAR_MAX` dans [config.py](backend/app/core/config.py).
-3. Vérifier l'assertion `verify_category_coverage()` dans [category_map.py](backend/app/dictionaries/category_map.py) (si une nouvelle colonne apparaît dans l'API, l'affecter explicitement à l'une des 10 catégories).
-4. Préchauffer ou nettoyer `backend/.cache/global_facets_*.json`, puis archiver le différentiel mensuel dès diffusion (`uv run python scripts/sync_updates.py` ou via `/suivi-actualisation`, l'API DiDo ne conservant en ligne que 2 millésimes glissants), et mettre à jour l'index spatial carte (`uv run python scripts/index_map_geo.py --from-updates`).
-5. Exécuter `uv run ... pytest -v` et `node --test frontend/tests/frontend.test.mjs`.
+### Workflow C — Mettre à jour vers un nouveau millésime SDES (ex. `2026-12` — prochaine diffusion annoncée par DiDo : `30/12/2026`)
+1. **Capturer immédiatement le différentiel** avant purge du millésime précédent côté DiDo (`2026-10` n'est déjà plus en ligne : l'archive `2026-11 vs 2026-10` dans `gs://cyram-a606c-sitadel-data/sitadel_updates.db.gz` est irremplaçable) : soit via `/suivi-actualisation` en ligne (auto-sauvegarde GCS), soit en local via `uv run --directory backend python scripts/sync_updates.py`.
+2. Télécharger les nouveaux fichiers `metadata_*.json`, `swagger_*_{millesime}.json` et `.xls` dans `docs_sdes/`.
+3. Mettre à jour `ACTIVE_MILLESIME`, `AVAILABLE_MILLESIMES`, `TEMPORAL_COVERAGE_END`, `YEAR_MAX` dans [config.py](backend/app/core/config.py).
+4. Vérifier l'assertion `verify_category_coverage()` dans [category_map.py](backend/app/dictionaries/category_map.py) via `uv run --directory backend pytest -v -k "not live"` (si une nouvelle colonne apparaît dans l'API, l'affecter explicitement à l'une des 10 catégories) et `node --test frontend/tests/frontend.test.mjs`.
+5. Mettre à jour l'index spatial carte (`uv run --directory backend python scripts/index_map_geo.py --from-updates`) et préchauffer le nouveau `backend/.cache/global_facets_{MILLESIME}.json`.
+6. Si la synchro/indexation a été faite en local, uploader les copies compressées cohérentes (`sqlite3.Connection.backup()` + gzip) de `sitadel_updates.db.gz`, `sitadel_map.db.gz` et `global_facets_{MILLESIME}.json.gz` vers `gs://cyram-a606c-sitadel-data/` (`gcloud storage cp *.gz gs://cyram-a606c-sitadel-data/ --project cyram-a606c --quiet`).
+7. Pousser sur GitHub (`origin/main`), redéployer Cloud Run (`gcloud run deploy sitadel-explorer-api --source . --project cyram-a606c --region europe-west1 --allow-unauthenticated --memory 2Gi --cpu 1 --min-instances 0 --max-instances 1 --no-cpu-throttling --timeout 300 --set-env-vars "SITADEL_NOINDEX=1,SITADEL_GCS_BUCKET=cyram-a606c-sitadel-data" --quiet` — la nouvelle révision recharge automatiquement les nouveaux `.gz` depuis GCS) et, si le frontend a changé, déployer **uniquement** sur la cible isolée : `npx -y firebase-tools@latest deploy --only hosting:sitadel --project cyram-a606c` *(ne jamais toucher le site `cyram-a606c` / `cyram.fr` !)*
+8. Vérifier `/api/health`, `/api/updates/status`, `/api/map/status` et `/robots.txt` (`X-Robots-Tag: noindex, nofollow, noarchive`) sur `https://cyram-sitadel-sdes.web.app`.
 
 ---
 

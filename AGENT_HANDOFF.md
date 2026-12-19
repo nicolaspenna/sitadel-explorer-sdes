@@ -1,7 +1,7 @@
 # AGENT HANDOFF — Sitadel Explorer (`sitadel-explorer/`)
 
 > **Destination** : Documentation technique complète destinée à la prochaine IA ou développeur intervenant sur ce dépôt.  
-> **Dernier état vérifié** : Audit complet terminé, refactorisation modulaire appliquée, 12 correctifs P0 validés, cache disque `2026-11` préchauffé, page **Suivi actualisation** (`/suivi-actualisation`, `30 366` dossiers dans `sitadel_updates.db`) et 3e onglet **Carte** (`/carte`, MapLibre GL + tuiles MVT `.pbf` + R-Tree `sitadel_map.db`, `30 365` permis géolocalisés) opérationnels.
+> **Dernier état vérifié** : Audit complet terminé, refactorisation modulaire appliquée, 12 correctifs P0 validés, cache disque `2026-11` préchauffé, page **Suivi actualisation** (`/suivi-actualisation`, `30 366` dossiers `2026-11 vs 2026-10` dans `sitadel_updates.db`), 3e onglet **Carte** (`/carte`, MapLibre GL + tuiles MVT `.pbf` + R-Tree `sitadel_map.db`, `32 215` permis géolocalisés) et déploiement en ligne isolé (`https://cyram-sitadel-sdes.web.app`, Firebase Hosting target `sitadel` + Cloud Run `sitadel-explorer-api` `europe-west1` + persistance GCS privée `gs://cyram-a606c-sitadel-data`) opérationnels. Dépôt GitHub public : `nicolaspenna/sitadel-explorer-sdes`.
 
 ---
 
@@ -57,6 +57,11 @@ URLs locales :
    - Tout le projet réside à la racine de ce dépôt (`backend/`, `frontend/`, `docs_sdes/`) : ne pas modifier de fichiers externes au dépôt.
 5. **Singletons ES Modules sans `?v=`** :
    - `backend/app/main.py` utilise `NoCacheStaticFiles` (`Cache-Control: no-cache`, `ETag` conservé) sur `/css` et `/js` et `/` pour éviter les problèmes de cache navigateur **sans** paramètres `?v=...` dans les imports JS. Ne JAMAIS réintroduire de `?v=` dans un `import` JS : deux URL distinctes pour `state.js` scinderaient le singleton `store`.
+6. **Isolation de production (`cyram.fr` intouchable)** :
+   - Sur le projet Firebase `cyram-a606c`, le site principal `cyram-a606c` sert `cyram.fr` et `www.cyram.fr` : **ne JAMAIS déployer dessus**.
+   - Toujours déployer le frontend avec `--only hosting:sitadel` (cible liée à `cyram-sitadel-sdes` dans `.firebaserc`).
+   - Conserver `frontend/robots.txt` (`Disallow: /`) et `SITADEL_NOINDEX=1` (`X-Robots-Tag: noindex, nofollow, noarchive`), ainsi qu'aucun lien depuis `cyram.fr`.
+   - Ne jamais commiter de chemins locaux Windows personnels, ni `.venv/`, `.cache/`, ou fichiers `.db` dans le dépôt GitHub public.
 
 ---
 
@@ -66,10 +71,11 @@ URLs locales :
 
 | Module | Lignes | Responsabilité |
 | :--- | :---: | :--- |
-| `main.py` | 128 | Création FastAPI, CORS, handlers d'exceptions, `lifespan` (`Updates*`, `GeoClient`, `MapGeoStore`, `MapService`), `NoCacheStaticFiles` pour `/css`, `/js`, `/`, `/suivi-actualisation` et `/carte` |
+| `main.py` | 166 | Création FastAPI, CORS, middleware `SITADEL_NOINDEX`, `/robots.txt`, handlers d'exceptions, `lifespan` (`restore_startup_assets`, `Updates*`, `GeoClient`, `MapGeoStore`, `MapService`), `NoCacheStaticFiles` pour `/css`, `/js`, `/`, `/suivi-actualisation` et `/carte` |
 | `core/config.py` | 158 | Constantes officielles vérifiées (`DATASETS`, RIDs, `ACTIVE_MILLESIME`, `UPDATES_DB_PATH`, `MAP_DB_PATH`, endpoints GeoPF/Etalab/GeoAPI, TTL caches, sémaphores, timeouts) |
 | `core/cache.py` | 145 | `TTLCache` LRU async-safe (cache les `None` via `_MISSING`, `asyncio.shield` pour waiters, gestion `CancelledError`) + `DiskCache` (écriture atomique hors event loop via `asyncio.to_thread`, temp UUID, retries `PermissionError` Windows) |
 | `core/exceptions.py` | 77 | Hiérarchie `SitadelAppError` (`SDESValidationError`, `ProjectNotFoundError`, `SDESTimeoutError`, `SDESRateLimitError`, `SDESUpstreamError`) |
+| `core/gcs_sync.py` | 240 | Persistance optionnelle des snapshots `.gz` sur GCS (`SITADEL_GCS_BUCKET`, inactif en local) : `restore_startup_assets` en streaming gzip au cold start Cloud Run + `backup_sqlite_to_gcs` via `sqlite3.Connection.backup()` (compatible WAL) |
 | `core/utils.py` | 86 | Utilitaires purs partagés (`to_int`, `to_float`, `strip_accents_lower`, `repair_display_text`, `clean_siren`, `fmt_number_fr`, `fmt_date_fr`, `stable_query_key`) |
 | `dictionaries/category_map.py` | 266 | Mapping bijectif officiel des 180 colonnes uniques vers les 10 catégories métier + unités (`get_column_unit`) + assertion `verify_category_coverage` |
 | `dictionaries/loader.py` | 491 | Chargement `.xls` (`xlrd`), `metadata_*.json`, COG Régions/Départements (`2022`), `naf_rev2.csv` (732 sous-classes) et traduction `translate_value` (sans séparateur milliers sur `AN_DEPOT`, `DPC_DERN`, `NUM_CADASTRE*`) |
@@ -99,7 +105,7 @@ URLs locales :
 
 ### Frontend (`sitadel-explorer/frontend/`)
 
-- **Pages HTML** : `index.html` (Explorateur), `updates.html` (`/suivi-actualisation`) & `carte.html` (`320` l. — `/carte`), avec navigation croisée `.app-nav`.
+- **Pages HTML & fichiers racine déploiement** : `index.html` (Explorateur), `updates.html` (`/suivi-actualisation`), `carte.html` (`/carte`), `robots.txt` (`Disallow: /`), avec navigation croisée `.app-nav`. Racine projet : `Dockerfile`, `.dockerignore`, `.firebaserc` (`target: sitadel` -> `cyram-sitadel-sdes`) et `firebase.json` (rewrites `/api/**` et `/health` vers Cloud Run `europe-west1`).
 - **CSS** : `tokens.css` (84), `layout.css` (404), `filters.css` (698), `results.css` (789), `detail.css` (688), `detail-governance.css` (240), `updates.css` (321), `map.css` (1010).
 - **JS (ES Modules natifs)** :
   - `api.js` (99) : appels `fetch` + `AbortSignal` vers `/api/*`, `/api/updates/*` et `/api/map/*`.
@@ -179,11 +185,29 @@ URLs locales :
 
 ## 6. Recettes d'extension courantes
 
-1. **Passer à un nouveau millésime SDES (ex. `2026-12`)** :
-   - **Important** : l'API DiDo ne conserve que **2 millésimes glissants** en ligne. Capturer immédiatement le différentiel du nouveau millésime via `/suivi-actualisation` ou `uv run python scripts/sync_updates.py` avant que l'avant-dernier mois ne soit purgé côté SDES.
-   - Télécharger dans `docs_sdes/` les nouveaux `metadata_*.json`, `swagger_*_{millesime}.json` et `.xls`.
-   - Mettre à jour `ACTIVE_MILLESIME`, `TEMPORAL_COVERAGE_END`, `YEAR_MAX` et les noms de fichiers dans `backend/app/core/config.py`.
-   - Lancer `uv run ... pytest -v -k "not live"` : si `verify_category_coverage()` échoue sur une nouvelle colonne, l'ajouter explicitement dans `backend/app/dictionaries/category_map.py`.
+1. **Passer au prochain millésime SDES (ex. `2026-12` — prochaine mise à jour annoncée par DiDo : `30/12/2026`)** :
+   - **Important** : l'API DiDo ne conserve que **1 à 2 millésimes glissants** en ligne (`2026-10` est déjà purgé depuis le `2026-12-18`). L'archive `2026-11 vs 2026-10` (`30 366` dossiers) est donc **irremplaçable** : ne jamais supprimer `sitadel_updates.db` ni `gs://cyram-a606c-sitadel-data/sitadel_updates.db.gz`.
+   - **Étape A — Capturer le différentiel immédiatement dès parution** :
+     - Soit en ligne via `/suivi-actualisation` (auto-sauvegarde `sitadel_updates.db.gz` vers `gs://cyram-a606c-sitadel-data/` en fin de synchro),
+     - Soit en local via `uv run --directory backend python scripts/sync_updates.py`.
+   - **Étape B — Mettre à jour les référentiels & le code** :
+     - Télécharger dans `docs_sdes/` les nouveaux `metadata_*.json`, `swagger_*_{millesime}.json` et `.xls`.
+     - Mettre à jour `ACTIVE_MILLESIME`, `AVAILABLE_MILLESIMES`, `TEMPORAL_COVERAGE_END`, `YEAR_MAX` et les noms de fichiers dans `backend/app/core/config.py`.
+     - Lancer `uv run --directory backend pytest -v -k "not live"` : si `verify_category_coverage()` échoue sur une nouvelle colonne, l'ajouter explicitement dans `backend/app/dictionaries/category_map.py`.
+   - **Étape C — Ré-indexer la carte & préchauffer les facettes globales** :
+     - `uv run --directory backend python scripts/index_map_geo.py --from-updates`
+     - Supprimer l'ancien `backend/.cache/global_facets_*.json` puis préchauffer le nouveau en appelant `/api/projects/histograms?datasets=...` sur les 4 fichiers.
+   - **Étape D — Mettre à jour les snapshots GCS (`gs://cyram-a606c-sitadel-data`)** :
+     - Si la synchro/indexation a été faite en local, créer des copies cohérentes via `sqlite3.Connection.backup()` + gzip de `sitadel_updates.db.gz`, `sitadel_map.db.gz` et `global_facets_{MILLESIME}.json.gz`, puis les uploader :
+       ```powershell
+       gcloud storage cp *.gz gs://cyram-a606c-sitadel-data/ --project cyram-a606c --quiet
+       ```
+     - **Piège important** : `restore_startup_assets()` ne réécrase jamais un fichier déjà présent sur une instance Cloud Run chaude. Un redéploiement Cloud Run (Étape E) démarre une nouvelle révision fraîche qui recharge automatiquement les nouveaux `.gz` depuis GCS.
+   - **Étape E — Pousser, redéployer & vérifier** :
+     - `git push origin main` (après contrôle qu'aucun chemin local ni `.db`/`.cache` n'est stagé).
+     - `gcloud run deploy sitadel-explorer-api --source . --project cyram-a606c --region europe-west1 --allow-unauthenticated --memory 2Gi --cpu 1 --min-instances 0 --max-instances 1 --no-cpu-throttling --timeout 300 --set-env-vars "SITADEL_NOINDEX=1,SITADEL_GCS_BUCKET=cyram-a606c-sitadel-data" --quiet`
+     - Uniquement si le frontend a changé : `npx -y firebase-tools@latest deploy --only hosting:sitadel --project cyram-a606c` *(jamais sans `:sitadel` pour ne pas toucher `cyram.fr` !)*
+     - Vérifier `GET /api/health`, `/api/updates/status`, `/api/map/status` et `/robots.txt` (`X-Robots-Tag: noindex, nofollow, noarchive`) sur `https://cyram-sitadel-sdes.web.app`.
 2. **Ajouter un nouveau critère de tri ou filtre rapide** :
    - Déclarer dans `SortKey` / `ProjectSearchParams` (`backend/app/schemas/filters.py`), compiler dans `query_compiler.py` (`compile_dataset_query` / `map_order_by`), gérer dans `row_normalizer.py`, puis ajouter la whitelist/option dans `frontend/js/state.js` et `frontend/index.html`.
 3. **Notes d'environnement & tests navigateur** :
