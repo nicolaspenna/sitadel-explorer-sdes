@@ -15,6 +15,7 @@ from app.api.routes import (
     map as map_routes,
     metadata,
     parcels as parcels_routes,
+    paris as paris_routes,
     patrimoine as patrimoine_routes,
     project_detail,
     projects,
@@ -23,6 +24,7 @@ from app.api.routes import (
 from app.clients.geo_client import GeoClient
 from app.clients.inpi_client import INPICompanyClient
 from app.clients.parcel_owners_client import ParcelOwnersClient
+from app.clients.paris_urbanisme_client import ParisUrbanismeClient
 from app.clients.sdes_client import SDESClient
 from app.core.config import FRONTEND_DIR, MAP_DB_PATH, UPDATES_DB_PATH
 from app.core.exceptions import register_exception_handlers
@@ -45,10 +47,12 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     inpi_client = INPICompanyClient()
     geo_client = GeoClient()
     parcel_owners_client = ParcelOwnersClient()
+    paris_client = ParisUrbanismeClient()
     await client.startup()
     await inpi_client.startup()
     await geo_client.startup()
     await parcel_owners_client.startup()
+    await paris_client.startup()
     await restore_startup_assets()
     search_service = SearchService(client=client, registry=registry)
     detail_service = DetailService(
@@ -77,6 +81,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         geo_client=geo_client,
         map_store=map_store,
         map_service=map_service,
+        paris_client=paris_client,
     )
     await patrimoine_service.startup()
 
@@ -86,6 +91,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.inpi_client = inpi_client
     app.state.geo_client = geo_client
     app.state.parcel_owners_client = parcel_owners_client
+    app.state.paris_client = paris_client
     app.state.search_service = search_service
     app.state.detail_service = detail_service
     app.state.updates_store = updates_store
@@ -98,6 +104,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         yield
     finally:
         await patrimoine_service.shutdown()
+        await paris_client.shutdown()
         await updates_service.shutdown()
         await parcel_owners_client.shutdown()
         await geo_client.shutdown()
@@ -149,6 +156,7 @@ def create_app() -> FastAPI:
     app.include_router(map_routes.router, prefix="/api")
     app.include_router(parcels_routes.router, prefix="/api")
     app.include_router(patrimoine_routes.router, prefix="/api")
+    app.include_router(paris_routes.router, prefix="/api")
 
     @app.get("/health", include_in_schema=False)
     async def health_shortcut() -> dict[str, str]:

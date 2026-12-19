@@ -24,10 +24,42 @@ function renderLinks(links, siren) {
   return parts.length ? `<div class="po-links">${parts.join("")}</div>` : "";
 }
 
+function renderParisDiagnosticBanner(profile) {
+  const pu = profile?.paris_urbanisme;
+  const diag = pu?.diagnostic;
+  if (!diag) return "";
+  const isTarget = Boolean(diag.target_match);
+  const cls = isTarget ? "pat-paris-diag pat-paris-diag--target" : "pat-paris-diag";
+  const pcBadge =
+    diag.pc_count === 0
+      ? `<span class="pat-badge pat-badge--sci">0 PC historique</span>`
+      : diag.pc_status === "single_old_pc" || diag.pc_status === "old_pc_only"
+      ? `<span class="pat-badge pat-badge--old">${diag.pc_count} PC ancien (dernier ${diag.last_pc_year || "—"})</span>`
+      : `<span class="pat-badge pat-badge--pc">${diag.pc_count} PC (dernier ${diag.last_pc_year || "—"})</span>`;
+
+  return `
+    <div class="${cls}">
+      <div class="pat-paris-diag-title">${isTarget ? "🎯 " : ""}${escapeHtml(diag.verdict || diag.pc_status_label || "")}</div>
+      <div class="pat-paris-diag-pills">
+        ${pcBadge}
+        <span class="pat-badge pat-badge--slate">${formatIntFr(diag.historic_total || 0)} dossiers hist. Paris</span>
+        <span class="pat-badge pat-badge--orange">${formatIntFr(diag.recent_total || 0)} récents &lt; 6 mois</span>
+        ${
+          (diag.matched_demandeurs?.length || 0) > 0
+            ? `<span class="pat-badge pat-badge--sci">Match demandeur = Majic</span>`
+            : ""
+        }
+      </div>
+      ${diag.address_used ? `<div style="font-size:10.5px;opacity:0.85;">Adresse Paris croisée : ${escapeHtml(diag.address_used)}</div>` : ""}
+    </div>
+  `;
+}
+
 function renderOwnersTab(profile) {
+  const diagBanner = renderParisDiagnosticBanner(profile);
   const owners = profile.owners || [];
   if (owners.length === 0) {
-    return `<div class="pat-empty">
+    return `${diagBanner}<div class="pat-empty">
       Aucun propriétaire personne morale identifié dans la base Majic pour cette parcelle (probable personne physique ou parcelle non référencée).
     </div>`;
   }
@@ -106,7 +138,7 @@ function renderOwnersTab(profile) {
     })
     .join("");
 
-  return `${indivBanner}${cardsHtml}`;
+  return `${diagBanner}${indivBanner}${cardsHtml}`;
 }
 
 function renderCompaniesTab(profile) {
@@ -193,6 +225,88 @@ function renderPermitsTab(profile) {
     .join("");
 }
 
+function renderParisTab(profile) {
+  const pu = profile?.paris_urbanisme;
+  if (!pu) {
+    return `<div class="pat-empty">Données Paris Open Data disponibles uniquement sur les parcelles de Paris (75).</div>`;
+  }
+  const diagBanner = renderParisDiagnosticBanner(profile);
+  const recents = pu.recent_permits || [];
+  const historic = pu.historic_permits || [];
+
+  const recentsHtml =
+    recents.length > 0
+      ? recents
+          .map((r) => {
+            const cls = r.is_pc ? "pat-card pat-card--paris-pc" : "pat-card pat-card--paris-recent";
+            const meta = [
+              r.nom_dossier || "",
+              r.date_depot ? `Dépôt ${formatDateFr(r.date_depot)}` : "",
+              r.etat || r.libelle || "",
+            ].filter(Boolean);
+            return `
+              <article class="${cls}">
+                <div class="pat-card-top">
+                  <span class="pat-badge ${r.is_pc ? "pat-badge--pc" : "pat-badge--orange"}">${escapeHtml(r.type_dossier || "Dossier < 6 mois")}</span>
+                  ${r.matches_majic_owner ? `<span class="pat-badge pat-badge--sci">= Propriétaire Majic</span>` : ""}
+                </div>
+                <div class="pat-card-title">${escapeHtml(r.demandeur || "Demandeur non publié")}</div>
+                <div class="pat-card-meta">${escapeHtml(r.adresse || "")}</div>
+                ${meta.length ? `<div class="pat-card-meta">${escapeHtml(meta.join(" · "))}</div>` : ""}
+                ${r.objet ? `<div class="pat-card-meta">${escapeHtml(r.objet)}</div>` : ""}
+                ${renderLinks(r.links, null)}
+              </article>
+            `;
+          })
+          .join("")
+      : `<div class="pat-empty">Aucun dossier d'urbanisme déposé depuis moins de 6 mois dans un rayon de 45 m.</div>`;
+
+  const histHtml =
+    historic.length > 0
+      ? historic
+          .map((h) => {
+            const cls = h.is_pc ? "pat-card pat-card--paris-pc" : "pat-card";
+            const meta = [
+              h.numero_dossier || "",
+              h.date_depot ? `Dépôt ${formatDateFr(h.date_depot)}` : h.annee_depot_int ? `Année ${h.annee_depot_int}` : "",
+              h.decision_autorite || "",
+            ].filter(Boolean);
+            return `
+              <article class="${cls}">
+                <div class="pat-card-top">
+                  <span class="pat-badge ${h.is_pc ? "pat-badge--pc" : "pat-badge--slate"}">${escapeHtml(h.type_dossier || "Autorisation")}</span>
+                  ${h.annee_depot_int ? `<span class="pat-badge pat-badge--old">${h.annee_depot_int}</span>` : ""}
+                </div>
+                <div class="pat-card-title">${escapeHtml(h.adresse_complete || h.numero_dossier || "Dossier historique")}</div>
+                ${meta.length ? `<div class="pat-card-meta">${escapeHtml(meta.join(" · "))}</div>` : ""}
+                ${h.description_travaux ? `<div class="pat-card-meta">${escapeHtml(h.description_travaux)}</div>` : ""}
+              </article>
+            `;
+          })
+          .join("")
+      : `<div class="pat-empty">Aucun dossier trouvé dans l'historique Paris Open Data pour cette adresse exacte.</div>`;
+
+  const srcLinks = pu.source_urls
+    ? `<div class="po-source-foot">
+         <span>Paris Open Data v2.1</span>
+         <span>
+           <a href="${escapeHtml(pu.source_urls.recents)}" target="_blank" rel="noopener noreferrer">&lt; 6 mois &#8599;</a>
+           ·
+           <a href="${escapeHtml(pu.source_urls.historique)}" target="_blank" rel="noopener noreferrer">Historique &#8599;</a>
+         </span>
+       </div>`
+    : "";
+
+  return `
+    ${diagBanner}
+    <div class="pat-paris-group-title">Dossiers récents (&lt; 6 mois · Demandeurs nommés) (${recents.length})</div>
+    ${recentsHtml}
+    <div class="pat-paris-group-title">Historique des autorisations Paris (${historic.length})</div>
+    ${histHtml}
+    ${srcLinks}
+  `;
+}
+
 export function renderPatrimoineDrawer({
   profile,
   activeTab = "owners",
@@ -232,14 +346,29 @@ export function renderPatrimoineDrawer({
   document.getElementById("ptc-people").textContent = formatIntFr(counts.people || 0);
   document.getElementById("ptc-permits").textContent = formatIntFr(counts.permits || 0);
 
+  const hasParis = Boolean(profile.paris_urbanisme);
+  const parisTabBtn = document.getElementById("pat-tab-paris");
+  const tabsWrap = document.getElementById("pat-drawer-tabs");
+  if (parisTabBtn) {
+    parisTabBtn.classList.toggle("hidden", !hasParis);
+    const ptcParis = document.getElementById("ptc-paris");
+    if (ptcParis) ptcParis.textContent = formatIntFr(counts.paris_urbanisme || 0);
+  }
+  if (tabsWrap) {
+    tabsWrap.classList.toggle("pat-drawer-tabs--5", hasParis);
+  }
+
+  const effectiveTab = !hasParis && activeTab === "paris" ? "owners" : activeTab;
+
   document.querySelectorAll("#pat-drawer-tabs .pat-tab").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.tab === activeTab);
+    btn.classList.toggle("active", btn.dataset.tab === effectiveTab);
     btn.onclick = () => onTabChange?.(btn.dataset.tab);
   });
 
-  if (activeTab === "owners") bodyEl.innerHTML = renderOwnersTab(profile);
-  else if (activeTab === "companies") bodyEl.innerHTML = renderCompaniesTab(profile);
-  else if (activeTab === "people") bodyEl.innerHTML = renderPeopleTab(profile);
+  if (effectiveTab === "owners") bodyEl.innerHTML = renderOwnersTab(profile);
+  else if (effectiveTab === "companies") bodyEl.innerHTML = renderCompaniesTab(profile);
+  else if (effectiveTab === "people") bodyEl.innerHTML = renderPeopleTab(profile);
+  else if (effectiveTab === "paris") bodyEl.innerHTML = renderParisTab(profile);
   else bodyEl.innerHTML = renderPermitsTab(profile);
 
   if (profile.source_url) {

@@ -159,3 +159,17 @@ export function fetchPatrimoineSearch(q, signal) {
   const qs = new URLSearchParams({ q });
   return requestJson(`/api/patrimoine/search?${qs.toString()}`, { signal });
 }
+
+export function fetchParisRecentPermits(queryString = "", signal) {
+  const suffix = queryString ? `?${queryString}` : "";
+  return requestJson(`/api/paris/recent${suffix}`, { signal });
+}
+
+export function scanParisTargets(parcels, signal) {
+  return requestJson("/api/paris/scan-targets", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ parcels }),
+    signal,
+  });
+}

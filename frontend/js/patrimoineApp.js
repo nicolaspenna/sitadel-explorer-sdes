@@ -4,10 +4,12 @@
  */
 
 import {
+  fetchParisRecentPermits,
   fetchPatrimoineCommune,
   fetchPatrimoineCompanies,
   fetchPatrimoineParcel,
   fetchPatrimoineSearch,
+  scanParisTargets,
 } from "./api.js";
 import { closeDetailModal, copyCurrentAgentMarkdown, openProjectDetailByIndex } from "./detailDrawer.js";
 import { escapeHtml, formatIntFr, showToast } from "./formatters.js";
@@ -29,14 +31,18 @@ const state = {
   isOrtho: false,
   majicVisible: true,
   inpiVisible: true,
+  parisRecentVisible: true,
   permitsVisible: false,
   parcelLabelsVisible: true,
   lastClusters: [],
+  lastParisRecents: [],
 };
 
 let mapApi = null;
 let communeAbort = null;
 let companiesAbort = null;
+let parisRecentAbort = null;
+let parisScanAbort = null;
 let parcelAbort = null;
 let searchAbort = null;
 let refreshTimer = null;
@@ -264,6 +270,138 @@ async function loadAreaCompanies() {
   }
 }
 
+function isParisScope() {
+  return Boolean(state.commCode && state.commCode.startsWith("75"));
+}
+
+async function loadParisRecentLayer() {
+  const hintEl = document.getElementById("pat-paris-hint");
+  const scanBtn = document.getElementById("btn-paris-scan-targets");
+  const onParis = isParisScope() && state.zoom >= 13.5;
+
+  if (scanBtn) scanBtn.disabled = !onParis;
+  if (!onParis) {
+    state.lastParisRecents = [];
+    mapApi?.setParisRecentGeoJson([]);
+    if (hintEl) {
+      hintEl.textContent = "Actif sur Paris (75, z ≥ 14) : noms sur permis < 6 mois + historique PC croisé Majic.";
+    }
+    return;
+  }
+
+  if (!state.parisRecentVisible) {
+    mapApi?.setParisRecentGeoJson([]);
+    if (hintEl) hintEl.textContent = `Paris (${state.commCode}) · couche < 6 mois masquée.`;
+    return;
+  }
+
+  if (parisRecentAbort) parisRecentAbort.abort();
+  const ac = new AbortController();
+  parisRecentAbort = ac;
+
+  const onlyPc = document.getElementById("chk-paris-recent-pc")?.checked ?? false;
+  const q = document.getElementById("inp-paris-recent-q")?.value?.trim() || "";
+  const sp = new URLSearchParams();
+  sp.set("lat", state.lat.toFixed(6));
+  sp.set("lon", state.lng.toFixed(6));
+  sp.set("radius_m", state.zoom >= 16.5 ? "350" : state.zoom >= 15.2 ? "550" : "900");
+  if (onlyPc) sp.set("only_pc", "true");
+  if (q) sp.set("q", q);
+  sp.set("limit", "100");
+
+  try {
+    const res = await fetchParisRecentPermits(sp.toString(), ac.signal);
+    if (ac.signal.aborted) return;
+    state.lastParisRecents = res.items || [];
+    mapApi?.setParisRecentGeoJson(state.lastParisRecents);
+    const pcCnt = state.lastParisRecents.filter((it) => it.is_pc).length;
+    if (hintEl) {
+      hintEl.textContent = `Paris (${state.commCode}) · ${formatIntFr(state.lastParisRecents.length)} dossier(s) < 6 mois (${pcCnt} PC) avec demandeur nommé.`;
+    }
+  } catch (err) {
+    if (err.name === "AbortError") return;
+    if (hintEl) hintEl.textContent = `Paris Open Data indisponible : ${err.message}`;
+  }
+}
+
+async function runParisTargetScan() {
+  const resultsEl = document.getElementById("pat-paris-scan-results");
+  const btn = document.getElementById("btn-paris-scan-targets");
+  if (!isParisScope() || state.zoom < 14) {
+    showToast("Zoomez sur un arrondissement de Paris (z ≥ 14) pour scanner les cibles Majic × PC.");
+    return;
+  }
+  const visible = mapApi?.getVisibleMatchedParcels?.(18) || [];
+  if (visible.length === 0) {
+    showToast("Aucune parcelle Majic propriétaire directe visible dans le cadre actuel.");
+    return;
+  }
+  if (parisScanAbort) parisScanAbort.abort();
+  const ac = new AbortController();
+  parisScanAbort = ac;
+
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = `Analyse de ${visible.length} immeubles sur Paris Open Data…`;
+  }
+  if (resultsEl) {
+    resultsEl.classList.remove("hidden");
+    resultsEl.innerHTML = `<div class="pat-scan-summary">Croisement de ${visible.length} parcelles Majic avec l'historique PC Paris…</div>`;
+  }
+
+  try {
+    const res = await scanParisTargets(visible, ac.signal);
+    if (ac.signal.aborted) return;
+    const items = res.items || [];
+    if (resultsEl) {
+      const summaryHtml = `<div class="pat-scan-summary">${formatIntFr(res.target_matches || 0)} cible(s) prioritaire(s) · ${formatIntFr(res.zero_pc_count || 0)} avec 0 PC · ${formatIntFr(res.old_pc_count || 0)} avec PC ancien (sur ${res.scanned || 0})</div>`;
+      const cardsHtml = items
+        .map((it, idx) => {
+          const pcTxt =
+            it.pc_status === "zero_pc"
+              ? "0 PC historique"
+              : it.pc_status === "single_old_pc"
+              ? `1 PC ancien (${it.last_pc_year || "—"})`
+              : it.pc_status === "old_pc_only"
+              ? `${it.pc_count} PC anciens (${it.last_pc_year || "—"})`
+              : `${it.pc_count} PC (dernier ${it.last_pc_year || "—"})`;
+          const kind = it.is_indivision
+            ? `Indivision (${it.direct_owners_count} PM)`
+            : it.primary_droit_group === "demembrement"
+            ? "Usufruit/NP"
+            : it.base_category === "sci"
+            ? "SCI mono"
+            : it.primary_forme || "PM";
+          return `
+            <button type="button" class="pat-scan-item ${it.target_match ? "pat-scan-item--target" : ""}" data-scan-idx="${idx}">
+              <span class="pat-scan-item-title">${escapeHtml(it.primary_owner || it.parcel_id)}</span>
+              <span class="pat-scan-item-sub">${escapeHtml(kind)} · <strong>${escapeHtml(pcTxt)}</strong>${it.surface_m2 ? ` · ${formatIntFr(it.surface_m2)} m²` : ""}</span>
+              <span class="pat-scan-item-sub">${escapeHtml(it.address || it.parcel_id)}</span>
+            </button>
+          `;
+        })
+        .join("");
+      resultsEl.innerHTML = `${summaryHtml}${cardsHtml}`;
+      resultsEl.querySelectorAll("[data-scan-idx]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const target = items[Number(el.dataset.scanIdx)];
+          if (!target) return;
+          mapApi?.flyTo({ lon: target.lon, lat: target.lat, zoom: Math.max(state.zoom, 17.2) });
+          inspectParcel({ parcelId: target.parcel_id, lon: target.lon, lat: target.lat, initialTab: "paris" });
+        });
+      });
+    }
+  } catch (err) {
+    if (err.name === "AbortError") return;
+    showToast(`Erreur scan Paris Open Data : ${err.message}`);
+  } finally {
+    if (btn) {
+      btn.disabled = !isParisScope();
+      btn.textContent = "Scanner cibles SCI / Indiv. × 0 ou 1 PC";
+    }
+  }
+}
+
 function scheduleDataRefresh(delayMs = 260) {
   clearTimeout(refreshTimer);
   refreshTimer = setTimeout(() => {
@@ -273,6 +411,7 @@ function scheduleDataRefresh(delayMs = 260) {
       state.zoom >= 13.5 && state.commCode ? `Commune ${state.commCode}` : "Zoomer sur une commune";
     loadCommuneMajic();
     loadAreaCompanies();
+    loadParisRecentLayer();
   }, delayMs);
 }
 
@@ -299,14 +438,14 @@ function openDrawerForProfile(profile) {
   });
 }
 
-async function inspectParcel({ parcelId, altParcelId = null, lon = null, lat = null }) {
+async function inspectParcel({ parcelId, altParcelId = null, lon = null, lat = null, initialTab = "owners" }) {
   if (!parcelId) return;
   if (parcelAbort) parcelAbort.abort();
   const ac = new AbortController();
   parcelAbort = ac;
 
   state.activeParcelId = parcelId;
-  state.activeTab = "owners";
+  state.activeTab = initialTab || "owners";
   mapApi?.setSelectedParcel([parcelId, altParcelId].filter(Boolean));
   openDrawerForProfile(null);
   syncUrl();
@@ -357,6 +496,50 @@ function inspectCompanyCluster({ idx }) {
       companies: (cl.companies || []).length,
       people: (cl.companies || []).reduce((s, c) => s + (c.dirigeants_physiques?.length || 0), 0),
       permits: 0,
+    },
+  });
+}
+
+function inspectParisPermitPoint({ idx }) {
+  const it = state.lastParisRecents[idx];
+  if (!it) return;
+  state.activeTab = "paris";
+  openDrawerForProfile({
+    parcel_id: null,
+    address: it.adresse || it.nom_dossier,
+    address_hint: `${it.type_dossier || "Paris < 6 mois"} · ${it.demandeur || "Demandeur non publié"}`,
+    found_majic: false,
+    held_since_2019: false,
+    owners: [],
+    companies_at_address: [],
+    linked_people: [],
+    permits: [],
+    paris_urbanisme: {
+      is_paris: true,
+      address: it.adresse ? { label: it.adresse } : null,
+      diagnostic: {
+        address_used: it.adresse || null,
+        pc_status: it.is_pc ? "recent_pc" : "zero_pc",
+        pc_status_label: it.type_dossier || "Dossier récent < 6 mois",
+        pc_count: it.is_pc ? 1 : 0,
+        historic_total: 0,
+        recent_total: 1,
+        target_match: false,
+        verdict: `${it.type_dossier || "Dossier < 6 mois"} · Demandeur : ${it.demandeur || "Non publié"}`,
+      },
+      recent_permits: [it],
+      historic_permits: [],
+      source_urls: {
+        recents: "https://opendata.paris.fr/explore/assets/dossiers-recents-durbanisme/",
+        historique: "https://opendata.paris.fr/explore/assets/autorisations-durbanisme-h/view/",
+      },
+    },
+    counts: {
+      owners: 0,
+      companies: 0,
+      people: 0,
+      permits: 0,
+      paris_urbanisme: 1,
     },
   });
 }
@@ -484,6 +667,19 @@ function bindEvents() {
     mapApi?.setCompaniesVisible(state.inpiVisible);
     if (state.inpiVisible) loadAreaCompanies();
   });
+  document.getElementById("chk-layer-paris-recent")?.addEventListener("change", (ev) => {
+    state.parisRecentVisible = ev.target.checked;
+    mapApi?.setParisRecentVisible(state.parisRecentVisible);
+    loadParisRecentLayer();
+  });
+  document.getElementById("chk-paris-recent-pc")?.addEventListener("change", () => {
+    loadParisRecentLayer();
+  });
+  document.getElementById("inp-paris-recent-q")?.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(loadParisRecentLayer, 350);
+  });
+  document.getElementById("btn-paris-scan-targets")?.addEventListener("click", runParisTargetScan);
   document.getElementById("chk-layer-permits")?.addEventListener("change", (ev) => {
     state.permitsVisible = ev.target.checked;
     mapApi?.setPermitsVisible(state.permitsVisible);
@@ -543,6 +739,7 @@ function init() {
     },
     onClickParcel: inspectParcel,
     onClickCompanyCluster: inspectCompanyCluster,
+    onClickParisPermit: inspectParisPermitPoint,
   });
 
   if (state.activeParcelId) {

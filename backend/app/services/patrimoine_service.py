@@ -27,6 +27,7 @@ from app.clients.parcel_owners_client import (
     classify_owner_category,
     parse_parcel_ref,
 )
+from app.clients.paris_urbanisme_client import ParisUrbanismeClient, is_paris_comm_code
 from app.core.config import FPMU_DATASET_URL, RNE_API_BASE
 from app.core.utils import clean_siren, strip_accents_lower
 from app.schemas.filters import ProjectSearchParams
@@ -217,12 +218,14 @@ class PatrimoineService:
         geo_client: GeoClient,
         map_store: MapGeoStore,
         map_service: MapService,
+        paris_client: ParisUrbanismeClient | None = None,
     ) -> None:
         self.parcel_owners_client = parcel_owners_client
         self.inpi_client = inpi_client
         self.geo_client = geo_client
         self.map_store = map_store
         self.map_service = map_service
+        self.paris_client = paris_client
         self._http: httpx.AsyncClient | None = None
         self._rne_meta_cache: dict[str, dict[str, Any]] = {}
         self._rne_sem = asyncio.Semaphore(3)
@@ -816,6 +819,33 @@ class PatrimoineService:
             for dp in comp.get("dirigeants_physiques") or []:
                 _add_person(dp, comp["denomination"], comp["siren"], "Société à l'adresse")
 
+        # Enrichissement spécifique Paris Open Data v2.1 (< 6 mois nommés + historique PC)
+        paris_urbanisme: dict[str, Any] | None = None
+        if self.paris_client is not None and is_paris_comm_code(ref["comm_code"]):
+            try:
+                paris_urbanisme = await self.paris_client.inspect_paris_parcel(
+                    comm_code=ref["comm_code"],
+                    lon=resolved_lon,
+                    lat=resolved_lat,
+                    address_hint=address_hint,
+                    majic_owners=enriched_owners,
+                )
+                if (
+                    not address_hint
+                    and isinstance(paris_urbanisme, dict)
+                    and isinstance(paris_urbanisme.get("address"), dict)
+                ):
+                    address_hint = paris_urbanisme["address"].get("label")
+            except Exception as exc:
+                logger.warning("Paris Open Data inspection failed for %s: %s", ref["parcel_id"], exc)
+
+        paris_count = (
+            len(paris_urbanisme.get("recent_permits") or [])
+            + len(paris_urbanisme.get("historic_permits") or [])
+            if isinstance(paris_urbanisme, dict)
+            else 0
+        )
+
         return {
             "parcel_id": ref["parcel_id"],
             "comm_code": ref["comm_code"],
@@ -834,11 +864,13 @@ class PatrimoineService:
             "companies_at_address": companies_at_address,
             "linked_people": linked_people,
             "permits": permits,
+            "paris_urbanisme": paris_urbanisme,
             "counts": {
                 "owners": len(enriched_owners),
                 "companies": len(companies_at_address),
                 "people": len(linked_people),
                 "permits": len(permits),
+                "paris_urbanisme": paris_count,
             },
         }
 

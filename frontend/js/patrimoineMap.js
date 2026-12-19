@@ -56,6 +56,10 @@ function buildPatrimoineStyle() {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
       },
+      "paris-recent": {
+        type: "geojson",
+        data: { type: "FeatureCollection", features: [] },
+      },
     },
     layers: [
       {
@@ -359,6 +363,42 @@ function buildPatrimoineStyle() {
           "text-color": "#ffffff",
         },
       },
+      {
+        id: "paris-recent-circle",
+        type: "circle",
+        source: "paris-recent",
+        paint: {
+          "circle-radius": [
+            "case",
+            ["boolean", ["get", "is_pc"], false],
+            9,
+            6.5,
+          ],
+          "circle-color": [
+            "case",
+            ["boolean", ["get", "is_pc"], false],
+            "#dc2626",
+            "#f97316",
+          ],
+          "circle-stroke-width": 2,
+          "circle-stroke-color": "#ffffff",
+          "circle-opacity": 0.94,
+        },
+      },
+      {
+        id: "paris-recent-label",
+        type: "symbol",
+        source: "paris-recent",
+        layout: {
+          "text-field": ["get", "short_type"],
+          "text-font": ["Noto Sans Bold"],
+          "text-size": 8.5,
+          "text-allow-overlap": true,
+        },
+        paint: {
+          "text-color": "#ffffff",
+        },
+      },
     ],
   };
 }
@@ -370,6 +410,7 @@ export function createPatrimoineMap({
   onCameraChange,
   onClickParcel,
   onClickCompanyCluster,
+  onClickParisPermit,
 }) {
   const maplibregl = globalThis.maplibregl;
   if (!maplibregl) {
@@ -536,6 +577,108 @@ export function createPatrimoineMap({
     src.setData({ type: "FeatureCollection", features });
   }
 
+  function setParisRecentGeoJson(items = []) {
+    const src = map.getSource?.("paris-recent");
+    if (!src) return;
+    const features = [];
+    items.forEach((it, idx) => {
+      const lon = Number(it.lon);
+      const lat = Number(it.lat);
+      if (!Number.isFinite(lon) || !Number.isFinite(lat)) return;
+      const nom = String(it.nom_dossier || "").toUpperCase();
+      const shortType = it.is_pc
+        ? "PC"
+        : nom.startsWith("PD")
+        ? "PD"
+        : nom.startsWith("PA")
+        ? "PA"
+        : "DP";
+      features.push({
+        type: "Feature",
+        id: idx + 1,
+        geometry: { type: "Point", coordinates: [lon, lat] },
+        properties: {
+          parisIdx: idx,
+          nom_dossier: it.nom_dossier || "",
+          type_dossier: it.type_dossier || "",
+          short_type: shortType,
+          is_pc: Boolean(it.is_pc),
+          demandeur: it.demandeur || "Demandeur non publié",
+          adresse: it.adresse || "",
+          date_depot: it.date_depot || "",
+          etat: it.etat || "",
+          objet: (it.objet || "").slice(0, 110),
+        },
+      });
+    });
+    src.setData({ type: "FeatureCollection", features });
+  }
+
+  function computeFeatureCentroid(geom) {
+    if (!geom) return null;
+    const ring =
+      geom.type === "Polygon"
+        ? geom.coordinates?.[0]
+        : geom.type === "MultiPolygon"
+        ? geom.coordinates?.[0]?.[0]
+        : null;
+    if (!Array.isArray(ring) || ring.length === 0) return null;
+    let sx = 0;
+    let sy = 0;
+    let n = 0;
+    for (const pt of ring) {
+      if (Array.isArray(pt) && Number.isFinite(pt[0]) && Number.isFinite(pt[1])) {
+        sx += pt[0];
+        sy += pt[1];
+        n += 1;
+      }
+    }
+    return n > 0 ? { lon: sx / n, lat: sy / n } : null;
+  }
+
+  function getVisibleMatchedParcels(maxCount = 20) {
+    if (!styleReady || !map.getLayer("cadastre-parcelles-fill")) return [];
+    const feats = map.queryRenderedFeatures({ layers: ["cadastre-parcelles-fill"] });
+    const seen = new Set();
+    const candidates = [];
+    for (const f of feats) {
+      const pid = String(f.properties?.id || f.id || "").trim().toUpperCase();
+      if (!pid || !pid.startsWith("75")) continue;
+      const meta = parcelMetaById.get(pid);
+      if (!meta || seen.has(meta.parcel_id)) continue;
+      if (meta.primary_droit_group === "gestionnaire") continue;
+      const c = computeFeatureCentroid(f.geometry);
+      if (!c) continue;
+      seen.add(meta.parcel_id);
+      const prio =
+        meta.primary_droit_group === "demembrement"
+          ? 0
+          : meta.base_category === "sci" && meta.direct_owners_count === 1
+          ? 1
+          : meta.is_indivision
+          ? 2
+          : meta.base_category === "sci"
+          ? 3
+          : 4;
+      candidates.push({
+        prio,
+        parcel_id: meta.parcel_id,
+        lon: c.lon,
+        lat: c.lat,
+        primary_owner: meta.primary_owner || null,
+        primary_siren: meta.primary_siren || null,
+        primary_forme: meta.primary_forme || null,
+        base_category: meta.base_category || null,
+        primary_droit_group: meta.primary_droit_group || "pleine_propriete",
+        direct_owners_count: Number(meta.direct_owners_count || 1),
+        is_indivision: Boolean(meta.is_indivision),
+        surface_m2: meta.surface_m2 ?? null,
+      });
+    }
+    candidates.sort((a, b) => a.prio - b.prio || (b.surface_m2 || 0) - (a.surface_m2 || 0));
+    return candidates.slice(0, maxCount).map(({ prio: _omit, ...rest }) => rest);
+  }
+
   function setLayerVisible(layerIds, visible) {
     if (!styleReady) return;
     const val = visible ? "visible" : "none";
@@ -595,6 +738,25 @@ export function createPatrimoineMap({
       return;
     }
     const canvas = map.getCanvas?.();
+    const parisHits = map.getLayer("paris-recent-circle")
+      ? map.queryRenderedFeatures(
+          [[e.point.x - 7, e.point.y - 7], [e.point.x + 7, e.point.y + 7]],
+          { layers: ["paris-recent-circle"] }
+        )
+      : [];
+    if (parisHits.length > 0) {
+      const props = parisHits[0].properties || {};
+      if (canvas) canvas.style.cursor = "pointer";
+      showTooltip(
+        e.point,
+        `<div style="color:#fdba74;font-size:10px;font-weight:700;">PARIS &lt; 6 MOIS · ${escapeHtml(props.type_dossier || props.short_type || "")}</div>
+         <div><strong>${escapeHtml(props.demandeur || "Demandeur non publié")}</strong></div>
+         <div style="font-size:10.5px;">${escapeHtml(props.adresse || "")}${props.date_depot ? ` · ${escapeHtml(props.date_depot)}` : ""}</div>
+         ${props.objet ? `<div style="color:#cbd5e1;font-size:10px;margin-top:2px;">${escapeHtml(props.objet)}</div>` : ""}`
+      );
+      return;
+    }
+
     const compHits = map.queryRenderedFeatures(
       [[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]],
       { layers: ["pat-companies-circle"] }
@@ -654,6 +816,18 @@ export function createPatrimoineMap({
 
   map.on("click", (e) => {
     if (destroyed || !styleReady) return;
+    const parisHits = map.getLayer("paris-recent-circle")
+      ? map.queryRenderedFeatures(
+          [[e.point.x - 8, e.point.y - 8], [e.point.x + 8, e.point.y + 8]],
+          { layers: ["paris-recent-circle"] }
+        )
+      : [];
+    if (parisHits.length > 0) {
+      const idx = Number(parisHits[0].properties?.parisIdx);
+      onClickParisPermit?.({ idx, lon: e.lngLat.lng, lat: e.lngLat.lat });
+      return;
+    }
+
     const compHits = map.queryRenderedFeatures(
       [[e.point.x - 8, e.point.y - 8], [e.point.x + 8, e.point.y + 8]],
       { layers: ["pat-companies-circle"] }
@@ -693,6 +867,11 @@ export function createPatrimoineMap({
     setCompaniesVisible(vis) {
       setLayerVisible(["pat-companies-circle", "pat-companies-label"], vis);
     },
+    setParisRecentGeoJson,
+    setParisRecentVisible(vis) {
+      setLayerVisible(["paris-recent-circle", "paris-recent-label"], vis);
+    },
+    getVisibleMatchedParcels,
     setPermitsVisible(vis) {
       setLayerVisible(["pat-sitadel-permits"], vis);
     },

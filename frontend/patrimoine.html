@@ -201,7 +201,33 @@
           </label>
         </section>
 
-        <!-- Couche 3 : Overlays additionnels -->
+        <!-- Couche 3 : Spécifique Paris Open Data v2.1 (< 6 mois nommés + Historique PC × Majic) -->
+        <section class="pat-section pat-section--paris" id="pat-paris-section">
+          <div class="pat-section-head">
+            <span class="pat-layer-swatch pat-layer-swatch--paris"></span>
+            <h2>Paris Open Data · Urba</h2>
+            <label class="pat-eye-toggle" title="Afficher/masquer les dossiers Paris < 6 mois (demandeurs nommés)">
+              <input type="checkbox" id="chk-layer-paris-recent" checked />
+              <span>ON</span>
+            </label>
+          </div>
+          <p class="pat-paris-hint" id="pat-paris-hint">
+            Actif sur Paris (75) : noms sur permis &lt; 6 mois + historique PC croisé Majic.
+          </p>
+          <label class="pat-chk">
+            <input type="checkbox" id="chk-paris-recent-pc" />
+            <span>PC uniquement (&lt; 6 mois)</span>
+          </label>
+          <div class="pat-field">
+            <input type="search" id="inp-paris-recent-q" placeholder="Filtrer demandeur / rue (&lt; 6 mois)…" />
+          </div>
+          <button type="button" class="btn-pm btn-pm--primary pat-paris-scan-btn" id="btn-paris-scan-targets">
+            Scanner cibles SCI / Indiv. × 0 ou 1 PC
+          </button>
+          <div id="pat-paris-scan-results" class="pat-scan-list hidden"></div>
+        </section>
+
+        <!-- Couche 4 : Overlays additionnels -->
         <section class="pat-section">
           <div class="pat-section-head">
             <h2>Couches complémentaires</h2>
@@ -275,6 +301,7 @@
           <div class="pat-legend-item"><span class="pat-swatch" style="background:#64748b"></span><span>Public / HLM / Assoc.</span></div>
           <div class="pat-legend-item"><span class="pat-swatch" style="background:rgba(168,85,247,0.45);border-color:#9333ea"></span><span>Syndic / Gestionnaire (S/G/SYCO)</span></div>
           <div class="pat-legend-item"><span class="pat-legend-dot" style="background:#7c3aed"></span><span>Sociétés à l'adresse (INPI)</span></div>
+          <div class="pat-legend-item"><span class="pat-legend-dot" style="background:#f97316"></span><span>Paris &lt; 6 mois (nommé)</span></div>
         </div>
       </div>
 
@@ -298,10 +325,11 @@
         </div>
 
         <div class="pat-drawer-tabs" id="pat-drawer-tabs" role="tablist">
-          <button type="button" class="pat-tab active" data-tab="owners">Propriétaires (<span id="ptc-owners">0</span>)</button>
+          <button type="button" class="pat-tab active" data-tab="owners">Proprio. (<span id="ptc-owners">0</span>)</button>
           <button type="button" class="pat-tab" data-tab="companies">Sociétés (<span id="ptc-companies">0</span>)</button>
-          <button type="button" class="pat-tab" data-tab="people">Dirigeants (<span id="ptc-people">0</span>)</button>
-          <button type="button" class="pat-tab" data-tab="permits">Permis (<span id="ptc-permits">0</span>)</button>
+          <button type="button" class="pat-tab" data-tab="people">Dirig. (<span id="ptc-people">0</span>)</button>
+          <button type="button" class="pat-tab" data-tab="permits">Sitadel (<span id="ptc-permits">0</span>)</button>
+          <button type="button" class="pat-tab pat-tab--paris hidden" data-tab="paris" id="pat-tab-paris">Paris (<span id="ptc-paris">0</span>)</button>
         </div>
 
         <div class="pat-drawer-body" id="pat-drawer-body"></div>
