@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patrimoine &amp; Sociétés — Sitadel Explorer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21h18'/%3E%3Cpath d='M5 21V7l8-4v18'/%3E%3Cpath d='M19 21V11l-6-4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/results.css" />
+  <link rel="stylesheet" href="/css/detail.css" />
+  <link rel="stylesheet" href="/css/detail-governance.css" />
+  <link rel="stylesheet" href="/css/patrimoine.css" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+</head>
+<body class="pat-page">
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-mark brand-mark--pat" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><circle cx="12" cy="11" r="1.5"/>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-title">Sitadel Explorer</span>
+            <span class="brand-sub">Patrimoine parcellaire &amp; Sociétés INPI · <strong id="pat-commune-badge">Zoomer sur une commune</strong></span>
+          </div>
+        </div>
+
+        <nav class="app-nav" aria-label="Navigation principale">
+          <a class="app-nav-link" href="/" id="nav-link-explorer">Explorateur</a>
+          <a class="app-nav-link" href="/suivi-actualisation" id="nav-link-updates">Suivi actualisation</a>
+          <a class="app-nav-link" href="/carte" id="nav-link-carte">Carte</a>
+          <a class="app-nav-link active" href="/patrimoine" id="nav-link-patrimoine">Patrimoine</a>
+        </nav>
+
+        <div class="pat-presets" role="group" aria-label="Filtres rapides patrimoine">
+          <button type="button" class="pat-preset-btn" data-preset="sci_10" id="preset-sci-10">
+            <span class="pat-dot pat-dot--sci-old"></span> SCI ≥ 10 ans
+          </button>
+          <button type="button" class="pat-preset-btn" data-preset="sci_all" id="preset-sci-all">
+            <span class="pat-dot pat-dot--sci"></span> SCI / SCCV
+          </button>
+          <button type="button" class="pat-preset-btn" data-preset="private" id="preset-private">
+            <span class="pat-dot pat-dot--societe"></span> Sociétés privées
+          </button>
+          <button type="button" class="pat-preset-btn" data-preset="permits" id="preset-permits">
+            <span class="pat-dot pat-dot--permit"></span> Avec permis
+          </button>
+          <button type="button" class="pat-preset-btn" data-preset="all" id="preset-all">
+            Tout Majic + INPI
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="pat-workspace">
+    <!-- Panneau gauche style Pappers Immobilier -->
+    <aside class="pat-sidebar" id="pat-sidebar" aria-label="Filtres Patrimoine et Sociétés">
+      <div class="pat-sidebar-head">
+        <div>
+          <h1 class="pat-sidebar-title">Filtres parcellaires</h1>
+          <p class="pat-sidebar-sub">Majic personnes morales × RNE / INPI</p>
+        </div>
+        <button type="button" class="pat-collapse-btn" id="btn-toggle-pat-sidebar" title="Replier / afficher les filtres">
+          &lsaquo;
+        </button>
+      </div>
+
+      <div class="pat-kpi-card" id="pat-kpi-card">
+        <div class="pat-kpi-grid">
+          <div class="pat-kpi-box">
+            <span class="pat-kpi-val" id="kpi-majic-count">—</span>
+            <span class="pat-kpi-lbl">Parcelles Majic</span>
+          </div>
+          <div class="pat-kpi-box">
+            <span class="pat-kpi-val" id="kpi-sci-count">—</span>
+            <span class="pat-kpi-lbl">SCI / SCCV</span>
+          </div>
+          <div class="pat-kpi-box">
+            <span class="pat-kpi-val" id="kpi-inpi-count">—</span>
+            <span class="pat-kpi-lbl">Sociétés INPI</span>
+          </div>
+        </div>
+        <div class="pat-kpi-note" id="pat-status-note">
+          Zoomez sur une commune (z ≥ 14) ou choisissez un raccourci ci-contre.
+        </div>
+      </div>
+
+      <div class="pat-sidebar-body">
+        <!-- Couche 1 : Parcelles Majic -->
+        <section class="pat-section">
+          <div class="pat-section-head">
+            <span class="pat-layer-swatch pat-layer-swatch--majic"></span>
+            <h2>Parcelles Majic (PM identifiées)</h2>
+            <label class="pat-eye-toggle" title="Afficher/masquer les parcelles Majic">
+              <input type="checkbox" id="chk-layer-majic" checked />
+              <span>ON</span>
+            </label>
+          </div>
+
+          <div class="pat-check-grid">
+            <label class="pat-chk"><input type="checkbox" name="majic_type" value="sci" checked /> <span class="pat-dot pat-dot--sci"></span> SCI (6540)</label>
+            <label class="pat-chk"><input type="checkbox" name="majic_type" value="sccv" checked /> <span class="pat-dot pat-dot--sccv"></span> SCCV (6541)</label>
+            <label class="pat-chk"><input type="checkbox" name="majic_type" value="societe" checked /> <span class="pat-dot pat-dot--societe"></span> Autres sociétés</label>
+            <label class="pat-chk"><input type="checkbox" name="majic_type" value="public" checked /> <span class="pat-dot pat-dot--public"></span> Public / HLM</label>
+          </div>
+
+          <div class="pat-sub-row">
+            <label class="pat-chk"><input type="checkbox" id="chk-src-parcelles" checked /> Terrain (parcelles)</label>
+            <label class="pat-chk"><input type="checkbox" id="chk-src-locaux" checked /> Bâti (locaux)</label>
+          </div>
+
+          <div class="pat-field">
+            <label for="sel-majic-min-age">Ancienneté société propriétaire (RNE / INPI)</label>
+            <select id="sel-majic-min-age">
+              <option value="">Toutes les anciennetés</option>
+              <option value="5">≥ 5 ans</option>
+              <option value="10">≥ 10 ans</option>
+              <option value="15">≥ 15 ans</option>
+              <option value="20">≥ 20 ans</option>
+            </select>
+          </div>
+
+          <label class="pat-chk pat-chk--highlight">
+            <input type="checkbox" id="chk-held-2019" />
+            <span>Détenue depuis ≤ 2019 (comparaison Majic 2019 → 2026)</span>
+          </label>
+
+          <label class="pat-chk">
+            <input type="checkbox" id="chk-with-permits" />
+            <span>Uniquement avec permis Sitadel indexé</span>
+          </label>
+
+          <div class="pat-field-row">
+            <div class="pat-field">
+              <label for="inp-min-surface">Surface min (m²)</label>
+              <input type="number" id="inp-min-surface" min="0" placeholder="ex. 200" />
+            </div>
+            <div class="pat-field">
+              <label for="inp-max-surface">Surface max (m²)</label>
+              <input type="number" id="inp-max-surface" min="0" placeholder="ex. 5000" />
+            </div>
+          </div>
+
+          <div class="pat-field">
+            <label for="inp-owner-query">Filtrer par nom ou SIREN propriétaire</label>
+            <input type="search" id="inp-owner-query" placeholder="ex. SCI, FONCIERE, 478535735…" />
+          </div>
+        </section>
+
+        <!-- Couche 2 : Sociétés par adresse (RNE/INPI) -->
+        <section class="pat-section">
+          <div class="pat-section-head">
+            <span class="pat-layer-swatch pat-layer-swatch--inpi"></span>
+            <h2>Sociétés par adresse (RNE / INPI)</h2>
+            <label class="pat-eye-toggle" title="Afficher/masquer les sociétés INPI par adresse">
+              <input type="checkbox" id="chk-layer-inpi" checked />
+              <span>ON</span>
+            </label>
+          </div>
+
+          <div class="pat-check-grid">
+            <label class="pat-chk"><input type="checkbox" name="inpi_type" value="sci" checked /> SCI (6540)</label>
+            <label class="pat-chk"><input type="checkbox" name="inpi_type" value="sccv" checked /> SCCV (6541)</label>
+            <label class="pat-chk"><input type="checkbox" name="inpi_type" value="societe" checked /> SAS / SARL / SA</label>
+            <label class="pat-chk"><input type="checkbox" name="inpi_type" value="ei" /> Entr. indiv.</label>
+            <label class="pat-chk"><input type="checkbox" name="inpi_type" value="public" /> Public / Assoc.</label>
+          </div>
+
+          <div class="pat-field">
+            <label for="sel-inpi-min-age">Ancienneté création INPI</label>
+            <select id="sel-inpi-min-age">
+              <option value="">Toutes les anciennetés</option>
+              <option value="5">≥ 5 ans</option>
+              <option value="10">≥ 10 ans</option>
+              <option value="15">≥ 15 ans</option>
+              <option value="20">≥ 20 ans</option>
+            </select>
+          </div>
+
+          <label class="pat-chk">
+            <input type="checkbox" id="chk-inpi-active" checked />
+            <span>Entreprises actives uniquement</span>
+          </label>
+        </section>
+
+        <!-- Couche 3 : Overlays additionnels -->
+        <section class="pat-section">
+          <div class="pat-section-head">
+            <h2>Couches complémentaires</h2>
+          </div>
+          <label class="pat-chk">
+            <input type="checkbox" id="chk-layer-permits" />
+            <span>Afficher les permis Sitadel (tuiles MVT)</span>
+          </label>
+          <label class="pat-chk">
+            <input type="checkbox" id="chk-layer-parcel-labels" checked />
+            <span>Numéros de parcelles cadastrales</span>
+          </label>
+        </section>
+      </div>
+
+      <div class="pat-sidebar-foot">
+        <button type="button" class="btn-pm btn-pm--secondary pat-reset-btn" id="btn-pat-reset">
+          Réinitialiser les filtres
+        </button>
+      </div>
+    </aside>
+
+    <!-- Bouton de réouverture quand sidebar repliée -->
+    <button type="button" class="pat-expand-btn hidden" id="btn-expand-pat-sidebar" title="Afficher les filtres">
+      Filtres &rsaquo;
+    </button>
+
+    <!-- Carte principale MapLibre GL JS -->
+    <main class="pat-map-col">
+      <div id="patrimoine-map" aria-label="Carte parcellaire Majic et sociétés INPI"></div>
+      <div id="pat-tooltip" class="pat-tooltip hidden" role="status"></div>
+
+      <!-- Barre de recherche unifiée style Pappers -->
+      <div class="pat-search-wrap">
+        <div class="pat-search-box">
+          <span class="pat-search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input
+            type="search"
+            id="pat-search-input"
+            placeholder="Rechercher une adresse, une entreprise (SIREN / nom), une commune ou parcelle…"
+            autocomplete="off"
+          />
+          <button type="button" class="pat-search-clear hidden" id="pat-search-clear" aria-label="Effacer">&times;</button>
+          <button type="button" class="pat-search-go" id="pat-search-go">Aller</button>
+        </div>
+        <div class="pat-search-suggestions hidden" id="pat-search-suggestions"></div>
+      </div>
+
+      <!-- Bandeau d'invitation au zoom + raccourcis villes -->
+      <div class="pat-zoom-banner hidden" id="pat-zoom-banner">
+        <span>Zoomez sur une commune (z ≥ 14) pour colorer les parcelles Majic et voir les sociétés par adresse.</span>
+        <div class="pat-quick-cities">
+          <button type="button" data-fly="45.7605,4.8322,16.2,69382">Lyon 2e</button>
+          <button type="button" data-fly="48.8738,2.3095,16.2,75108">Paris 8e</button>
+          <button type="button" data-fly="44.8412,-0.5795,16.2,33063">Bordeaux</button>
+          <button type="button" data-fly="47.2184,-1.5536,16.2,44109">Nantes</button>
+        </div>
+      </div>
+
+      <!-- Légende compacte bas-gauche -->
+      <div class="pat-legend-card" id="pat-legend-card">
+        <div class="pat-legend-title">Légende parcellaire</div>
+        <div class="pat-legend-grid">
+          <div class="pat-legend-item"><span class="pat-swatch" style="background:#d97706"></span><span>SCI ≥ 10 ans / ≤ 2019</span></div>
+          <div class="pat-legend-item"><span class="pat-swatch" style="background:#10b981"></span><span>SCI (&lt; 10 ans)</span></div>
+          <div class="pat-legend-item"><span class="pat-swatch" style="background:#0d9488"></span><span>SCCV</span></div>
+          <div class="pat-legend-item"><span class="pat-swatch" style="background:#2563eb"></span><span>Autre société privée</span></div>
+          <div class="pat-legend-item"><span class="pat-swatch" style="background:#64748b"></span><span>Public / HLM / Assoc.</span></div>
+          <div class="pat-legend-item"><span class="pat-legend-dot" style="background:#7c3aed"></span><span>Sociétés à l'adresse (INPI)</span></div>
+        </div>
+      </div>
+
+      <!-- Vignette 50x50 Plan <-> Satellite IGN -->
+      <button type="button" class="pat-basemap-toggle" id="btn-pat-basemap" title="Basculer Plan / Satellite IGN">
+        <span class="basemap-thumb" aria-hidden="true">
+          <svg viewBox="0 0 50 50"><rect width="50" height="50" fill="#1e3a2f"/><path d="M0 32 L18 22 L34 30 L50 18 L50 50 L0 50 Z" fill="#2d5a43"/><path d="M6 8 L22 14 L30 4 L46 12" stroke="#4d7c5f" stroke-width="2" fill="none"/></svg>
+        </span>
+        <span class="basemap-label" id="pat-basemap-label">Satellite</span>
+      </button>
+
+      <!-- Tiroir droit fiche parcelle unifiée (style Pappers Immobilier) -->
+      <aside class="pat-drawer hidden" id="pat-drawer" aria-label="Fiche parcelle détaillée">
+        <div class="pat-drawer-head">
+          <div class="pat-drawer-titles">
+            <div class="pat-drawer-kicker" id="pat-drawer-kicker">Parcelle cadastrale</div>
+            <h2 id="pat-drawer-title">—</h2>
+            <div class="pat-drawer-sub" id="pat-drawer-sub">—</div>
+          </div>
+          <button type="button" class="btn-icon-close" id="btn-close-pat-drawer" aria-label="Fermer">&times;</button>
+        </div>
+
+        <div class="pat-drawer-tabs" id="pat-drawer-tabs" role="tablist">
+          <button type="button" class="pat-tab active" data-tab="owners">Propriétaires (<span id="ptc-owners">0</span>)</button>
+          <button type="button" class="pat-tab" data-tab="companies">Sociétés (<span id="ptc-companies">0</span>)</button>
+          <button type="button" class="pat-tab" data-tab="people">Dirigeants (<span id="ptc-people">0</span>)</button>
+          <button type="button" class="pat-tab" data-tab="permits">Permis (<span id="ptc-permits">0</span>)</button>
+        </div>
+
+        <div class="pat-drawer-body" id="pat-drawer-body"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modale Fiche Projet Exhaustive réutilisée pour les permis Sitadel -->
+  <div class="modal-backdrop hidden" id="detail-backdrop"></div>
+  <section class="detail-modal hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="detail-modal-nav">
+      <div class="detail-nav-left">
+        <button type="button" class="btn-nav-step" id="btn-prev-project" title="Projet précédent (←)">&larr; Précédent</button>
+        <span class="detail-nav-pos" id="detail-nav-pos">—</span>
+        <button type="button" class="btn-nav-step" id="btn-next-project" title="Projet suivant (→)">Suivant &rarr;</button>
+      </div>
+      <div class="detail-nav-right">
+        <button type="button" class="btn-agent-copy" id="btn-copy-agent-md" title="Copier la fiche synthèse prête pour Obsidian / Agent IA">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copier Fiche Synthèse (Markdown)</span>
+        </button>
+        <button type="button" class="btn-icon-close" id="btn-close-detail" aria-label="Fermer la fiche (Échap)">&times;</button>
+      </div>
+    </div>
+    <div class="detail-modal-body" id="detail-modal-body"></div>
+  </section>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script type="module" src="/js/patrimoineApp.js"></script>
+</body>
+</html>

@@ -137,3 +137,22 @@ export function fetchParcelOwners(
   }
   return requestJson(`/api/parcels/owners?${qs.toString()}`, { signal });
 }
+
+export function fetchPatrimoineCommune(commCode, queryString = "", signal) {
+  const suffix = queryString ? `?${queryString}` : "";
+  return requestJson(`/api/patrimoine/commune/${encodeURIComponent(commCode)}${suffix}`, { signal });
+}
+
+export function fetchPatrimoineCompanies(queryString, signal) {
+  return requestJson(`/api/patrimoine/companies?${queryString}`, { signal });
+}
+
+export function fetchPatrimoineParcel(parcelId, queryString = "", signal) {
+  const suffix = queryString ? `?${queryString}` : "";
+  return requestJson(`/api/patrimoine/parcel/${encodeURIComponent(parcelId)}${suffix}`, { signal });
+}
+
+export function fetchPatrimoineSearch(q, signal) {
+  const qs = new URLSearchParams({ q });
+  return requestJson(`/api/patrimoine/search?${qs.toString()}`, { signal });
+}

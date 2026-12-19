@@ -32,6 +32,7 @@ Ouvrir ensuite dans le navigateur :
 - **Explorateur Sitadel** : **http://127.0.0.1:8000**
 - **Suivi actualisation (nouveaux & modifiés entre millésimes)** : **http://127.0.0.1:8000/suivi-actualisation**
 - **Carte interactive & Parcellaire (tuiles MVT + UX explore.data.gouv.fr)** : **http://127.0.0.1:8000/carte**
+- **Patrimoine & Sociétés (style Pappers Immobilier : Majic PM + RNE/INPI + 2019)** : **http://127.0.0.1:8000/patrimoine**
 
 *(Le serveur FastAPI sert à la fois l'API REST `/api/*` et le frontend statique `sitadel-explorer/frontend/` avec en-tête `Cache-Control: no-cache` + `ETag` via `NoCacheStaticFiles`, sans étape de build JS ni contournement `?v=`.)*
 
@@ -132,6 +133,11 @@ sitadel-explorer/
 | `GET /api/map/search-geo?q=...` | Recherche géo unifiée : parcelle 14 car. (Géoplateforme), régions/départements COG, communes et adresses BAN |
 | `POST /api/map/hydrate` | Télécharge depuis DiDo (plafond 2 500 dossiers récents par appel), géocode et indexe dans `sitadel_map.db` |
 | `POST /api/map/upgrade-commune/{comm_code}` | Télécharge `cadastre-{comm}-parcelles.json.gz` (Etalab) et recale les permis de la commune sur leurs parcelles |
+| `GET /api/parcels/owners` | Vérifie les propriétaires personnes morales Majic (FPMU Parquet via DuckDB `httpfs`) d'une à 3 parcelles |
+| `GET /api/patrimoine/commune/{comm_code}` | Parcelles Majic filtrées par type (SCI/SCCV/sociétés/public), détention `≤ 2019`, ancienneté RNE `≥ N ans`, surface & permis |
+| `GET /api/patrimoine/companies` | Sociétés RNE/INPI autour d'un point (`/near_point`) groupées par adresse avec filtrage forme & ancienneté |
+| `GET /api/patrimoine/parcel/{parcel_id}` | Fiche parcelle unifiée (Majic + `≤ 2019` + sociétés INPI à l'adresse + dirigeants liés + permis Sitadel) |
+| `GET /api/patrimoine/search?q=...` | Recherche unifiée parcelles, adresses BAN, communes et entreprises RNE (nom ou SIREN) |
 
 ---
 

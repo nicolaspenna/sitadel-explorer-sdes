@@ -54,6 +54,10 @@ FPMU_PARCELLES_FALLBACK_URL: Final[str] = (
 FPMU_LOCAUX_FALLBACK_URL: Final[str] = (
     "https://static.data.gouv.fr/resources/fichiers-des-locaux-et-des-parcelles-des-personnes-morales-version-unifiee/20261117-165458/locaux-personnes-morales-latest.parquet"
 )
+FPMU_PARCELLES_2019_RESOURCE_ID: Final[str] = "be42c48f-37e6-4abc-9be4-744213004b53"
+FPMU_PARCELLES_2019_FALLBACK_URL: Final[str] = (
+    "https://static.data.gouv.fr/resources/fichiers-des-personnes-morales-unifies/20251028-093051/parcelles-personnes-morales-2019.parquet"
+)
 FPMU_CACHE_TTL_SECONDS: Final[int] = 7 * 86400
 
 VALID_DIDO_PAGE_SIZES: Final[tuple[int, ...]] = (10, 20, 50, 100)

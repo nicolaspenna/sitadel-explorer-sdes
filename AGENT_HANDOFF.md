@@ -37,6 +37,7 @@ URLs locales :
 - Explorateur principal : **`http://127.0.0.1:8000`** (`GET /health` ou `GET /api/health` pour vérifier l'état)
 - Suivi actualisation mensuelle : **`http://127.0.0.1:8000/suivi-actualisation`**
 - Carte interactive & Parcellaire : **`http://127.0.0.1:8000/carte`**
+- Patrimoine & Sociétés (style Pappers Immobilier) : **`http://127.0.0.1:8000/patrimoine`**
 
 ---
 
@@ -99,13 +100,15 @@ URLs locales :
 | `services/parcel_geocoder.py` | 418 | Normalisation parcellaire 14 car. (`COMM + préfixe + section + num`) et cascade hybride `parcel` (Etalab) → `address` (BAN) → `commune` (COG + arrondissements PLM) |
 | `services/map_geo_store.py` | 1617 | Stockage SQLite WAL + index R-Tree (`backend/data/sitadel_map.db`), compilateur SQL 100 % filtres + expansion PLM, échantillonnage grille tuiles (`z<=12`), choroplèthes, stats mensuelles/états, inspection au clic filtrée & upgrade cadastre |
 | `services/map_service.py` | 469 | Orchestrateur carte (`/api/map/*`), génération tuiles `.pbf`, recherche géo unifiée, hydratation DiDo à la demande (`MAP_ON_DEMAND_HYDRATE_LIMIT = 2500`), upgrade cadastre communal & indexation depuis `sitadel_updates.db` |
-| `api/routes/` | — | `metadata.py`, `projects.py`, `project_detail.py`, `company.py`, `updates.py` (`260` l.), `map.py` (`138` l. — `/map/status`, `/tiles/{z}/{x}/{y}.pbf`, `/choropleth`, `/stats`, `/inspect`, `/search-geo`, `/hydrate`, `/upgrade-commune/{comm_code}`) |
+| `clients/parcel_owners_client.py` | — | Interrogation DuckDB `httpfs` sur FPMU (`parcelles` + `locaux` + `2019`), résumé communal, détention `≤ 2019` et classification `sci`/`sccv`/`societe`/`public` |
+| `services/patrimoine_service.py` | — | Orchestrateur `/patrimoine` (parcelles Majic + RNE `date_creation`, sociétés `/near_point` groupées par adresse, fiche unifiée 4 onglets & recherche unifiée) |
+| `api/routes/` | — | `metadata.py`, `projects.py`, `project_detail.py`, `company.py`, `updates.py`, `map.py`, `parcels.py` (`/api/parcels/owners`), `patrimoine.py` (`/api/patrimoine/*`) |
 | `scripts/sync_updates.py` | 35 | Point d'entrée CLI pour capturer et archiver un différentiel de millésime dans `backend/data/sitadel_updates.db` |
 | `scripts/index_map_geo.py` | 85 | Point d'entrée CLI pour pré-indexer et géocoder les permis (`--from-updates`, `--years`, `--dep`, `--cadastre-commune`) dans `backend/data/sitadel_map.db` |
 
 ### Frontend (`sitadel-explorer/frontend/`)
 
-- **Pages HTML & fichiers racine déploiement** : `index.html` (Explorateur), `updates.html` (`/suivi-actualisation`), `carte.html` (`/carte`), `robots.txt` (`Disallow: /`), avec navigation croisée `.app-nav`. Racine projet : `Dockerfile`, `.dockerignore`, `.firebaserc` (`target: sitadel` -> `cyram-sitadel-sdes`) et `firebase.json` (rewrites `/api/**` et `/health` vers Cloud Run `europe-west1`).
+- **Pages HTML & fichiers racine déploiement** : `index.html` (Explorateur), `updates.html` (`/suivi-actualisation`), `carte.html` (`/carte`), `patrimoine.html` (`/patrimoine`), `robots.txt` (`Disallow: /`), avec navigation croisée `.app-nav` (4 onglets). Racine projet : `Dockerfile`, `.dockerignore`, `.firebaserc` (`target: sitadel` -> `cyram-sitadel-sdes`) et `firebase.json` (rewrites `/api/**` et `/health` vers Cloud Run `europe-west1`).
 - **CSS** : `tokens.css` (84), `layout.css` (404), `filters.css` (698), `results.css` (789), `detail.css` (688), `detail-governance.css` (240), `updates.css` (321), `map.css` (1010).
 - **JS (ES Modules natifs)** :
   - `api.js` (99) : appels `fetch` + `AbortSignal` vers `/api/*`, `/api/updates/*` et `/api/map/*`.

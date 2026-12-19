@@ -15,6 +15,7 @@ from app.api.routes import (
     map as map_routes,
     metadata,
     parcels as parcels_routes,
+    patrimoine as patrimoine_routes,
     project_detail,
     projects,
     updates,
@@ -30,6 +31,7 @@ from app.dictionaries.loader import DictionaryRegistry
 from app.services.detail_service import DetailService
 from app.services.map_geo_store import MapGeoStore
 from app.services.map_service import MapService
+from app.services.patrimoine_service import PatrimoineService
 from app.services.search_service import SearchService
 from app.services.updates_service import UpdatesService
 from app.services.updates_store import UpdatesStore
@@ -69,6 +71,14 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         geo_client=geo_client,
         store=map_store,
     )
+    patrimoine_service = PatrimoineService(
+        parcel_owners_client=parcel_owners_client,
+        inpi_client=inpi_client,
+        geo_client=geo_client,
+        map_store=map_store,
+        map_service=map_service,
+    )
+    await patrimoine_service.startup()
 
     app.state.registry = registry
     app.state.metadata_cache = registry.get_metadata_payload()
@@ -82,10 +92,12 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.updates_service = updates_service
     app.state.map_store = map_store
     app.state.map_service = map_service
+    app.state.patrimoine_service = patrimoine_service
 
     try:
         yield
     finally:
+        await patrimoine_service.shutdown()
         await updates_service.shutdown()
         await parcel_owners_client.shutdown()
         await geo_client.shutdown()
@@ -136,6 +148,7 @@ def create_app() -> FastAPI:
     app.include_router(updates.router, prefix="/api")
     app.include_router(map_routes.router, prefix="/api")
     app.include_router(parcels_routes.router, prefix="/api")
+    app.include_router(patrimoine_routes.router, prefix="/api")
 
     @app.get("/health", include_in_schema=False)
     async def health_shortcut() -> dict[str, str]:
@@ -171,6 +184,13 @@ def create_app() -> FastAPI:
         async def serve_map_page() -> FileResponse:
             return FileResponse(
                 str(FRONTEND_DIR / "carte.html"),
+                headers={"Cache-Control": "no-cache"},
+            )
+
+        @app.get("/patrimoine", include_in_schema=False)
+        async def serve_patrimoine_page() -> FileResponse:
+            return FileResponse(
+                str(FRONTEND_DIR / "patrimoine.html"),
                 headers={"Cache-Control": "no-cache"},
             )
 

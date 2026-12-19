@@ -25,6 +25,8 @@ from app.core.config import (
     FPMU_DATASET_URL,
     FPMU_LOCAUX_FALLBACK_URL,
     FPMU_LOCAUX_RESOURCE_ID,
+    FPMU_PARCELLES_2019_FALLBACK_URL,
+    FPMU_PARCELLES_2019_RESOURCE_ID,
     FPMU_PARCELLES_FALLBACK_URL,
     FPMU_PARCELLES_RESOURCE_ID,
 )
@@ -44,6 +46,53 @@ _PLM_EXPANSION: dict[str, tuple[str, ...]] = {
     "69123": tuple(f"69{i:03d}" for i in range(381, 390)),
     "13055": tuple(f"13{i:03d}" for i in range(201, 217)),
 }
+
+_PLM_ARR_TO_PARENT: dict[str, str] = {
+    arr: parent for parent, arrs in _PLM_EXPANSION.items() for arr in arrs
+}
+
+
+def classify_owner_category(
+    forme_juridique: str | None,
+    forme_juridique_abregee: str | None = None,
+    groupe_personne_code: str | None = None,
+) -> str:
+    """Classe une personne morale Majic en `sci`, `sccv`, `societe` ou `public`."""
+    fj = (str(forme_juridique).strip() if forme_juridique is not None else "")
+    abr = (str(forme_juridique_abregee).strip().upper() if forme_juridique_abregee is not None else "")
+    grp = (str(groupe_personne_code).strip() if groupe_personne_code is not None else "")
+
+    if fj == "6541":
+        return "sccv"
+    if fj == "6540" or abr == "SCI":
+        return "sci"
+    if grp in ("0", "1", "2", "3", "4", "5", "9") or fj.startswith(("4", "7", "9")):
+        return "public"
+    if fj.startswith(("5", "6")):
+        return "societe"
+    return "societe"
+
+
+def _build_parcel_ids(
+    code_insee: str,
+    prefixe: str | None,
+    section: str | None,
+    numero_parcelle: int | str | None,
+) -> tuple[str, str | None] | None:
+    """Construit `(parcel_id_exact, etalab_alt_id)` à 14 caractères pour le cadastre vectoriel."""
+    insee = (code_insee or "").strip().upper()
+    _, sec = _normalize_section_for_fpmu(section)
+    num = _normalize_numero_int(numero_parcelle)
+    if not (insee and sec and num):
+        return None
+    insee5 = f"{insee[:2]}{insee[-3:]}" if len(insee) == 6 else insee
+    pfx_clean = (prefixe or "").strip()
+    pfx3 = pfx_clean.zfill(3) if (pfx_clean and pfx_clean.isdigit() and pfx_clean != "000") else "000"
+    sec2 = f"0{sec}" if len(sec) == 1 else sec
+    exact_id = f"{insee5}{pfx3}{sec2}{num:04d}"
+    parent = _PLM_ARR_TO_PARENT.get(insee5)
+    alt_id = f"{parent}{pfx3}{sec2}{num:04d}" if parent else None
+    return exact_id, alt_id
 
 
 def _normalize_section_for_fpmu(raw_section: str | None) -> tuple[str | None, str | None]:
@@ -578,3 +627,247 @@ class ParcelOwnersClient:
             "source_url": FPMU_DATASET_URL,
             "parcels": parcels_out,
         }
+
+    def _query_parcel_2019_sirens_sync(
+        self,
+        ref: dict[str, Any],
+        url_2019: str,
+    ) -> set[str]:
+        conn = self._get_duck_conn_sync()
+        insee_cands: list[str] = ref["code_insee_candidates"]
+        placeholders = ", ".join("?" for _ in insee_cands)
+        params: list[Any] = [ref["departement"], *insee_cands, ref["section"], ref["numero_parcelle"]]
+        prefix_sql = ""
+        if ref.get("prefixe"):
+            prefix_sql = " AND prefixe = ?"
+            params.append(ref["prefixe"])
+        sql = (
+            "SELECT DISTINCT numero_siren "
+            f"FROM read_parquet('{url_2019}') "
+            f"WHERE departement = ? AND code_insee IN ({placeholders}) "
+            f"AND section = ? AND numero_parcelle = ?{prefix_sql} "
+            "AND numero_siren IS NOT NULL"
+        )
+        rows = conn.execute(sql, params).fetchall()
+        return {str(r[0]).strip().upper() for r in rows if r and r[0]}
+
+    async def check_parcel_held_since_2019(self, ref: dict[str, Any]) -> set[str]:
+        """Retourne l'ensemble des SIREN détenant déjà cette parcelle dans le millésime Majic 2019."""
+        cache_key = f"h2019:{ref['cache_key']}"
+        cached = self._mem_cache.get(cache_key)
+        if isinstance(cached, list):
+            return set(cached)
+        url_2019 = await self._resolve_parquet_url(
+            FPMU_PARCELLES_2019_RESOURCE_ID, FPMU_PARCELLES_2019_FALLBACK_URL
+        )
+        async with self._duck_lock:
+            cached2 = self._mem_cache.get(cache_key)
+            if isinstance(cached2, list):
+                return set(cached2)
+            try:
+                sirens = await asyncio.wait_for(
+                    asyncio.to_thread(self._query_parcel_2019_sirens_sync, ref, url_2019),
+                    timeout=20.0,
+                )
+            except Exception as exc:
+                logger.warning("FPMU 2019 holding lookup failed for %s: %s", ref["parcel_id"], exc)
+                return set()
+        self._mem_cache.set(cache_key, sorted(sirens), ttl_seconds=6 * 3600)
+        return sirens
+
+    def _query_commune_majic_sync(
+        self,
+        comm_code: str,
+        parcelles_url: str,
+        locaux_url: str,
+        url_2019: str | None,
+        *,
+        include_parcelles: bool,
+        include_locaux: bool,
+        check_2019: bool,
+    ) -> dict[str, Any]:
+        dep, insee_cands = _build_insee_candidates(comm_code)
+        placeholders = ", ".join("?" for _ in insee_cands)
+        params: list[Any] = [dep, *insee_cands]
+        conn = self._get_duck_conn_sync()
+
+        parcels_map: dict[str, dict[str, Any]] = {}
+        held_2019_pairs: set[tuple[str, str]] = set()
+        millesime: int | None = None
+
+        if check_2019 and url_2019:
+            sql_19 = (
+                "SELECT DISTINCT code_insee, COALESCE(prefixe, '000'), section, numero_parcelle, numero_siren "
+                f"FROM read_parquet('{url_2019}') "
+                f"WHERE departement = ? AND code_insee IN ({placeholders}) "
+                "AND numero_siren IS NOT NULL"
+            )
+            for row in conn.execute(sql_19, params).fetchall():
+                ids = _build_parcel_ids(str(row[0] or ""), str(row[1] or ""), str(row[2] or ""), row[3])
+                if ids and row[4]:
+                    held_2019_pairs.add((ids[0], str(row[4]).strip().upper()))
+
+        def _register_owner(
+            source: str,
+            code_insee: Any,
+            prefixe: Any,
+            section: Any,
+            num_parcelle: Any,
+            raw_siren: Any,
+            denom: Any,
+            fj: Any,
+            fj_abr: Any,
+            grp_code: Any,
+            code_droit_lib: Any,
+            surface_ca: Any,
+            mil: Any,
+        ) -> None:
+            nonlocal millesime
+            if mil is not None and (millesime is None or int(mil) > millesime):
+                millesime = int(mil)
+            ids = _build_parcel_ids(
+                str(code_insee or ""), str(prefixe or ""), str(section or ""), num_parcelle
+            )
+            if not ids:
+                return
+            exact_id, alt_id = ids
+            siren_raw = (_clean_text(raw_siren) or "").upper()
+            is_real = bool(siren_raw and _NUMERIC_SIREN_RE.match(siren_raw))
+            denom_clean = _clean_text(denom) or (siren_raw or "Personne morale")
+            cat = classify_owner_category(fj, fj_abr, grp_code)
+            held = bool(siren_raw and (exact_id, siren_raw) in held_2019_pairs)
+            surf = int(surface_ca) if surface_ca is not None else None
+
+            entry = parcels_map.get(exact_id)
+            if entry is None:
+                entry = {
+                    "parcel_id": exact_id,
+                    "alt_parcel_id": alt_id,
+                    "comm_code": exact_id[:5],
+                    "surface_m2": surf,
+                    "held_since_2019": held,
+                    "owners": {},
+                }
+                parcels_map[exact_id] = entry
+            else:
+                if surf is not None and (entry["surface_m2"] is None or surf > entry["surface_m2"]):
+                    entry["surface_m2"] = surf
+                if held:
+                    entry["held_since_2019"] = True
+
+            okey = f"{siren_raw}|{denom_clean.upper()}"
+            existing = entry["owners"].get(okey)
+            if existing is None:
+                entry["owners"][okey] = {
+                    "siren": siren_raw if is_real else None,
+                    "raw_siren": siren_raw or None,
+                    "denomination": denom_clean,
+                    "category": cat,
+                    "forme_juridique": _clean_text(fj),
+                    "forme_juridique_abregee": _clean_text(fj_abr),
+                    "code_droit_libelle": _clean_text(code_droit_lib),
+                    "source": source,
+                    "held_since_2019": held,
+                }
+            else:
+                if held:
+                    existing["held_since_2019"] = True
+                if existing["source"] != source:
+                    existing["source"] = "both"
+
+        if include_parcelles:
+            sql_p = (
+                "SELECT code_insee, prefixe, section, numero_parcelle, numero_siren, denomination, "
+                "forme_juridique, forme_juridique_abregee, groupe_personne_code, code_droit_libelle, "
+                "contenance_parcelle_centiare, millesime "
+                f"FROM read_parquet('{parcelles_url}') "
+                f"WHERE departement = ? AND code_insee IN ({placeholders}) "
+                "LIMIT 15000"
+            )
+            for r in conn.execute(sql_p, params).fetchall():
+                _register_owner("parcelle", *r)
+
+        if include_locaux:
+            sql_l = (
+                "SELECT code_insee, prefixe, section, numero_parcelle, numero_siren, denomination, "
+                "forme_juridique, forme_juridique_abregee, groupe_personne_code, code_droit_libelle, "
+                "millesime "
+                f"FROM read_parquet('{locaux_url}') "
+                f"WHERE departement = ? AND code_insee IN ({placeholders}) "
+                "LIMIT 20000"
+            )
+            for r in conn.execute(sql_l, params).fetchall():
+                _register_owner(
+                    "local", r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9], None, r[10]
+                )
+
+        parcels_list = [
+            {
+                "parcel_id": p["parcel_id"],
+                "alt_parcel_id": p["alt_parcel_id"],
+                "comm_code": p["comm_code"],
+                "surface_m2": p["surface_m2"],
+                "held_since_2019": p["held_since_2019"],
+                "owners": list(p["owners"].values()),
+            }
+            for p in parcels_map.values()
+        ]
+        return {
+            "comm_code": comm_code.strip().upper(),
+            "millesime": millesime,
+            "checked_2019": bool(check_2019 and url_2019),
+            "total_majic_parcels": len(parcels_list),
+            "parcels": parcels_list,
+        }
+
+    async def fetch_commune_majic_summary(
+        self,
+        comm_code: str,
+        *,
+        include_parcelles: bool = True,
+        include_locaux: bool = True,
+        check_2019: bool = False,
+    ) -> dict[str, Any]:
+        """Retourne l'inventaire agrégé des parcelles Majic personnes morales d'une commune."""
+        clean_comm = re.sub(r"\s+", "", (comm_code or "").strip().upper())
+        if not re.match(r"^\d[\dAB]\d{3}$", clean_comm):
+            raise ValueError(f"Code commune invalide : {comm_code}")
+
+        cache_key = f"comm:{clean_comm}:{int(include_parcelles)}:{int(include_locaux)}:{int(check_2019)}"
+        cached = self._mem_cache.get(cache_key)
+        if isinstance(cached, dict):
+            return cached
+
+        urls_coros = [
+            self._resolve_parquet_url(FPMU_PARCELLES_RESOURCE_ID, FPMU_PARCELLES_FALLBACK_URL),
+            self._resolve_parquet_url(FPMU_LOCAUX_RESOURCE_ID, FPMU_LOCAUX_FALLBACK_URL),
+        ]
+        if check_2019:
+            urls_coros.append(
+                self._resolve_parquet_url(FPMU_PARCELLES_2019_RESOURCE_ID, FPMU_PARCELLES_2019_FALLBACK_URL)
+            )
+        resolved = await asyncio.gather(*urls_coros)
+        parcelles_url = resolved[0]
+        locaux_url = resolved[1]
+        url_2019 = resolved[2] if check_2019 else None
+
+        async with self._duck_lock:
+            cached2 = self._mem_cache.get(cache_key)
+            if isinstance(cached2, dict):
+                return cached2
+            data = await asyncio.wait_for(
+                asyncio.to_thread(
+                    self._query_commune_majic_sync,
+                    clean_comm,
+                    parcelles_url,
+                    locaux_url,
+                    url_2019,
+                    include_parcelles=include_parcelles,
+                    include_locaux=include_locaux,
+                    check_2019=check_2019,
+                ),
+                timeout=35.0,
+            )
+
+        self._mem_cache.set(cache_key, data, ttl_seconds=6 * 3600)
+        return data
