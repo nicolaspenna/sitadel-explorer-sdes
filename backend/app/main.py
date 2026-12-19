@@ -16,6 +16,7 @@ from app.clients.inpi_client import INPICompanyClient
 from app.clients.sdes_client import SDESClient
 from app.core.config import FRONTEND_DIR, MAP_DB_PATH, UPDATES_DB_PATH
 from app.core.exceptions import register_exception_handlers
+from app.core.gcs_sync import restore_startup_assets
 from app.dictionaries.loader import DictionaryRegistry
 from app.services.detail_service import DetailService
 from app.services.map_geo_store import MapGeoStore
@@ -35,6 +36,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     await client.startup()
     await inpi_client.startup()
     await geo_client.startup()
+    await restore_startup_assets()
     search_service = SearchService(client=client, registry=registry)
     detail_service = DetailService(
         client=client,

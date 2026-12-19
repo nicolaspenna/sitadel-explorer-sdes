@@ -9,6 +9,7 @@ from app.clients.inpi_client import INPICompanyClient
 from app.clients.sdes_client import SDESClient
 from app.core.config import DATASETS, UPDATES_PREV_LOOKUP_BATCH_SIZE
 from app.core.exceptions import ProjectNotFoundError, SDESValidationError, SitadelAppError
+from app.core.gcs_sync import backup_sqlite_to_gcs
 from app.core.utils import clean_siren
 from app.dictionaries.category_map import CATEGORIES
 from app.dictionaries.loader import DictionaryRegistry
@@ -415,6 +416,7 @@ class UpdatesService:
                 "error_message": None,
             }
             await self.store.upsert_run(final_run)
+            await backup_sqlite_to_gcs(self.store.db_path, "sitadel_updates.db.gz")
             self._sync_state.update(
                 {
                     "status": "completed",

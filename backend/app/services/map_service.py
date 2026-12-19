@@ -12,6 +12,7 @@ from app.clients.geo_client import GeoClient
 from app.clients.sdes_client import SDESClient
 from app.core.config import DATASETS, MAP_ON_DEMAND_HYDRATE_LIMIT, UPDATES_DB_PATH
 from app.core.exceptions import SDESValidationError
+from app.core.gcs_sync import backup_sqlite_to_gcs
 from app.core.utils import clean_siren, repair_display_text, strip_accents_lower
 from app.dictionaries.loader import DictionaryRegistry
 from app.schemas.filters import ProjectSearchParams
@@ -57,6 +58,7 @@ class MapService:
         self.geo_client = geo_client
         self.store = store
         self._commune_upgrade_locks: dict[str, asyncio.Lock] = {}
+        self._bg_tasks: set[asyncio.Task[Any]] = set()
 
     async def get_status(self) -> dict[str, Any]:
         status = await self.store.get_status()
@@ -427,6 +429,12 @@ class MapService:
                 rec["localite"] = repair_display_text(rec["localite"])
 
         indexed = await self.store.upsert_permits(records)
+        if indexed > 0:
+            task = asyncio.create_task(
+                backup_sqlite_to_gcs(self.store.db_path, "sitadel_map.db.gz")
+            )
+            self._bg_tasks.add(task)
+            task.add_done_callback(self._bg_tasks.discard)
         status = await self.store.get_status()
         return {
             "fetched": total_fetched,
