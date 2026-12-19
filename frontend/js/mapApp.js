@@ -654,13 +654,19 @@ async function loadMapParcelOwners(parcelId, items) {
     updateMapParcelOwnersSlot({ status: "idle" });
     return;
   }
+  const firstComm = String(items?.[0]?.comm_code || "").trim().toUpperCase();
+  const isPlmParent = /^(75056|69123|13055)/.test(cleanPid);
+  const queryParcelId =
+    isPlmParent && /^\d{5}$/.test(firstComm)
+      ? `${firstComm}${cleanPid.slice(5)}`
+      : cleanPid;
   const applicantSiren = items?.[0]?.applicant_siren || null;
   updateMapParcelOwnersSlot({ status: "loading" });
   const ac = new AbortController();
   mapParcelOwnersAbort = ac;
 
   try {
-    const data = await fetchParcelOwners({ parcelId: cleanPid, applicantSiren }, ac.signal);
+    const data = await fetchParcelOwners({ parcelId: queryParcelId, applicantSiren }, ac.signal);
     if (ac.signal.aborted) return;
     updateMapParcelOwnersSlot({ status: "ready", data });
   } catch (err) {
