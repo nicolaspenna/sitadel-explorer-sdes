@@ -291,7 +291,7 @@ async def geocode_records_hybrid(
         cached_comms = set(await store.get_cached_cadastre_communes(comm_list) or ())
         missing_comms = [c for c in comm_list if c not in cached_comms]
         if missing_comms:
-            cadastre_sem = asyncio.Semaphore(3)
+            cadastre_sem = asyncio.Semaphore(5)
             save_lock = asyncio.Lock()
 
             async def _fetch_and_save_commune(comm: str) -> None:

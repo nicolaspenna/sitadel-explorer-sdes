@@ -139,14 +139,17 @@ async def hydrate_map_from_dido(
     request: Request,
     max_rows: int = Query(default=MAP_ON_DEMAND_HYDRATE_LIMIT, ge=10, le=10000),
     companies_only: bool = Query(default=False),
+    bbox: str | None = Query(default=None),
     params: ProjectSearchParams = Depends(parse_search_params_from_query),
 ) -> dict[str, Any]:
-    """Charge à la demande depuis l'API DiDo les permis d'un filtre et les indexe localement."""
+    """Charge à la demande depuis l'API DiDo les permis d'un filtre (et d'une zone `bbox` optionnelle)."""
+    parsed_bbox = _parse_bbox(bbox)
     svc = request.app.state.map_service
     return await svc.hydrate_filter_from_dido(
         params,
         companies_only=companies_only,
         max_rows=max_rows,
+        bbox=parsed_bbox,
     )
 
 

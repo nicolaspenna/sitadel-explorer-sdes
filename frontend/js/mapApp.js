@@ -477,6 +477,7 @@ function renderCurrentTerritorySidebar() {
     onHydrateClick: handleHydrateFromDido,
     onRefreshGovernance: () => refreshInspectGovernancePreviews(false),
   });
+  updateHydrateButtonLabel();
 }
 
 async function loadStats() {
@@ -706,9 +707,44 @@ async function handleCommuneNeedsUpgrade(commCode) {
   }
 }
 
+function shouldUseViewportBboxForHydrate(cam) {
+  if (store.filters.locations.length > 0 || (store.filters.postalCode || "").trim()) {
+    return false;
+  }
+  const bbox = cam?.bbox;
+  const zoom = Number(cam?.zoom ?? mapState.zoom);
+  return (
+    Array.isArray(bbox) &&
+    bbox.length === 4 &&
+    bbox.every((v) => Number.isFinite(Number(v))) &&
+    Number.isFinite(zoom) &&
+    zoom >= 8.5
+  );
+}
+
+function updateHydrateButtonLabel() {
+  if (hydrating) return;
+  const cam = engine?.getCamera?.() || { bbox: mapState.bbox, zoom: mapState.zoom };
+  const byViewport = shouldUseViewportBboxForHydrate(cam);
+  const mainBtn = document.getElementById("btn-map-hydrate");
+  if (mainBtn) {
+    mainBtn.textContent = byViewport
+      ? "Charger cette zone (SDES · ce filtre)"
+      : "Charger l'historique SDES (ce filtre)";
+  }
+  const bannerBtn = document.getElementById("btn-hydrate-banner");
+  if (bannerBtn) {
+    bannerBtn.textContent = byViewport
+      ? "Charger cette zone depuis SDES (DiDo)"
+      : "Charger l'historique SDES (DiDo)";
+  }
+}
+
 async function handleHydrateFromDido() {
   if (hydrating) return;
   hydrating = true;
+  const cam = engine?.getCamera?.() || { bbox: mapState.bbox, zoom: mapState.zoom };
+  const bboxParam = shouldUseViewportBboxForHydrate(cam) ? cam.bbox : null;
   const setLoading = (loading) => {
     const btns = [
       document.getElementById("btn-map-hydrate"),
@@ -718,23 +754,32 @@ async function handleHydrateFromDido() {
       if (!btn) continue;
       btn.disabled = loading;
       if (loading) {
-        btn.dataset.origText = btn.textContent;
-        btn.textContent = "Chargement DiDo & géocodage…";
-      } else if (btn.dataset.origText) {
-        btn.textContent = btn.dataset.origText;
+        btn.textContent = bboxParam
+          ? "Chargement DiDo de la zone visible…"
+          : "Chargement DiDo & géocodage…";
       }
     }
   };
 
   setLoading(true);
   try {
-    const res = await triggerMapHydrate(buildFilterQueryString(), 2500);
+    const res = await triggerMapHydrate(buildFilterQueryString(), 2500, bboxParam);
+    const scopeHint =
+      res.scope_mode === "viewport_communes" && res.scope_communes_count > 0
+        ? ` · ${formatIntFr(res.scope_communes_count)} communes visibles${
+            Array.isArray(res.scope_communes_sample) && res.scope_communes_sample.length
+              ? ` (${res.scope_communes_sample.slice(0, 3).join(", ")}…)`
+              : ""
+          }`
+        : res.scope_mode === "viewport_deps" && Array.isArray(res.scope_communes_sample) && res.scope_communes_sample.length
+        ? ` · ${res.scope_communes_sample.join(", ")}`
+        : "";
     const msg =
       res.indexed > 0
         ? `${formatIntFr(res.indexed)} dossier(s) indexé(s) sur la carte (sur ${formatIntFr(
             res.fetched
-          )} récupéré(s)) !`
-        : "Aucun nouveau dossier trouvé pour ce filtre sur l'API DiDo.";
+          )} récupéré(s))${scopeHint} !`
+        : `Aucun dossier trouvé pour ce filtre sur l'API DiDo${scopeHint}.`;
     showToast(msg);
     if (Array.isArray(res.warnings) && res.warnings.length > 0) {
       showToast(res.warnings[0]);
@@ -753,11 +798,13 @@ async function handleHydrateFromDido() {
   } finally {
     hydrating = false;
     setLoading(false);
+    updateHydrateButtonLabel();
   }
 }
 
 function onFiltersChanged() {
   syncFilterUiFromState();
+  updateHydrateButtonLabel();
   syncMapUrl();
   engine?.updateTiles(buildFilterQueryString());
   loadChoropleth(true);
@@ -1167,6 +1214,7 @@ async function init() {
         mapState.lng = cam.lng;
         mapState.zoom = cam.zoom;
         mapState.bbox = cam.bbox;
+        updateHydrateButtonLabel();
         syncMapUrl();
 
         clearTimeout(cameraDebounceTimer);

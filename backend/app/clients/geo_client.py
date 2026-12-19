@@ -25,7 +25,9 @@ from app.core.utils import to_float
 logger = logging.getLogger(__name__)
 
 _COMMUNES_CACHE_NAMESPACE = "geo_communes_centroids"
+_PLM_ARRONDISSEMENTS_CACHE_NAMESPACE = "geo_plm_arrondissements"
 _COMMUNES_CACHE_TTL_SECONDS = 30 * 86400
+_PLM_CITY_CODES = frozenset({"75056", "69123", "13055"})
 
 
 def _ring_centroid(ring: Any) -> tuple[float, float, float] | None:
@@ -256,6 +258,9 @@ class GeoClient:
         self._communes_lock = asyncio.Lock()
         self._commune_centroids: dict[str, dict[str, Any]] | None = None
         self._commune_centroids_ts: float = 0.0
+        self._plm_lock = asyncio.Lock()
+        self._plm_centroids: dict[str, dict[str, Any]] | None = None
+        self._plm_centroids_ts: float = 0.0
 
     async def startup(self) -> None:
         """Initialise le client HTTP persistant."""
@@ -391,6 +396,144 @@ class GeoClient:
                     {"cached_at": self._commune_centroids_ts, "communes": centroids},
                 )
             return centroids
+
+    async def fetch_plm_arrondissement_centroids(
+        self, force_refresh: bool = False
+    ) -> dict[str, dict[str, Any]]:
+        """Charge les centroïdes des 45 arrondissements municipaux PLM (Paris, Lyon, Marseille)."""
+        now = time.time()
+        if (
+            not force_refresh
+            and self._plm_centroids is not None
+            and (now - self._plm_centroids_ts) <= _COMMUNES_CACHE_TTL_SECONDS
+        ):
+            return self._plm_centroids
+
+        async with self._plm_lock:
+            now = time.time()
+            if (
+                not force_refresh
+                and self._plm_centroids is not None
+                and (now - self._plm_centroids_ts) <= _COMMUNES_CACHE_TTL_SECONDS
+            ):
+                return self._plm_centroids
+
+            if not force_refresh:
+                disk_payload = await asyncio.to_thread(
+                    self._disk_cache.read_json, _PLM_ARRONDISSEMENTS_CACHE_NAMESPACE
+                )
+                cached_at = (
+                    to_float(disk_payload.get("cached_at"))
+                    if isinstance(disk_payload, dict)
+                    else None
+                )
+                arrs = (
+                    disk_payload.get("communes")
+                    if isinstance(disk_payload, dict)
+                    else None
+                )
+                if (
+                    cached_at is not None
+                    and (now - cached_at) <= _COMMUNES_CACHE_TTL_SECONDS
+                    and isinstance(arrs, dict)
+                    and arrs
+                ):
+                    self._plm_centroids = arrs
+                    self._plm_centroids_ts = cached_at
+                    return arrs
+
+            url = (
+                f"{GEO_API_GOUV_BASE}/communes"
+                "?type=arrondissement-municipal&fields=code,nom,centre,codeDepartement,codeRegion"
+            )
+            response = await self._request_with_retries(
+                "GET", url, semaphore=self._semaphore
+            )
+            if response is None:
+                return self._plm_centroids or {}
+
+            try:
+                centroids = await asyncio.to_thread(
+                    _parse_commune_centroids, response.content
+                )
+            except Exception as exc:
+                logger.warning("Échec parsing centroïdes arrondissements PLM : %s", exc)
+                return self._plm_centroids or {}
+
+            if centroids:
+                self._plm_centroids = centroids
+                self._plm_centroids_ts = time.time()
+                await self._disk_cache.write_json(
+                    _PLM_ARRONDISSEMENTS_CACHE_NAMESPACE,
+                    {"cached_at": self._plm_centroids_ts, "communes": centroids},
+                )
+            return centroids
+
+    async def resolve_communes_in_bbox(
+        self,
+        bbox: tuple[float, float, float, float],
+        *,
+        pad_ratio: float = 0.12,
+        min_pad_deg: float = 0.012,
+        max_pad_deg: float = 0.045,
+    ) -> list[dict[str, Any]]:
+        """Résout les communes et arrondissements PLM dont le centroïde tombe dans la bbox (avec marge)."""
+        min_lon, min_lat, max_lon, max_lat = bbox
+        span_lon = max(0.0, max_lon - min_lon)
+        span_lat = max(0.0, max_lat - min_lat)
+        pad_lon = min(max_pad_deg, max(min_pad_deg, span_lon * pad_ratio))
+        pad_lat = min(max_pad_deg, max(min_pad_deg, span_lat * pad_ratio))
+
+        lo_lon = min_lon - pad_lon
+        hi_lon = max_lon + pad_lon
+        lo_lat = min_lat - pad_lat
+        hi_lat = max_lat + pad_lat
+        center_lon = (min_lon + max_lon) * 0.5
+        center_lat = (min_lat + max_lat) * 0.5
+        cos_lat = math.cos(math.radians(center_lat)) or 1.0
+
+        communes, plm = await asyncio.gather(
+            self.fetch_commune_centroids(),
+            self.fetch_plm_arrondissement_centroids(),
+        )
+
+        # Sitadel indexe Paris/Lyon/Marseille par arrondissement (751xx / 6938x / 132xx).
+        has_plm = bool(plm)
+        combined: list[tuple[str, dict[str, Any]]] = []
+        for code, meta in communes.items():
+            if has_plm and code in _PLM_CITY_CODES:
+                continue
+            combined.append((code, meta))
+        if has_plm:
+            for code, meta in plm.items():
+                combined.append((code, meta))
+
+        hits: list[tuple[float, dict[str, Any]]] = []
+        for code, meta in combined:
+            lon = to_float(meta.get("lon"))
+            lat = to_float(meta.get("lat"))
+            if lon is None or lat is None:
+                continue
+            if lo_lon <= lon <= hi_lon and lo_lat <= lat <= hi_lat:
+                dx = (lon - center_lon) * cos_lat
+                dy = lat - center_lat
+                dist_sq = dx * dx + dy * dy
+                hits.append(
+                    (
+                        dist_sq,
+                        {
+                            "code": code,
+                            "nom": str(meta.get("nom") or code),
+                            "dep": str(meta.get("dep") or (code[:3] if code.startswith(("97", "98")) else code[:2])),
+                            "reg": str(meta.get("reg") or ""),
+                            "lon": lon,
+                            "lat": lat,
+                        },
+                    )
+                )
+
+        hits.sort(key=lambda item: (item[0], item[1]["code"]))
+        return [item[1] for item in hits]
 
     async def batch_geocode_addresses(
         self,

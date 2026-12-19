@@ -556,6 +556,100 @@ def test_map_routes_end_to_end_isolated_store(tmp_path: Path) -> None:
 
             assert client.get("/api/map/choropleth?level=invalid").status_code == 400
             assert client.get("/api/map/stats?bbox=1,2,3").status_code == 400
+            assert client.post("/api/map/hydrate?bbox=1,2,3").status_code == 400
         finally:
             app.state.map_store = orig_store
             app.state.map_service = orig_svc
+
+
+@pytest.mark.asyncio
+async def test_resolve_communes_in_bbox_uses_plm_arrondissements(tmp_path: Path) -> None:
+    from app.clients.geo_client import GeoClient
+
+    geo = GeoClient(cache_dir=tmp_path)
+    geo._commune_centroids = {
+        "75056": {"lon": 2.347, "lat": 48.859, "nom": "Paris", "dep": "75", "reg": "11"},
+        "92012": {"lon": 2.240, "lat": 48.835, "nom": "Boulogne-Billancourt", "dep": "92", "reg": "11"},
+        "92051": {"lon": 2.269, "lat": 48.885, "nom": "Neuilly-sur-Seine", "dep": "92", "reg": "11"},
+        "69123": {"lon": 4.835, "lat": 45.758, "nom": "Lyon", "dep": "69", "reg": "84"},
+    }
+    geo._commune_centroids_ts = 9e12
+    geo._plm_centroids = {
+        "75116": {"lon": 2.261, "lat": 48.860, "nom": "Paris 16e Arrondissement", "dep": "75", "reg": "11"},
+        "75115": {"lon": 2.292, "lat": 48.841, "nom": "Paris 15e Arrondissement", "dep": "75", "reg": "11"},
+        "75112": {"lon": 2.421, "lat": 48.835, "nom": "Paris 12e Arrondissement", "dep": "75", "reg": "11"},
+        "69382": {"lon": 4.832, "lat": 45.758, "nom": "Lyon 2e Arrondissement", "dep": "69", "reg": "84"},
+    }
+    geo._plm_centroids_ts = 9e12
+
+    hits = await geo.resolve_communes_in_bbox((2.20, 48.82, 2.30, 48.89))
+    codes = [h["code"] for h in hits]
+    assert "75116" in codes
+    assert "75115" in codes
+    assert "92012" in codes
+    assert "92051" in codes
+    assert "75056" not in codes
+    assert "69382" not in codes
+
+
+@pytest.mark.asyncio
+async def test_hydrate_filter_with_bbox_queries_viewport_communes(tmp_path: Path) -> None:
+    from app.dictionaries.loader import DictionaryRegistry
+
+    registry = DictionaryRegistry()
+    store = MapGeoStore(tmp_path / "bbox_hydrate.db")
+
+    class _StubGeo(_FakeGeoClient):
+        async def fetch_commune_centroids(self, force_refresh: bool = False) -> dict[str, dict[str, Any]]:
+            base = await super().fetch_commune_centroids(force_refresh=force_refresh)
+            base["92012"] = {"lon": 2.240, "lat": 48.835, "nom": "Boulogne-Billancourt", "dep": "92", "reg": "11"}
+            return base
+
+        async def resolve_communes_in_bbox(self, bbox: tuple[float, float, float, float]) -> list[dict[str, Any]]:
+            return [
+                {"code": "75116", "nom": "Paris 16e Arrondissement", "dep": "75", "reg": "11", "lon": 2.261, "lat": 48.860},
+                {"code": "92012", "nom": "Boulogne-Billancourt", "dep": "92", "reg": "11", "lon": 2.240, "lat": 48.835},
+            ]
+
+    seen_filters: list[dict[str, str]] = []
+
+    class _StubSdes:
+        async def fetch_count(self, dataset: str, flt: dict[str, str]) -> int:
+            seen_filters.append(dict(flt))
+            return 1 if flt.get("DATE_REELLE_AUTORISATION") == "contains:2026-" else 0
+
+        async def fetch_csv_rows(
+            self, dataset: str, flt: dict[str, str], columns: list[str] | None = None
+        ) -> list[dict[str, Any]]:
+            return [
+                {
+                    "NUM_DAU": "0920122600101",
+                    "DEP_CODE": "92",
+                    "REG_CODE": "11",
+                    "COMM": "92012",
+                    "ETAT_DAU": "2",
+                    "DATE_REELLE_AUTORISATION": "2026-03-12",
+                    "DENOM_DEM": "SCI BOULOGNE BUREAUX",
+                    "SIREN_DEM": "552081317",
+                    "SURF_LOC_CREEE": "1250",
+                    "ADR_LOCALITE_TER": "BOULOGNE-BILLANCOURT",
+                    "ADR_CODPOST_TER": "92100",
+                }
+            ]
+
+    geo = _StubGeo()
+    svc = MapService(client=_StubSdes(), registry=registry, geo_client=geo, store=store)  # type: ignore[arg-type]
+
+    res = await svc.hydrate_filter_from_dido(
+        ProjectSearchParams(datasets=["locaux"], years=[2024, 2025, 2026], min_surface=500),
+        companies_only=True,
+        max_rows=500,
+        bbox=(2.18, 48.80, 2.33, 48.91),
+    )
+
+    assert res["scope_mode"] == "viewport_communes"
+    assert res["scope_communes_count"] == 2
+    assert res["indexed"] == 1
+    assert len(seen_filters) == 3
+    assert all(f.get("COMM") == "in:75116,92012" for f in seen_filters)
+    assert all(f.get("SURF_LOC_CREEE") == "gte:500.0" for f in seen_filters)

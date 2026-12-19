@@ -323,11 +323,54 @@ class MapService:
         *,
         companies_only: bool = False,
         max_rows: int = MAP_ON_DEMAND_HYDRATE_LIMIT,
+        bbox: tuple[float, float, float, float] | None = None,
     ) -> dict[str, Any]:
-        """Interroge l'API DiDo selon les filtres actifs, géocode et indexe dans `sitadel_map.db`."""
+        """Interroge l'API DiDo selon les filtres actifs (et une zone `bbox` optionnelle), géocode et indexe."""
         normalized_rows: list[tuple[str, dict[str, Any], Any]] = []
         warnings: list[str] = []
         total_fetched = 0
+
+        has_explicit_territory = bool(
+            params.comm_codes or params.dep_codes or params.reg_codes or params.postal_code
+        )
+        scope_mode = "explicit_filter" if has_explicit_territory else "national"
+        scope_communes_count = 0
+        scope_communes_sample: list[str] = []
+        geo_filter_batches: list[dict[str, str]] = [{}]
+
+        if bbox is not None and not has_explicit_territory:
+            bbox_communes = await self.geo_client.resolve_communes_in_bbox(bbox)
+            if 1 <= len(bbox_communes) <= 120:
+                scope_mode = "viewport_communes"
+                scope_communes_count = len(bbox_communes)
+                scope_communes_sample = [str(c["nom"]) for c in bbox_communes[:6]]
+                codes = [str(c["code"]) for c in bbox_communes]
+                batch_size = 35
+                geo_filter_batches = []
+                for start in range(0, len(codes), batch_size):
+                    chunk = codes[start : start + batch_size]
+                    expr = (
+                        f"eq:{chunk[0]}"
+                        if len(chunk) == 1
+                        else "in:" + ",".join(chunk)
+                    )
+                    geo_filter_batches.append({"COMM": expr})
+            elif len(bbox_communes) > 120:
+                deps = list(
+                    dict.fromkeys(
+                        str(c["dep"]) for c in bbox_communes if c.get("dep")
+                    )
+                )
+                if 1 <= len(deps) <= 20:
+                    scope_mode = "viewport_deps"
+                    scope_communes_count = len(bbox_communes)
+                    scope_communes_sample = [f"Dép. {d}" for d in deps[:6]]
+                    dep_expr = (
+                        f"eq:{deps[0]}"
+                        if len(deps) == 1
+                        else "in:" + ",".join(deps)
+                    )
+                    geo_filter_batches = [{"DEP_CODE": dep_expr}]
 
         for dataset in params.datasets:
             compiled = compile_dataset_query(self.registry, dataset, params)
@@ -341,11 +384,16 @@ class MapService:
             seen_ids: set[str] = set()
             cfg = DATASETS[dataset]
 
-            filter_variants = (
+            base_variants = (
                 [{**dido_filters, "DATE_REELLE_AUTORISATION": f"contains:{b}"} for b in date_buckets]
                 if date_buckets
                 else [dido_filters]
             )
+            filter_variants = [
+                {**base_flt, **geo_flt}
+                for geo_flt in geo_filter_batches
+                for base_flt in base_variants
+            ]
 
             for flt in filter_variants:
                 if len(seen_ids) >= per_ds_budget:
@@ -408,6 +456,9 @@ class MapService:
                 "fetched": 0,
                 "indexed": 0,
                 "used_cadastre_communes": False,
+                "scope_mode": scope_mode,
+                "scope_communes_count": scope_communes_count,
+                "scope_communes_sample": scope_communes_sample,
                 "warnings": list(dict.fromkeys(warnings)),
             }
 
@@ -416,7 +467,7 @@ class MapService:
             for _, _, s in normalized_rows
             if s.comm_code and _COMM_CODE_RE.match(str(s.comm_code).strip())
         }
-        use_cadastre = len(unique_comms) <= 25
+        use_cadastre = len(unique_comms) <= 40
         records = await geocode_records_hybrid(
             self.geo_client,
             self.store,
@@ -441,6 +492,9 @@ class MapService:
             "indexed": indexed,
             "used_cadastre_communes": use_cadastre,
             "total_in_db": status["total"],
+            "scope_mode": scope_mode,
+            "scope_communes_count": scope_communes_count,
+            "scope_communes_sample": scope_communes_sample,
             "warnings": list(dict.fromkeys(warnings)),
         }
 

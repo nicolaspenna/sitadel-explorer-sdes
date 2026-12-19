@@ -106,9 +106,12 @@ export function fetchMapGeoSuggest(q, signal) {
   return requestJson(`/api/map/search-geo?${qs.toString()}`, { signal });
 }
 
-export function triggerMapHydrate(queryString, maxRows = 2500) {
+export function triggerMapHydrate(queryString, maxRows = 2500, bbox = null) {
   const sp = new URLSearchParams(queryString);
   sp.set("max_rows", String(maxRows));
+  if (Array.isArray(bbox) && bbox.length === 4 && bbox.every((v) => Number.isFinite(Number(v)))) {
+    sp.set("bbox", bbox.map((v) => Number(v).toFixed(5)).join(","));
+  }
   return requestJson(`/api/map/hydrate?${sp.toString()}`, { method: "POST" });
 }
 
