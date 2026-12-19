@@ -1,0 +1,50 @@
+{
+  "hosting": {
+    "target": "sitadel",
+    "public": "frontend",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "tests/**"
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        ]
+      },
+      {
+        "source": "**/*.@(html|js|css)",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache" }
+        ]
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/api/**",
+        "run": {
+          "serviceId": "sitadel-explorer-api",
+          "region": "europe-west1"
+        }
+      },
+      {
+        "source": "/health",
+        "run": {
+          "serviceId": "sitadel-explorer-api",
+          "region": "europe-west1"
+        }
+      },
+      {
+        "source": "/suivi-actualisation",
+        "destination": "/updates.html"
+      },
+      {
+        "source": "/carte",
+        "destination": "/carte.html"
+      }
+    ]
+  }
+}

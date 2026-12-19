@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "cyram-a606c"
+  },
+  "targets": {
+    "cyram-a606c": {
+      "hosting": {
+        "sitadel": [
+          "cyram-sitadel-sdes"
+        ]
+      }
+    }
+  }
+}

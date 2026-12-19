@@ -1,11 +1,12 @@
 """Point d'entrée FastAPI : cycle de vie, middlewares, routes /api et service du frontend statique."""
 
+import os
 from contextlib import asynccontextmanager
 from typing import Any, AsyncIterator
 
-from fastapi import FastAPI, Response
+from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.types import Scope
 
@@ -104,6 +105,13 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
+    @app.middleware("http")
+    async def noindex_middleware(request: Request, call_next: Any) -> Response:
+        response: Response = await call_next(request)
+        if os.environ.get("SITADEL_NOINDEX", "").strip().lower() in {"1", "true", "yes"}:
+            response.headers["X-Robots-Tag"] = "noindex, nofollow, noarchive"
+        return response
+
     register_exception_handlers(app)
 
     app.include_router(metadata.router, prefix="/api")
@@ -116,6 +124,10 @@ def create_app() -> FastAPI:
     @app.get("/health", include_in_schema=False)
     async def health_shortcut() -> dict[str, str]:
         return {"status": "ok"}
+
+    @app.get("/robots.txt", include_in_schema=False)
+    async def robots_txt() -> PlainTextResponse:
+        return PlainTextResponse("User-agent: *\nDisallow: /\n")
 
     @app.get("/favicon.ico", include_in_schema=False)
     async def favicon_shortcut() -> Response:
