@@ -249,6 +249,16 @@ function renderOwnerLinksHtml(owner) {
   return parts.length ? `<div class="po-links">${parts.join("")}</div>` : "";
 }
 
+export function resolveExactPlmCommCode(commCode, permitId) {
+  const cleanComm = String(commCode || "").trim().toUpperCase();
+  const cleanPid = String(permitId || "").trim().toUpperCase();
+  if (/^(75056|69123|13055)$/.test(cleanComm)) {
+    const m = cleanPid.match(/^0(751(?:0[1-9]|1\d|20)|6938[1-9]|132(?:0[1-9]|1[0-6]))/);
+    if (m) return m[1];
+  }
+  return cleanComm;
+}
+
 function renderSingleOwnerHtml(owner, scopeLabel) {
   const sirenBadge = owner.siren
     ? `<span class="po-siren-chip">SIREN ${escapeHtml(formatSiren(owner.siren))}</span>`
@@ -263,7 +273,7 @@ function renderSingleOwnerHtml(owner, scopeLabel) {
   const metaBits = [
     owner.code_droit_libelle || "",
     owner.forme_juridique_abregee || owner.forme_juridique_libelle || owner.groupe_personne_libelle || "",
-    owner.lot_count ? `${formatIntFr(owner.lot_count)} local${owner.lot_count > 1 ? "aux" : ""}` : "",
+    owner.lot_count ? `${formatIntFr(owner.lot_count)} ${owner.lot_count > 1 ? "locaux" : "local"}` : "",
     owner.contenance_m2 ? `${formatIntFr(owner.contenance_m2)} m²` : "",
     owner.nature_culture_libelle || "",
   ].filter(Boolean);

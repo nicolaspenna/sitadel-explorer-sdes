@@ -16,6 +16,7 @@ import {
   renderTimelineCardHtml,
   renderTraceabilityCardHtml,
   renderUpdateDiffCardHtml,
+  resolveExactPlmCommCode,
 } from "./detailSections.js";
 import { copyToClipboard, escapeHtml, formatIntFr } from "./formatters.js";
 import { store } from "./state.js";
@@ -243,7 +244,7 @@ async function loadDetailParcelOwners(detail) {
   const cardEl = document.getElementById("detail-parcel-owners-card");
   if (!cardEl || !detail) return;
 
-  const commCode = detail.summary?.comm_code || "";
+  const commCode = resolveExactPlmCommCode(detail.summary?.comm_code, detail.summary?.permit_id);
   const validParcels = (Array.isArray(detail.cadastral_parcels) ? detail.cadastral_parcels : []).filter(
     (p) => p && p.section && p.section !== "—" && p.numero && p.numero !== "—"
   );

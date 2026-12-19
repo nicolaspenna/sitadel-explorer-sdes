@@ -19,6 +19,7 @@ import {
   copyCurrentAgentMarkdown,
   openProjectDetailByIndex,
 } from "./detailDrawer.js";
+import { resolveExactPlmCommCode } from "./detailSections.js";
 import { escapeHtml, formatIntFr, showToast } from "./formatters.js";
 import { createMapEngine } from "./mapEngine.js";
 import { DATASET_COLORS, ETAT_COLORS, NATURE_COLORS } from "./mapLayers.js";
@@ -654,11 +655,14 @@ async function loadMapParcelOwners(parcelId, items) {
     updateMapParcelOwnersSlot({ status: "idle" });
     return;
   }
-  const firstComm = String(items?.[0]?.comm_code || "").trim().toUpperCase();
-  const isPlmParent = /^(75056|69123|13055)/.test(cleanPid);
+  const firstItem = items?.[0] || null;
+  const baseComm = firstItem?.comm_code || cleanPid.slice(0, 5);
+  const exactComm = resolveExactPlmCommCode(baseComm, firstItem?.permit_id);
   const queryParcelId =
-    isPlmParent && /^\d{5}$/.test(firstComm)
-      ? `${firstComm}${cleanPid.slice(5)}`
+    /^(75056|69123|13055)/.test(cleanPid) &&
+    /^\d{5}$/.test(exactComm) &&
+    exactComm !== cleanPid.slice(0, 5)
+      ? `${exactComm}${cleanPid.slice(5)}`
       : cleanPid;
   const applicantSiren = items?.[0]?.applicant_siren || null;
   updateMapParcelOwnersSlot({ status: "loading" });
